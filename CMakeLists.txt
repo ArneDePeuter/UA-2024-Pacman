@@ -20,4 +20,5 @@ add_executable(pacman4
         src/Ghost.cpp
         src/enum/GhostState.h
         src/Blinky.cpp
+        src/Map.cpp
 )

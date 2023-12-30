@@ -3,8 +3,11 @@
 
 enum class MapType {
     wall,
-    apple,
-    air
+    fruit,
+    coin,
+    air,
+    gate,
+    prisonSpawn
 };
 
 #endif //PACMAN4_MAPTYPE_H

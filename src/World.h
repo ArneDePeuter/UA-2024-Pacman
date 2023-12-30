@@ -5,10 +5,12 @@
 #include "./enum/MapType.h"
 #include "./datastruct/Pos.h"
 #include "Pacman.h"
+#include "Blinky.h"
 
 class World {
 private:
     Pacman pacman;
+    Blinky blinky;
 
 public:
     /**
