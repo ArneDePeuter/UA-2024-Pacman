@@ -13,7 +13,7 @@ public:
     /**
      * Get the target for the case state
      */
-    [[nodiscard]] virtual const std::shared_ptr<PathNode> &getChaseTarget() const override;
+    [[nodiscard]] const std::shared_ptr<PathNode> &getChaseTarget() const override;
 };
 
 
