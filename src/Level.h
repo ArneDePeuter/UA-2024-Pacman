@@ -5,16 +5,22 @@
 #include "./enum/MapType.h"
 #include "./datastruct/Pos.h"
 #include "Pacman.h"
-#include "Blinky.h"
+#include "Ghost.h"
 #include "./TypeMap.h"
 #include "./Score.h"
+#include <memory>
+#include <forward_list>
 
 class Level {
 private:
-    Pacman pacman;
-    Blinky blinky;
+    std::shared_ptr<Pacman> pacman;
+    std::forward_list<std::shared_ptr<Ghost>> ghosts;
     TypeMap typeMap;
-    Score *score;
+    std::shared_ptr<Score> score;
+public:
+    Level(const std::shared_ptr<Pacman> &pacman, const std::forward_list<std::shared_ptr<Ghost>> &ghosts,
+          const TypeMap &typeMap, const std::shared_ptr<Score> &score);
+
 public:
     /**
      * Request a direction for the pacman

@@ -55,8 +55,8 @@ build CMakeFiles/pacman4.dir/main.cpp.o: CXX_COMPILER__pacman4_unscanned_Debug /
   OBJECT_DIR = CMakeFiles/pacman4.dir
   OBJECT_FILE_DIR = CMakeFiles/pacman4.dir
 
-build CMakeFiles/pacman4.dir/src/World.cpp.o: CXX_COMPILER__pacman4_unscanned_Debug /Users/arne/CLionProjects/pacman4/src/World.cpp || cmake_object_order_depends_target_pacman4
-  DEP_FILE = CMakeFiles/pacman4.dir/src/World.cpp.o.d
+build CMakeFiles/pacman4.dir/src/Level.cpp.o: CXX_COMPILER__pacman4_unscanned_Debug /Users/arne/CLionProjects/pacman4/src/Level.cpp || cmake_object_order_depends_target_pacman4
+  DEP_FILE = CMakeFiles/pacman4.dir/src/Level.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
   OBJECT_DIR = CMakeFiles/pacman4.dir
   OBJECT_FILE_DIR = CMakeFiles/pacman4.dir/src
@@ -139,6 +139,12 @@ build CMakeFiles/pacman4.dir/src/Score.cpp.o: CXX_COMPILER__pacman4_unscanned_De
   OBJECT_DIR = CMakeFiles/pacman4.dir
   OBJECT_FILE_DIR = CMakeFiles/pacman4.dir/src
 
+build CMakeFiles/pacman4.dir/src/LevelLoader.cpp.o: CXX_COMPILER__pacman4_unscanned_Debug /Users/arne/CLionProjects/pacman4/src/LevelLoader.cpp || cmake_object_order_depends_target_pacman4
+  DEP_FILE = CMakeFiles/pacman4.dir/src/LevelLoader.cpp.o.d
+  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
+  OBJECT_DIR = CMakeFiles/pacman4.dir
+  OBJECT_FILE_DIR = CMakeFiles/pacman4.dir/src
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target pacman4
@@ -147,7 +153,7 @@ build CMakeFiles/pacman4.dir/src/Score.cpp.o: CXX_COMPILER__pacman4_unscanned_De
 #############################################
 # Link the executable pacman4
 
-build pacman4: CXX_EXECUTABLE_LINKER__pacman4_Debug CMakeFiles/pacman4.dir/main.cpp.o CMakeFiles/pacman4.dir/src/World.cpp.o CMakeFiles/pacman4.dir/src/datastruct/Pos.cpp.o CMakeFiles/pacman4.dir/src/Pacman.cpp.o CMakeFiles/pacman4.dir/src/Entity.cpp.o CMakeFiles/pacman4.dir/src/PathNode.cpp.o CMakeFiles/pacman4.dir/src/Model.cpp.o CMakeFiles/pacman4.dir/src/enum/Direction.cpp.o CMakeFiles/pacman4.dir/src/PathGenerator.cpp.o CMakeFiles/pacman4.dir/src/singleton/Random.cpp.o CMakeFiles/pacman4.dir/src/Ghost.cpp.o CMakeFiles/pacman4.dir/src/Blinky.cpp.o CMakeFiles/pacman4.dir/src/TypeMap.cpp.o CMakeFiles/pacman4.dir/src/NodeMap.cpp.o CMakeFiles/pacman4.dir/src/Score.cpp.o
+build pacman4: CXX_EXECUTABLE_LINKER__pacman4_Debug CMakeFiles/pacman4.dir/main.cpp.o CMakeFiles/pacman4.dir/src/Level.cpp.o CMakeFiles/pacman4.dir/src/datastruct/Pos.cpp.o CMakeFiles/pacman4.dir/src/Pacman.cpp.o CMakeFiles/pacman4.dir/src/Entity.cpp.o CMakeFiles/pacman4.dir/src/PathNode.cpp.o CMakeFiles/pacman4.dir/src/Model.cpp.o CMakeFiles/pacman4.dir/src/enum/Direction.cpp.o CMakeFiles/pacman4.dir/src/PathGenerator.cpp.o CMakeFiles/pacman4.dir/src/singleton/Random.cpp.o CMakeFiles/pacman4.dir/src/Ghost.cpp.o CMakeFiles/pacman4.dir/src/Blinky.cpp.o CMakeFiles/pacman4.dir/src/TypeMap.cpp.o CMakeFiles/pacman4.dir/src/NodeMap.cpp.o CMakeFiles/pacman4.dir/src/Score.cpp.o CMakeFiles/pacman4.dir/src/LevelLoader.cpp.o
   FLAGS = -g -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6
   OBJECT_DIR = CMakeFiles/pacman4.dir
   POST_BUILD = :

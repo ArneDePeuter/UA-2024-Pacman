@@ -7,7 +7,8 @@ enum class MapType {
     coin,
     air,
     gate,
-    prisonSpawn
+    prisonSpawn,
+    iceBlock
 };
 
 #endif //PACMAN4_MAPTYPE_H

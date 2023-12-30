@@ -25,4 +25,6 @@ add_executable(pacman4
         src/Score.cpp
         src/exc/FileError.h
         src/exc/PacmanException.h
+        src/LevelLoader.cpp
+        lib/json.hpp
 )
