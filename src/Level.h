@@ -1,5 +1,5 @@
-#ifndef PACMAN4_WORLD_H
-#define PACMAN4_WORLD_H
+#ifndef PACMAN4_LEVEL_H
+#define PACMAN4_LEVEL_H
 
 #include "./enum/Direction.h"
 #include "./enum/MapType.h"
@@ -9,7 +9,7 @@
 #include "./TypeMap.h"
 #include "./Score.h"
 
-class World {
+class Level {
 private:
     Pacman pacman;
     Blinky blinky;
@@ -36,4 +36,4 @@ private:
 };
 
 
-#endif //PACMAN4_WORLD_H
+#endif //PACMAN4_LEVEL_H

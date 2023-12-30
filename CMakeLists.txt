@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 
 add_executable(pacman4
         main.cpp
-        src/World.cpp
+        src/Level.cpp
         src/enum/Direction.h
         src/datastruct/Pos.cpp
         src/enum/MapType.h

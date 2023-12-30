@@ -1,16 +1,16 @@
-#include "World.h"
+#include "Level.h"
 
-void World::requestDirection(Direction direction) {
+void Level::requestDirection(Direction direction) {
     pacman.requestDirection(direction);
 }
 
-void World::tick(float deltaTimeSeconds) {
+void Level::tick(float deltaTimeSeconds) {
     pacman.updatePosition(deltaTimeSeconds);
 
     blinky.updatePosition(deltaTimeSeconds);
 }
 
-void World::interactMap(float x, float y) {
+void Level::interactMap(float x, float y) {
     Pos pacmanPos = pacman.getPos();
     int pacXRound = (int)std::roundf(pacmanPos.getX());
     int pacYRound = (int)std::roundf(pacmanPos.getY());
