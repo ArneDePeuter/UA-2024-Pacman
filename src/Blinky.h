@@ -1,0 +1,20 @@
+#ifndef PACMAN4_BLINKY_H
+#define PACMAN4_BLINKY_H
+
+#include "Ghost.h"
+#include "Pacman.h"
+
+class Blinky: public Ghost {
+private:
+    Pacman *pacman;
+public:
+    Blinky(const std::shared_ptr<PathNode> &startNode, float speed, GhostState state, const std::shared_ptr<PathNode> &prisonNode, Pacman *pacman);
+public:
+    /**
+     * Get the target for the case state
+     */
+    [[nodiscard]] virtual const std::shared_ptr<PathNode> &getChaseTarget() const override;
+};
+
+
+#endif //PACMAN4_BLINKY_H

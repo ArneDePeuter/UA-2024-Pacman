@@ -1,0 +1,21 @@
+#ifndef PACMAN4_MODEL_H
+#define PACMAN4_MODEL_H
+
+#include "./datastruct/Pos.h"
+
+class Model {
+protected:
+    Pos pos;
+public:
+    explicit Model(const Pos &pos);
+public:
+    /**
+     * Get the position of the model
+     * @return
+     */
+    [[nodiscard]] const Pos &getPos() const;
+    [[nodiscard]] float getDist(const Model &other);
+};
+
+
+#endif //PACMAN4_MODEL_H
