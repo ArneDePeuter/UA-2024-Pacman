@@ -7,3 +7,11 @@ TypeMap::TypeMap(const std::vector<std::vector<MapType>> &typeMap)
 MapType TypeMap::get(int row, int col) const {
     return typeMap[col][row];
 }
+
+int TypeMap::getWidth() const {
+    return width;
+}
+
+int TypeMap::getHeight() const {
+    return height;
+}

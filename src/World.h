@@ -6,56 +6,31 @@
 #include "./datastruct/Pos.h"
 #include "Pacman.h"
 #include "Blinky.h"
+#include "./TypeMap.h"
 
 class World {
 private:
     Pacman pacman;
     Blinky blinky;
-
+    TypeMap typeMap;
 public:
     /**
      * Request a direction for the pacman
-     * @param dir
+     * @param direction
      */
-    void requestDirection(Direction dir);
+    void requestDirection(Direction direction);
     /**
      * Tick the game by a given deltaTime
      * @param deltaTimeSeconds
      */
     void tick(float deltaTimeSeconds);
-public:
+private:
     /**
-     * Get the width of the map
-     * @return
+     * Interact with the map at a given position
+     * @param x
+     * @param y
      */
-    [[nodiscard]] int getMapWidth() const;
-    /**
-     * Get the height of the map
-     * @return
-     */
-    [[nodiscard]] int getMapHeight() const;
-    /**
-     * Get the MapType at a certain row and col on the map
-     * @param row
-     * @param col
-     * @return
-     */
-    [[nodiscard]] MapType getMapType(int row, int col) const;
-    /**
-     * Get the current position of the pacman
-     * @return
-     */
-    [[nodiscard]] const Pos &getPacmanPos() const;
-    /**
-     * Get the current pacman Direction
-     * @return
-     */
-    [[nodiscard]] Direction getPacmanDirection() const;
-    /**
-     * Return the current score of the world
-     * @return
-     */
-    [[nodiscard]] float getScore() const;
+    void interactMap(float x, float y);
 };
 
 

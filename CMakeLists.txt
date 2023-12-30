@@ -22,4 +22,7 @@ add_executable(pacman4
         src/Blinky.cpp
         src/TypeMap.cpp
         src/NodeMap.cpp
+        src/Score.cpp
+        src/exc/FileError.h
+        src/exc/PacmanException.h
 )
