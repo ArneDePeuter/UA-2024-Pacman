@@ -15,3 +15,7 @@ int TypeMap::getWidth() const {
 int TypeMap::getHeight() const {
     return height;
 }
+
+void TypeMap::set(int row, int col, MapType type) {
+    typeMap[col][row] = type;
+}

@@ -15,6 +15,8 @@ public:
     [[nodiscard]] int getWidth() const;
     [[nodiscard]] int getHeight() const;
     [[nodiscard]] MapType get(int row, int col) const;
+public:
+    void set(int row, int col, MapType type);
 };
 
 

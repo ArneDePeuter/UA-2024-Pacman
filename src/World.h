@@ -7,12 +7,14 @@
 #include "Pacman.h"
 #include "Blinky.h"
 #include "./TypeMap.h"
+#include "./Score.h"
 
 class World {
 private:
     Pacman pacman;
     Blinky blinky;
     TypeMap typeMap;
+    Score *score;
 public:
     /**
      * Request a direction for the pacman
