@@ -42,8 +42,8 @@ Level LevelLoader::fromJson(const std::string &filename, const std::shared_ptr<S
     TypeMap typeMap(typeMapVec);
     NodeMap nodeMap(typeMap);
 
-    std::vector<int> pacPos = jsonContent["pacman"]["pos"];
-    float pacSpeed = jsonContent["pacman"]["speed"];
+    std::vector<int> pacPos = jsonContent["pacmanLogicLibrary"]["pos"];
+    float pacSpeed = jsonContent["pacmanLogicLibrary"]["speed"];
     const std::shared_ptr<PathNode> &pacStartNode = nodeMap.getNode(pacPos[0], pacPos[1]);
     std::shared_ptr<Pacman> pacman = std::make_shared<Pacman>(pacStartNode, pacSpeed);
 

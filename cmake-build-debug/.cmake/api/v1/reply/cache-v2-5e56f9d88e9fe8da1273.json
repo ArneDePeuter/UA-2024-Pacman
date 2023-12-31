@@ -703,7 +703,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "1"
+			"value" : "3"
 		},
 		{
 			"name" : "CMAKE_OBJCOPY",
@@ -819,7 +819,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "pacman4"
+			"value" : "pacman"
 		},
 		{
 			"name" : "CMAKE_RANLIB",
@@ -1102,7 +1102,79 @@
 			"value" : "FALSE"
 		},
 		{
-			"name" : "pacman4_BINARY_DIR",
+			"name" : "pacmanLogicLibrary_BINARY_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "/Users/arne/CLionProjects/pacman4/cmake-build-debug/pacmanSfmlLibrary/pacmanLogicLibrary"
+		},
+		{
+			"name" : "pacmanLogicLibrary_IS_TOP_LEVEL",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "OFF"
+		},
+		{
+			"name" : "pacmanLogicLibrary_SOURCE_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary"
+		},
+		{
+			"name" : "pacmanSfmlLibrary_BINARY_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "/Users/arne/CLionProjects/pacman4/cmake-build-debug/pacmanSfmlLibrary"
+		},
+		{
+			"name" : "pacmanSfmlLibrary_IS_TOP_LEVEL",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "OFF"
+		},
+		{
+			"name" : "pacmanSfmlLibrary_SOURCE_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "/Users/arne/CLionProjects/pacman4/pacmanSfmlLibrary"
+		},
+		{
+			"name" : "pacman_BINARY_DIR",
 			"properties" : 
 			[
 				{
@@ -1114,7 +1186,7 @@
 			"value" : "/Users/arne/CLionProjects/pacman4/cmake-build-debug"
 		},
 		{
-			"name" : "pacman4_IS_TOP_LEVEL",
+			"name" : "pacman_IS_TOP_LEVEL",
 			"properties" : 
 			[
 				{
@@ -1126,7 +1198,7 @@
 			"value" : "ON"
 		},
 		{
-			"name" : "pacman4_SOURCE_DIR",
+			"name" : "pacman_SOURCE_DIR",
 			"properties" : 
 			[
 				{

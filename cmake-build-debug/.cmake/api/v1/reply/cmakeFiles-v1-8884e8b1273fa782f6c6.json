@@ -145,6 +145,12 @@
 			"isCMake" : true,
 			"isExternal" : true,
 			"path" : "/Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCommonLanguageInclude.cmake"
+		},
+		{
+			"path" : "pacmanSfmlLibrary/CMakeLists.txt"
+		},
+		{
+			"path" : "pacmanLogicLibrary/CMakeLists.txt"
 		}
 	],
 	"kind" : "cmakeFiles",

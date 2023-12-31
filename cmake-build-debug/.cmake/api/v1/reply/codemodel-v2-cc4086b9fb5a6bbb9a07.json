@@ -1,0 +1,144 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.26"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0
+					]
+				},
+				{
+					"build" : "pacmanSfmlLibrary",
+					"childIndexes" : 
+					[
+						2
+					],
+					"jsonFile" : "directory-pacmanSfmlLibrary-Debug-5f4796294a64a79cd4f9.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.26"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "pacmanSfmlLibrary",
+					"targetIndexes" : 
+					[
+						2
+					]
+				},
+				{
+					"build" : "pacmanSfmlLibrary/pacmanLogicLibrary",
+					"jsonFile" : "directory-pacmanSfmlLibrary.pacmanLogicLibrary-Debug-1753f3ab41bdf3ec71be.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.26"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 2,
+					"source" : "pacmanLogicLibrary",
+					"targetIndexes" : 
+					[
+						1
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "pacman",
+					"targetIndexes" : 
+					[
+						0
+					]
+				},
+				{
+					"childIndexes" : 
+					[
+						2
+					],
+					"directoryIndexes" : 
+					[
+						1
+					],
+					"name" : "pacmanSfmlLibrary",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						2
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						2
+					],
+					"name" : "pacmanLogicLibrary",
+					"parentIndex" : 1,
+					"targetIndexes" : 
+					[
+						1
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "pacman::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pacman-Debug-f62b7f5a5555b041d86e.json",
+					"name" : "pacman",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "pacmanLogicLibrary::@ebf24e33693db6322084",
+					"jsonFile" : "target-pacmanLogicLibrary-Debug-0f1123ffaf8733aed399.json",
+					"name" : "pacmanLogicLibrary",
+					"projectIndex" : 2
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "pacmanSfmlLibrary::@3d93a9713a3e1c3b988c",
+					"jsonFile" : "target-pacmanSfmlLibrary-Debug-c208eef720b7cf11dcfb.json",
+					"name" : "pacmanSfmlLibrary",
+					"projectIndex" : 1
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/Users/arne/CLionProjects/pacman4/cmake-build-debug",
+		"source" : "/Users/arne/CLionProjects/pacman4"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 5
+	}
+}

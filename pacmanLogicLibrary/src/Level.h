@@ -23,7 +23,7 @@ public:
 
 public:
     /**
-     * Request a direction for the pacman
+     * Request a direction for the pacmanLogicLibrary
      * @param direction
      */
     void requestDirection(Direction direction);
