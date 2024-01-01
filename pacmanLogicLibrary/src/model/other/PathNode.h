@@ -1,7 +1,7 @@
 #ifndef PACMAN4_PATHNODE_H
 #define PACMAN4_PATHNODE_H
 
-#include "Model.h"
+#include "model/Model.h"
 #include "./enum/Direction.h"
 #include <memory>
 #include <unordered_map>

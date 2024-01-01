@@ -1,8 +1,8 @@
 #include "Ghost.h"
 #include "PathGenerator.h"
 
-Ghost::Ghost(const std::shared_ptr<PathNode> &startNode, float speed, GhostState state, const std::shared_ptr<PathNode> &prisonNode)
-: Entity(startNode, speed), state(state), spawnNode(startNode), lastNode(startNode), prisonNode(prisonNode) {}
+Ghost::Ghost(const std::shared_ptr<PathNode> &startNode, float speed, GhostState state, const std::shared_ptr<PathNode> &respawn)
+: Entity(startNode, speed), state(state), spawnNode(startNode), lastNode(startNode), respawn(respawn) {}
 
 const std::shared_ptr<PathNode> &Ghost::getNextTargetNode() {
     // A static null shared_ptr for cases when path is empty
@@ -25,7 +25,7 @@ void Ghost::updatePath() {
         case GhostState::chase:
             path = PathGenerator::AStar(lastNode, getChaseTarget()); break;
         case GhostState::killed:
-            path = PathGenerator::AStar(lastNode, prisonNode); break;
+            path = PathGenerator::AStar(lastNode, respawn); break;
         case GhostState::feared:
             path = PathGenerator::AStar(lastNode, spawnNode); break;
         case GhostState::frozen:

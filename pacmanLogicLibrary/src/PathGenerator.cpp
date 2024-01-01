@@ -68,14 +68,14 @@ std::forward_list<std::shared_ptr<PathNode>> PathGenerator::AStar(const std::sha
     return path;
 }
 
-std::forward_list<std::shared_ptr<PathNode>> PathGenerator::RandomPath(const std::shared_ptr<PathNode> &start, int amount) {
+std::forward_list<std::shared_ptr<PathNode>> PathGenerator::RandomPath(const std::shared_ptr<PathNode> &start, int size) {
     std::vector<std::shared_ptr<PathNode>> pathVec;
     std::vector<Direction> dirVec = allDirections(true);
 
     int counter = 0;
     std::shared_ptr<PathNode> currNode = start;
     Random &random = Random::getInstance();
-    while (counter < amount) {
+    while (counter < size) {
         int index = random.getRandomInt(0, 3);
         std::shared_ptr<PathNode> nextNode = currNode->getNeighbour(dirVec[index]);
         if (nextNode == nullptr) continue;

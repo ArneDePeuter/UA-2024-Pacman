@@ -14,6 +14,11 @@ public:
      * @return
      */
     [[nodiscard]] const Pos &getPos() const;
+    /**
+     * Get euclidean distance between 2 models
+     * @param other
+     * @return
+     */
     [[nodiscard]] float getDist(const Model &other);
 };
 

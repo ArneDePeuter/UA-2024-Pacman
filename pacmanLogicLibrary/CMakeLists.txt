@@ -9,25 +9,29 @@ set(SRC
         #enum
         src/enum/Direction.cpp
         src/enum/GhostState.h
-        src/enum/MapType.h
         #exc
         src/exc/FileError.h
         src/exc/PacmanException.h
         #singleton
         src/singleton/Random.cpp
+        #factory
+        src/factory/LevelFactory.cpp
         #rest
-        src/Blinky.cpp
-        src/Entity.cpp
-        src/Ghost.cpp
+        src/model/entity/ghost/Blinky.cpp
+        src/model/entity/Entity.cpp
+        src/model/entity/ghost/Ghost.cpp
         src/Level.cpp
-        src/LevelLoader.cpp
-        src/Model.cpp
-        src/NodeMap.cpp
-        src/Pacman.cpp
+        src/model/Model.cpp
+        src/model/entity/Pacman.cpp
         src/PathGenerator.cpp
-        src/PathNode.cpp
+        src/model/other/PathNode.cpp
         src/Score.cpp
-        src/TypeMap.cpp
+        src/model/consumable/Consumable.h
+        src/model/consumable/Consumable.cpp
+        src/model/consumable/Dot.cpp
+        src/model/consumable/powerup/PowerDot.cpp
+        src/Map.cpp
+        src/factory/ViewFactory.h
 )
 
 add_library(pacmanLogicLibrary ${SRC})

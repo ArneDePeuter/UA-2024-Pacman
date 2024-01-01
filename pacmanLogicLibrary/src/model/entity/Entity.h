@@ -1,9 +1,9 @@
 #ifndef PACMAN4_ENTITY_H
 #define PACMAN4_ENTITY_H
 
-#include "Model.h"
+#include "model/Model.h"
 #include "./enum/Direction.h"
-#include "PathNode.h"
+#include "model/other/PathNode.h"
 
 class Entity: public Model {
 protected:

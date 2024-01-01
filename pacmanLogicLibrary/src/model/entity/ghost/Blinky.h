@@ -2,7 +2,7 @@
 #define PACMAN4_BLINKY_H
 
 #include "Ghost.h"
-#include "Pacman.h"
+#include "model/entity/Pacman.h"
 
 class Blinky: public Ghost {
 private:

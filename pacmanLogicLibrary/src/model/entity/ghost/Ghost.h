@@ -2,7 +2,7 @@
 #define PACMAN4_GHOST_H
 
 #include <forward_list>
-#include "Entity.h"
+#include "model/entity/Entity.h"
 #include "./enum/GhostState.h"
 
 class Ghost: public Entity {
@@ -10,10 +10,10 @@ private:
     GhostState state;
     std::shared_ptr<PathNode> lastNode;
     std::shared_ptr<PathNode> spawnNode;
-    std::shared_ptr<PathNode> prisonNode;
+    std::shared_ptr<PathNode> respawn;
     std::forward_list<std::shared_ptr<PathNode>> path;
 public:
-    Ghost(const std::shared_ptr<PathNode> &startNode, float speed, GhostState state, const std::shared_ptr<PathNode> &prisonNode);
+    Ghost(const std::shared_ptr<PathNode> &startNode, float speed, GhostState state, const std::shared_ptr<PathNode> &respawn);
 public:
     /**
      * Get the next target node.

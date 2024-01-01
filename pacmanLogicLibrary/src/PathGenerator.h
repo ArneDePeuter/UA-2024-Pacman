@@ -2,12 +2,24 @@
 #define PACMAN4_PATHGENERATOR_H
 
 #include <forward_list>
-#include "PathNode.h"
+#include "model/other/PathNode.h"
 
 class PathGenerator {
 public:
+    /**
+     * Generate a path between 2 nodes, using the A* pathfinding algorithm
+     * @param start
+     * @param end
+     * @return
+     */
     static std::forward_list<std::shared_ptr<PathNode>> AStar(const std::shared_ptr<PathNode> &start, const std::shared_ptr<PathNode> &end);
-    static std::forward_list<std::shared_ptr<PathNode>> RandomPath(const std::shared_ptr<PathNode> &start, int amount);
+    /**
+     * Generate a random path, param "size" is the size of the generated path
+     * @param start
+     * @param size
+     * @return
+     */
+    static std::forward_list<std::shared_ptr<PathNode>> RandomPath(const std::shared_ptr<PathNode> &start, int size);
 };
 
 
