@@ -1,8 +1,8 @@
 #include "Ghost.h"
 #include "PathGenerator.h"
 
-Ghost::Ghost(const std::shared_ptr<PathNode> &startNode, float speed, GhostState state, const std::shared_ptr<PathNode> &respawn)
-: Entity(startNode, speed), state(state), spawnNode(startNode), lastNode(startNode), respawn(respawn) {}
+Ghost::Ghost(const std::shared_ptr<PathNode> &startNode, float speed, const std::shared_ptr<PathNode> &respawn, GhostState state, float durationSeconds, bool forceFinish)
+: Entity(startNode, speed), spawnNode(startNode), lastNode(startNode), respawn(respawn), state(state), durationSeconds(durationSeconds), forceFinish(forceFinish), counterSeconds(0) {}
 
 const std::shared_ptr<PathNode> &Ghost::getNextTargetNode() {
     // A static null shared_ptr for cases when path is empty
@@ -31,4 +31,30 @@ void Ghost::updatePath() {
         case GhostState::frozen:
             path = {}; break;
     }
+}
+
+void Ghost::updateState(float deltaTimeSeconds) {
+    counterSeconds += deltaTimeSeconds;
+
+    if (counterSeconds > durationSeconds) {
+        switch (state) {
+            case GhostState::chase:
+                state = GhostState::scatter;
+                durationSeconds = 5;
+            default:
+                state = GhostState::chase;
+                durationSeconds = 5;
+        }
+        forceFinish = false;
+        counterSeconds = 0;
+    }
+}
+
+void Ghost::requestState(GhostState newState, float newDurationSeconds, bool newForceFinish) {
+    if (forceFinish) {
+        return;
+    }
+    state = newState;
+    durationSeconds = newDurationSeconds;
+    forceFinish = newForceFinish;
 }

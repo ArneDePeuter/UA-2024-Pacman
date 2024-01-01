@@ -8,12 +8,16 @@
 class Ghost: public Entity {
 private:
     GhostState state;
+    float durationSeconds;
+    bool forceFinish;
+    float counterSeconds;
+
     std::shared_ptr<PathNode> lastNode;
     std::shared_ptr<PathNode> spawnNode;
     std::shared_ptr<PathNode> respawn;
     std::forward_list<std::shared_ptr<PathNode>> path;
 public:
-    Ghost(const std::shared_ptr<PathNode> &startNode, float speed, GhostState state, const std::shared_ptr<PathNode> &respawn);
+    Ghost(const std::shared_ptr<PathNode> &startNode, float speed, const std::shared_ptr<PathNode> &respawn, GhostState state, float durationSeconds, bool forceFinish);
 public:
     /**
      * Get the next target node.
@@ -22,7 +26,19 @@ public:
     /**
      * Update the current path depending on the current state
      */
-     void updatePath();
+    void updatePath();
+    /**
+     * Update the state of the ghost
+     * @param deltaTimeSeconds
+     */
+    void updateState(float deltaTimeSeconds);
+    /**
+     * Request a new state, if the current state is forceFinish. It wont be applied.
+     * @param state
+     * @param durationSeconds
+     * @param forceFinish
+     */
+    void requestState(GhostState newState, float newDurationSeconds, bool newForceFinish);
     /**
      * Get the target for the case state
      */
