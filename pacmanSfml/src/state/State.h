@@ -1,10 +1,11 @@
 #ifndef PACMANSFMLLIBRARY_STATE_H
 #define PACMANSFMLLIBRARY_STATE_H
 
-#include "StateManager.h"
 #include <SFML/Graphics.hpp>
 #include <forward_list>
 #include "../Button.h"
+
+class StateManager;
 
 class State {
 private:
@@ -12,6 +13,7 @@ private:
     std::forward_list<Button> buttons;
 public:
     State(StateManager *stateManager, const std::forward_list<Button> &buttons);
+    ~State() = default;
 public:
     virtual void render(sf::RenderWindow &window);
     virtual void update();

@@ -49,8 +49,8 @@ cmake_ninja_workdir = /Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-d
 
 build cmake_object_order_depends_target_pacmanSfml: phony || cmake_object_order_depends_target_pacmanLogicLibrary
 
-build CMakeFiles/pacmanSfml.dir/src/Game.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/Game.cpp || cmake_object_order_depends_target_pacmanSfml
-  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/Game.cpp.o.d
+build CMakeFiles/pacmanSfml.dir/src/GameWindow.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/GameWindow.cpp || cmake_object_order_depends_target_pacmanSfml
+  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/GameWindow.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
   INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src -isystem /usr/local/include
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
@@ -91,6 +91,13 @@ build CMakeFiles/pacmanSfml.dir/src/factory/StateFactory.cpp.o: CXX_COMPILER__pa
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/factory
 
+build CMakeFiles/pacmanSfml.dir/src/Stopwatch.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/Stopwatch.cpp || cmake_object_order_depends_target_pacmanSfml
+  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/Stopwatch.cpp.o.d
+  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
+  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src -isystem /usr/local/include
+  OBJECT_DIR = CMakeFiles/pacmanSfml.dir
+  OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src
+
 build CMakeFiles/pacmanSfml.dir/main.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/main.cpp || cmake_object_order_depends_target_pacmanSfml
   DEP_FILE = CMakeFiles/pacmanSfml.dir/main.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
@@ -106,7 +113,7 @@ build CMakeFiles/pacmanSfml.dir/main.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_D
 #############################################
 # Link the executable pacmanSfml
 
-build pacmanSfml: CXX_EXECUTABLE_LINKER__pacmanSfml_Debug CMakeFiles/pacmanSfml.dir/src/Game.cpp.o CMakeFiles/pacmanSfml.dir/src/state/State.cpp.o CMakeFiles/pacmanSfml.dir/src/state/StateManager.cpp.o CMakeFiles/pacmanSfml.dir/src/Button.cpp.o CMakeFiles/pacmanSfml.dir/src/factory/SFMLFactory.cpp.o CMakeFiles/pacmanSfml.dir/src/factory/StateFactory.cpp.o CMakeFiles/pacmanSfml.dir/main.cpp.o | /usr/local/lib/libsfml-graphics.2.6.1.dylib /usr/local/lib/libsfml-window.2.6.1.dylib pacmanLogicLibrary/libpacmanLogicLibrary.a /usr/local/lib/libsfml-system.2.6.1.dylib || pacmanLogicLibrary/libpacmanLogicLibrary.a
+build pacmanSfml: CXX_EXECUTABLE_LINKER__pacmanSfml_Debug CMakeFiles/pacmanSfml.dir/src/GameWindow.cpp.o CMakeFiles/pacmanSfml.dir/src/state/State.cpp.o CMakeFiles/pacmanSfml.dir/src/state/StateManager.cpp.o CMakeFiles/pacmanSfml.dir/src/Button.cpp.o CMakeFiles/pacmanSfml.dir/src/factory/SFMLFactory.cpp.o CMakeFiles/pacmanSfml.dir/src/factory/StateFactory.cpp.o CMakeFiles/pacmanSfml.dir/src/Stopwatch.cpp.o CMakeFiles/pacmanSfml.dir/main.cpp.o | /usr/local/lib/libsfml-graphics.2.6.1.dylib /usr/local/lib/libsfml-window.2.6.1.dylib pacmanLogicLibrary/libpacmanLogicLibrary.a /usr/local/lib/libsfml-system.2.6.1.dylib || pacmanLogicLibrary/libpacmanLogicLibrary.a
   FLAGS = -g -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6
   LINK_LIBRARIES = -Wl,-rpath,/usr/local/lib  /usr/local/lib/libsfml-graphics.2.6.1.dylib  /usr/local/lib/libsfml-window.2.6.1.dylib  pacmanLogicLibrary/libpacmanLogicLibrary.a  /usr/local/lib/libsfml-system.2.6.1.dylib
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
@@ -278,13 +285,6 @@ build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Subject.cpp.o: CX
   OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
   OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src
 
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Stopwatch.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/Stopwatch.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Stopwatch.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src
-
 
 # =============================================================================
 # Link build statements for STATIC_LIBRARY target pacmanLogicLibrary
@@ -293,7 +293,7 @@ build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Stopwatch.cpp.o: 
 #############################################
 # Link the static library pacmanLogicLibrary/libpacmanLogicLibrary.a
 
-build pacmanLogicLibrary/libpacmanLogicLibrary.a: CXX_STATIC_LIBRARY_LINKER__pacmanLogicLibrary_Debug pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/datastruct/Pos.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/enum/Direction.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/singleton/Random.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/factory/LevelFactory.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/ghost/Blinky.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/Entity.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/ghost/Ghost.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Level.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/Model.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/Pacman.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/PathGenerator.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/other/PathNode.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/Consumable.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/Dot.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/powerup/PowerDot.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Map.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Leaderboard.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Subject.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Stopwatch.cpp.o
+build pacmanLogicLibrary/libpacmanLogicLibrary.a: CXX_STATIC_LIBRARY_LINKER__pacmanLogicLibrary_Debug pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/datastruct/Pos.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/enum/Direction.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/singleton/Random.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/factory/LevelFactory.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/ghost/Blinky.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/Entity.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/ghost/Ghost.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Level.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/Model.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/Pacman.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/PathGenerator.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/other/PathNode.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/Consumable.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/Dot.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/powerup/PowerDot.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Map.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Leaderboard.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Subject.cpp.o
   ARCH_FLAGS = -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6
   LANGUAGE_COMPILE_FLAGS = -g
   OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir

@@ -8,8 +8,12 @@
 class StateFactory {
 public:
     SFMLFactory sfmlFactory;
+    int screenWidth;
+    int screenHeight;
 public:
-    [[nodiscard]] std::unique_ptr<State> createMenuState(StateManager *stateManager) const;
+    explicit StateFactory(const SFMLFactory &sfmlFactory, int screenWidth, int screenHeight);
+public:
+    [[nodiscard]] std::shared_ptr<State> createMenuState(StateManager *stateManager) const;
 };
 
 

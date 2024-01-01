@@ -22,6 +22,8 @@ set(SRC
         src/factory/SFMLFactory.cpp
         src/factory/StateFactory.cpp
         src/Stopwatch.cpp
+        src/exc/PacmanSfmlException.h
+        src/exc/FactoryException.h
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

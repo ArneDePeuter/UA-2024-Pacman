@@ -2,22 +2,23 @@
 #define PACMANSFMLLIBRARY_STATEMANAGER_H
 
 #include <stack>
-#include "State.h"
 #include <memory>
 #include "../factory/StateFactory.h"
 
+class State;
+
 class StateManager {
 private:
-    std::stack<std::unique_ptr<State>> stateStack;
+    std::stack<std::shared_ptr<State>> stateStack;
     StateFactory stateFactory;
 public:
     explicit StateManager(const StateFactory &stateFactory);
 public:
     /**
-     * Returns a reference to the current state
+     * Returns the current state
      * @return
      */
-    State &getCurrentState();
+    const std::shared_ptr<State> &getCurrentState();
     /**
      * Removes the last state from the stack.
      */

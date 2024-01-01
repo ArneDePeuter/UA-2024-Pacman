@@ -13,7 +13,9 @@ void State::clickButtons(float x, float y) {
 }
 
 void State::render(sf::RenderWindow &window) {
+    window.clear();
     renderButtons(window);
+    window.display();
 }
 
 void State::update() {}

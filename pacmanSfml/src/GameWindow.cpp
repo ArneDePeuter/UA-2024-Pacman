@@ -1,5 +1,4 @@
 #include "GameWindow.h"
-#include "./factory/StateFactory.h"
 #include <thread>
 
 GameWindow::GameWindow(int screenWidth, int screenHeight, int fps, const StateManager &stateManager)
@@ -30,17 +29,17 @@ void GameWindow::updateLoop() {
                 running = false;
                 break;
             } else {
-                stateManager.getCurrentState().handleEvent(event);
+                stateManager.getCurrentState()->handleEvent(event);
             }
         }
-        stateManager.getCurrentState().update();
+        stateManager.getCurrentState()->update();
     }
 }
 
 void GameWindow::renderLoop() {
     stopwatch.prepare();
     while (running) {
-        stateManager.getCurrentState().render(window);
+        stateManager.getCurrentState()->render(window);
         stopwatch.tick();
     }
 }

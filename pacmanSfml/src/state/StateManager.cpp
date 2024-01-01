@@ -5,8 +5,8 @@ StateManager::StateManager(const StateFactory &stateFactory)
     stateStack.push(stateFactory.createMenuState(this));
 }
 
-State &StateManager::getCurrentState() {
-    return *stateStack.top();
+const std::shared_ptr<State> &StateManager::getCurrentState() {
+    return stateStack.top();
 }
 
 void StateManager::pop() {
