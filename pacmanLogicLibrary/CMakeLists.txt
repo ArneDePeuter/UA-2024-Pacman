@@ -25,13 +25,13 @@ set(SRC
         src/model/entity/Pacman.cpp
         src/PathGenerator.cpp
         src/model/other/PathNode.cpp
-        src/Score.cpp
         src/model/consumable/Consumable.h
         src/model/consumable/Consumable.cpp
         src/model/consumable/Dot.cpp
         src/model/consumable/powerup/PowerDot.cpp
         src/Map.cpp
         src/factory/ViewFactory.h
+        src/Leaderboard.cpp
 )
 
 add_library(pacmanLogicLibrary ${SRC})

@@ -34,6 +34,14 @@ void Ghost::updatePath() {
 }
 
 void Ghost::updateState(float deltaTimeSeconds) {
+    if (state == GhostState::killed && lastNode == spawnNode) {
+        state = GhostState::scatter;
+        durationSeconds = 5;
+        forceFinish = false;
+        counterSeconds = 0;
+        return;
+    }
+
     counterSeconds += deltaTimeSeconds;
 
     if (counterSeconds > durationSeconds) {
@@ -51,10 +59,14 @@ void Ghost::updateState(float deltaTimeSeconds) {
 }
 
 void Ghost::requestState(GhostState newState, float newDurationSeconds, bool newForceFinish) {
-    if (forceFinish) {
+    if (forceFinish && !newForceFinish) {
         return;
     }
     state = newState;
     durationSeconds = newDurationSeconds;
     forceFinish = newForceFinish;
+}
+
+bool Ghost::isEdible() const {
+    return state == GhostState::feared;
 }

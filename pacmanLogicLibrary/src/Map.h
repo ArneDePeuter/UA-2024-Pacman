@@ -10,6 +10,7 @@ private:
     int width;
     int height;
     std::vector<std::vector<std::shared_ptr<Consumable>>> consumables;
+    int consumableCount;
     std::vector<std::vector<std::shared_ptr<PathNode>>> pathNodes;
     std::shared_ptr<PathNode> ghostRespawn;
 public:
@@ -52,6 +53,11 @@ public:
      * @return
      */
     [[nodiscard]] const std::shared_ptr<PathNode> &getGhostRespawn() const;
+    /**
+     * Returns true if the map has consumables
+     * @return
+     */
+    [[nodiscard]] bool hasConsumables() const;
 };
 
 

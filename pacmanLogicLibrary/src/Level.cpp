@@ -1,7 +1,7 @@
 #include "Level.h"
 
-Level::Level(const std::shared_ptr<Pacman> &pacman, const std::forward_list<std::shared_ptr<Ghost>> &ghosts, const Map &map, const std::shared_ptr<Score> &score)
-: pacman(pacman), ghosts(ghosts), map(map), score(score) {}
+Level::Level(const std::shared_ptr<Pacman> &pacman, const std::forward_list<std::shared_ptr<Ghost>> &ghosts, const Map &map)
+: pacman(pacman), ghosts(ghosts), map(map), score(0), gameOver(false), gameWon(false) {}
 
 void Level::requestDirection(Direction direction) {
     pacman->requestDirection(direction);
@@ -13,14 +13,39 @@ void Level::tick(float deltaTimeSeconds) {
     for (const auto &ghost: ghosts) {
         ghost->updatePath();
         ghost->updatePosition(deltaTimeSeconds);
+
+        if (pacman->getDist(*ghost) < 1) {
+            if (ghost->isEdible()) {
+                ghost->requestState(GhostState::killed, 100000, true);
+                addScore(100);
+            } else {
+                gameOver = true;
+            }
+        }
     }
 
     std::shared_ptr<Consumable> consumable = map.getConsumable(pacman->getPos());
     if (consumable != nullptr) {
         consumable->consume(this);
         map.removeConsumable(consumable);
+        if (!map.hasConsumables()) {
+            gameWon = true;
+        }
     }
 }
 
+void Level::addScore(float amount) {
+    score += amount;
+}
 
+float Level::getScore() const {
+    return score;
+}
 
+bool Level::isGameOver() const {
+    return gameOver;
+}
+
+bool Level::isGameWon() const {
+    return gameWon;
+}

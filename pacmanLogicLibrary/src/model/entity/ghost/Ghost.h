@@ -33,12 +33,18 @@ public:
      */
     void updateState(float deltaTimeSeconds);
     /**
-     * Request a new state, if the current state is forceFinish. It wont be applied.
+     * Request a new state, if the current state is forceFinish and the requested is not. It wont be applied.
      * @param state
      * @param durationSeconds
      * @param forceFinish
      */
     void requestState(GhostState newState, float newDurationSeconds, bool newForceFinish);
+public:
+    /**
+     * true if pacman can eat the ghost
+     * @return
+     */
+    [[nodiscard]] bool isEdible() const;
     /**
      * Get the target for the case state
      */
