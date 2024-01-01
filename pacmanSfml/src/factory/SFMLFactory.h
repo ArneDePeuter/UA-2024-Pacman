@@ -1,0 +1,10 @@
+#ifndef PACMANSFML_SFMLFACTORY_H
+#define PACMANSFML_SFMLFACTORY_H
+
+
+class SFMLFactory {
+
+};
+
+
+#endif //PACMANSFML_SFMLFACTORY_H

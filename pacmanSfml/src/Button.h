@@ -4,10 +4,15 @@
 #include <SFML/Graphics.hpp>
 
 class Button {
-    float x, y, width, height;
-
-
+    sf::RectangleShape rect;
+    sf::Text text;
+    std::function<void()> pressFunction;
+public:
+    Button(const sf::RectangleShape &rect, const sf::Text &text, const std::function<void()> &pressFunction);
+public:
+    [[nodiscard]] bool isPressed(float x, float y) const;
+    void press() const;
+    void draw(sf::RenderWindow &window);
 };
-
 
 #endif //PACMANSFMLLIBRARY_BUTTON_H

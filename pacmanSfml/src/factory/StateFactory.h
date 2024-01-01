@@ -1,0 +1,10 @@
+#ifndef PACMANSFML_STATEFACTORY_H
+#define PACMANSFML_STATEFACTORY_H
+
+
+class StateFactory {
+
+};
+
+
+#endif //PACMANSFML_STATEFACTORY_H

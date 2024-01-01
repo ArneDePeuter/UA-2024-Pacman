@@ -19,6 +19,8 @@ set(SRC
         src/state/State.cpp
         src/state/StateManager.cpp
         src/Button.cpp
+        src/factory/SFMLFactory.cpp
+        src/factory/StateFactory.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)
