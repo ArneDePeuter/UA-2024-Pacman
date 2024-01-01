@@ -32,6 +32,9 @@ set(SRC
         src/Map.cpp
         src/factory/ViewFactory.h
         src/Leaderboard.cpp
+        src/Subject.cpp
+        src/enum/SubjectEvent.h
+        src/Observer.h
 )
 
 add_library(pacmanLogicLibrary ${SRC})
