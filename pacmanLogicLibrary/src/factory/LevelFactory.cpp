@@ -5,7 +5,7 @@
 
 using namespace nlohmann;
 
-Level LevelFactory::fromJson(const std::string &filename, const std::shared_ptr<Score> &score, ViewFactory *viewFactory) {
+Level LevelFactory::fromJson(const std::string &filename, ViewFactory *viewFactory) {
     std::ifstream file(filename);
     if (!file.is_open()) {
         throw OpenError(filename);
@@ -30,13 +30,13 @@ Level LevelFactory::fromJson(const std::string &filename, const std::shared_ptr<
         const std::shared_ptr<PathNode> &ghostStartNode = map.getPathNode(Pos(ghostPos[0], ghostPos[1]));
 
         if (type == "blinky") {
-            std::shared_ptr<Blinky> blinky = std::make_shared<Blinky>(ghostStartNode, ghostSpeed, GhostStateManager::frozen, respawn, pacman);
+            std::shared_ptr<Blinky> blinky = std::make_shared<Blinky>(ghostStartNode, ghostSpeed, respawn, GhostState::frozen, 10, true, pacman);
             viewFactory->createBlinkyView(blinky);
             ghosts.push_front(blinky);
         }
     }
 
-    return {pacman, ghosts, map, score};
+    return {pacman, ghosts, map, viewFactory};
 }
 
 Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec, ViewFactory *viewFactory) {
@@ -114,4 +114,5 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
             prevNode = currNode;
         }
     }
+    return map;
 }

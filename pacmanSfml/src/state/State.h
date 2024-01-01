@@ -1,0 +1,10 @@
+#ifndef PACMANSFMLLIBRARY_STATE_H
+#define PACMANSFMLLIBRARY_STATE_H
+
+
+class State {
+
+};
+
+
+#endif //PACMANSFMLLIBRARY_STATE_H

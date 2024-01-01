@@ -8,17 +8,19 @@
 #include "./Map.h"
 #include <memory>
 #include <forward_list>
+#include "./factory/ViewFactory.h"
 
 class Level {
 private:
     std::shared_ptr<Pacman> pacman;
     std::forward_list<std::shared_ptr<Ghost>> ghosts;
+    ViewFactory *viewFactory;
     Map map;
     float score;
     bool gameOver;
     bool gameWon;
 public:
-    Level(const std::shared_ptr<Pacman> &pacman, const std::forward_list<std::shared_ptr<Ghost>> &ghosts, const Map &map);
+    Level(const std::shared_ptr<Pacman> &pacman, const std::forward_list<std::shared_ptr<Ghost>> &ghosts, const Map &map, ViewFactory *viewFactory);
 public:
     /**
      * Request a direction for the pacmanLogicLibrary

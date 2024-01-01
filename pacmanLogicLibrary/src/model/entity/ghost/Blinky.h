@@ -8,7 +8,7 @@ class Blinky: public Ghost {
 private:
     std::shared_ptr<Pacman> pacman;
 public:
-    Blinky(const std::shared_ptr<PathNode> &startNode, float speed, GhostStateManager state, const std::shared_ptr<PathNode> &prisonNode, const std::shared_ptr<Pacman> &pacman);
+    Blinky(const std::shared_ptr<PathNode> &startNode, float speed, const std::shared_ptr<PathNode> &respawn, GhostState state, float durationSeconds, bool forceFinish, const std::shared_ptr<Pacman> &pacman);
 public:
     /**
      * Get the target for the case state

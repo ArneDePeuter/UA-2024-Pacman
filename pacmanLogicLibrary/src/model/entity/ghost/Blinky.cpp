@@ -1,8 +1,10 @@
 #include "Blinky.h"
 
-Blinky::Blinky(const std::shared_ptr<PathNode> &startNode, float speed, GhostStateManager state, const std::shared_ptr<PathNode> &prisonNode, const std::shared_ptr<Pacman> &pacman)
-: Ghost(startNode, speed, state, prisonNode), pacman(pacman) {}
+Blinky::Blinky(const std::shared_ptr<PathNode> &startNode, float speed, const std::shared_ptr<PathNode> &respawn,
+               GhostState state, float durationSeconds, bool forceFinish, const std::shared_ptr<Pacman> &pacman)
+: Ghost(startNode, speed, respawn, state, durationSeconds, forceFinish), pacman(pacman) {}
 
 const std::shared_ptr<PathNode> &Blinky::getChaseTarget() const {
     return pacman->getTargetNode();
 }
+
