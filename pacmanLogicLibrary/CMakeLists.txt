@@ -35,7 +35,6 @@ set(SRC
         src/Subject.cpp
         src/enum/SubjectEvent.h
         src/Observer.h
-        src/Stopwatch.cpp
 )
 
 add_library(pacmanLogicLibrary ${SRC})

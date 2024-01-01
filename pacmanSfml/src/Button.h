@@ -12,7 +12,7 @@ public:
 public:
     [[nodiscard]] bool isPressed(float x, float y) const;
     void press() const;
-    void draw(sf::RenderWindow &window);
+    void draw(sf::RenderWindow &window) const;
 };
 
 #endif //PACMANSFMLLIBRARY_BUTTON_H

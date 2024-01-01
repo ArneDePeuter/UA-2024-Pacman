@@ -12,6 +12,10 @@ public:
     explicit Stopwatch(const std::chrono::nanoseconds &freezeTime = std::chrono::nanoseconds(0));
 public:
     /**
+     * Set the lastTime for stopwatch to current time, handy for perfect deltaTime values
+     */
+    void prepare();
+    /**
      * Tick the clock, if there is a freezeTime the caller thread is frozen for that time
      */
     void tick();

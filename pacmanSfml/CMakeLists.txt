@@ -15,12 +15,13 @@ set(PACMAN_LOGIC_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/pacmanLogicLibrary)
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../pacmanLogicLibrary ${PACMAN_LOGIC_BINARY_DIR})
 
 set(SRC
-        src/Game.cpp
+        src/GameWindow.cpp
         src/state/State.cpp
         src/state/StateManager.cpp
         src/Button.cpp
         src/factory/SFMLFactory.cpp
         src/factory/StateFactory.cpp
+        src/Stopwatch.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

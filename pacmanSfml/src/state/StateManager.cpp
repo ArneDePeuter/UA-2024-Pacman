@@ -1,11 +1,12 @@
 #include "StateManager.h"
 
-State &StateManager::getCurrentState() {
-    return *stateStack.top();
+StateManager::StateManager(const StateFactory &stateFactory)
+: stateFactory(stateFactory) {
+    stateStack.push(stateFactory.createMenuState(this));
 }
 
-void StateManager::push(std::unique_ptr<State> newState) {
-    stateStack.push(std::move(newState));
+State &StateManager::getCurrentState() {
+    return *stateStack.top();
 }
 
 void StateManager::pop() {

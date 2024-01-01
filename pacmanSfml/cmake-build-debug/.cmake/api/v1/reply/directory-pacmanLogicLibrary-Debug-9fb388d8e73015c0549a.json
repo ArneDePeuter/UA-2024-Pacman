@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "pacmanLogicLibrary",
+		"source" : "/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary"
+	}
+}

@@ -24,3 +24,7 @@ float Stopwatch::getDeltaTimeSeconds() const {
     std::chrono::duration<float> dtSeconds = std::chrono::duration_cast<std::chrono::duration<float>>(deltaTime);
     return dtSeconds.count();;
 }
+
+void Stopwatch::prepare() {
+    lastTime = std::chrono::high_resolution_clock::now();
+}

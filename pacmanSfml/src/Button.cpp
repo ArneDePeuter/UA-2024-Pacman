@@ -15,7 +15,7 @@ void Button::press() const {
     pressFunction();
 }
 
-void Button::draw(sf::RenderWindow &window) {
+void Button::draw(sf::RenderWindow &window) const {
     window.draw(rect);
     window.draw(text);
 }

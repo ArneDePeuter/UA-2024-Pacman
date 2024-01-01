@@ -4,24 +4,20 @@
 #include <stack>
 #include "State.h"
 #include <memory>
+#include "../factory/StateFactory.h"
 
 class StateManager {
 private:
     std::stack<std::unique_ptr<State>> stateStack;
+    StateFactory stateFactory;
 public:
-    StateManager() = default;
+    explicit StateManager(const StateFactory &stateFactory);
 public:
     /**
      * Returns a reference to the current state
      * @return
      */
     State &getCurrentState();
-    /**
-     * Adds a new state to the stack.
-     * @param newState
-     */
-    void push(std::unique_ptr<State> newState);
-
     /**
      * Removes the last state from the stack.
      */
