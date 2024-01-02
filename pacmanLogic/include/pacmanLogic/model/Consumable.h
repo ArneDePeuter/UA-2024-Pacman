@@ -6,7 +6,7 @@
 class Level;
 
 class Consumable: public Model {
-private:
+protected:
     float value;
 public:
     explicit Consumable(const Pos &pos, float value);

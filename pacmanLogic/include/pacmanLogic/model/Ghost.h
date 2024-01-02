@@ -41,10 +41,15 @@ public:
     void requestState(GhostState newState, float newDurationSeconds, bool newForceFinish);
 public:
     /**
-     * true if pacmanLogic can eat the ghost
+     * true if pacman can eat the ghost
      * @return
      */
     [[nodiscard]] bool isEdible() const;
+    /**
+     * True if the pacman can die from the ghost
+     * @return
+     */
+    [[nodiscard]] bool isDeadly() const;
     /**
      * Get the target for the case state
      */

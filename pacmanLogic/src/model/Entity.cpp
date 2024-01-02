@@ -7,15 +7,22 @@ void Entity::updatePosition(float deltaTimeSeconds) {
     float distance = speed * deltaTimeSeconds;
     float distanceToTarget, smallestDistance;
 
+    bool moved = false;
     while (distance > 0 && targetNode != nullptr) {
+        moved = true;
         distanceToTarget = getDist(*targetNode);
         smallestDistance = std::min(distance, distanceToTarget);
 
         move(smallestDistance);
+        notify(SubjectEvent::moved);
         distance -= smallestDistance;
 
         if (smallestDistance == distanceToTarget) {
+            Direction prevDir = getDirection();
             setTargetNode(getNextTargetNode());
+            if (prevDir != getDirection()) {
+                notify(SubjectEvent::changedDirection);
+            }
         }
     }
 }

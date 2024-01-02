@@ -15,8 +15,8 @@ Level LevelFactory::fromJson(const std::string &filename, ViewFactory *viewFacto
 
     Map map = createMap(jsonContent["map"], viewFactory);
 
-    std::vector<float> pacPos = jsonContent["pacmanLogic"]["pos"];
-    float pacSpeed = jsonContent["pacmanLogic"]["speed"];
+    std::vector<float> pacPos = jsonContent["pacman"]["pos"];
+    float pacSpeed = jsonContent["pacman"]["speed"];
     const std::shared_ptr<PathNode> &pacStartNode = map.getPathNode(Pos(pacPos[0], pacPos[1]));
     std::shared_ptr<Pacman> pacman = std::make_shared<Pacman>(pacStartNode, pacSpeed);
     viewFactory->createPacmanView(pacman);
@@ -44,7 +44,7 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
     int height = (int)mapVec.size();
     Map map(width, height);
 
-    for (int y = 0; y < height; ++y) {
+    for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
             const std::string &s = mapVec[y][x];
             if (s == "*") {
@@ -57,6 +57,8 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
                 viewFactory->createPowerDotView(powerDot);
             }
 
+            if (x == 0 || x == width - 1 || y == 0 || y == height - 1) continue;
+
             bool top = mapVec[y-1][x] == "#";
             bool bottom = mapVec[y+1][x] == "#";
             bool left = mapVec[y][x-1] == "#";
@@ -67,7 +69,7 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
                 map.addPathNode(newNode);
                 viewFactory->createPathNodeView(newNode);
                 if (s == "S") {
-                        map.setGhostRespawn(newNode);
+                    map.setGhostRespawn(newNode);
                 }
             }
         }

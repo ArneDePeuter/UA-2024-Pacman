@@ -38,6 +38,13 @@ public:
      * @param amount
      */
     void addScore(float amount);
+    /**
+     * Applies an effect to every ghost in the game
+     * @param state
+     * @param duration
+     * @param forced
+     */
+    void applyGlobalGhostEffect(GhostState state, float duration, bool forced);
 public:
     /**
      * Get the score of the game

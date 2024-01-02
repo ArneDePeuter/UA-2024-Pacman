@@ -39,6 +39,7 @@ void Ghost::updateState(float deltaTimeSeconds) {
         durationSeconds = 5;
         forceFinish = false;
         counterSeconds = 0;
+        notify(SubjectEvent::changedState);
         return;
     }
 
@@ -55,6 +56,7 @@ void Ghost::updateState(float deltaTimeSeconds) {
         }
         forceFinish = false;
         counterSeconds = 0;
+        notify(SubjectEvent::changedState);
     }
 }
 
@@ -65,8 +67,13 @@ void Ghost::requestState(GhostState newState, float newDurationSeconds, bool new
     state = newState;
     durationSeconds = newDurationSeconds;
     forceFinish = newForceFinish;
+    notify(SubjectEvent::changedState);
 }
 
 bool Ghost::isEdible() const {
     return state == GhostState::feared;
+}
+
+bool Ghost::isDeadly() const {
+    return !isEdible() && state != GhostState::killed;
 }
