@@ -42,6 +42,20 @@ void Game::updateLoop() {
             if (event.type == sf::Event::Closed) {
                 running = false;
                 break;
+            } else if (event.type == sf::Event::KeyPressed && level != nullptr) {
+                switch (event.key.code)
+                {
+                    case sf::Keyboard::Up:
+                        level->requestDirection(Direction::up); break;
+                    case sf::Keyboard::Down:
+                        level->requestDirection(Direction::down); break;
+                    case sf::Keyboard::Left:
+                        level->requestDirection(Direction::left); break;
+                    case sf::Keyboard::Right:
+                        level->requestDirection(Direction::right); break;
+                    default:
+                        return;
+                }
             }
         }
         if (!levelPaused && level != nullptr) {
