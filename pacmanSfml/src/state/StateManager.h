@@ -20,6 +20,11 @@ public:
      */
     const std::shared_ptr<State> &getCurrentState();
     /**
+     * Push playing state to the stack with a given level file
+     * @param levelFile
+     */
+    void pushPlayingState(const std::string &levelFile);
+    /**
      * Removes the last state from the stack.
      */
     void pop();

@@ -28,6 +28,12 @@ set(SRC
     src/exc/PacmanSfmlException.h
     src/exc/FactoryException.h
     src/state/PlayingState.cpp
+    src/view/PacmanView.cpp
+    src/singleton/Mp3.cpp
+    src/singleton/Camera.cpp
+        src/view/SpriteView.cpp
+        src/view/LevelView.cpp
+        src/view/View.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

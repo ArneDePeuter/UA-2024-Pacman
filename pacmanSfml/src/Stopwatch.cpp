@@ -1,7 +1,7 @@
 #include "Stopwatch.h"
 #include <thread>
 
-Stopwatch::Stopwatch(const std::chrono::nanoseconds &freezeTime): freezeTime(freezeTime), deltaTime() {}
+Stopwatch::Stopwatch(const std::chrono::nanoseconds &freezeTime): freezeTime(freezeTime), deltaTime(0) {}
 
 void Stopwatch::tick() {
     std::chrono::time_point<std::chrono::high_resolution_clock> currentTime = std::chrono::high_resolution_clock::now();
@@ -27,4 +27,5 @@ float Stopwatch::getDeltaTimeSeconds() const {
 
 void Stopwatch::prepare() {
     lastTime = std::chrono::high_resolution_clock::now();
+    deltaTime = std::chrono::nanoseconds(0);
 }

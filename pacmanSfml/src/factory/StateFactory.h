@@ -2,6 +2,7 @@
 #define PACMANSFML_STATEFACTORY_H
 
 #include "../state/State.h"
+#include "../state/PlayingState.h"
 #include "./SFMLFactory.h"
 #include <memory>
 
@@ -14,6 +15,7 @@ public:
     explicit StateFactory(const SFMLFactory &sfmlFactory, int screenWidth, int screenHeight);
 public:
     [[nodiscard]] std::shared_ptr<State> createMenuState(StateManager *stateManager) const;
+    [[nodiscard]] std::shared_ptr<PlayingState> createLevelState(StateManager *stateManager, const std::string &levelFile);
 };
 
 

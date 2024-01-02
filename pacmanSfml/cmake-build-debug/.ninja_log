@@ -1,13 +1,11 @@
 # ninja log v5
 1	2256	1704156262484109768	CMakeFiles/pacmanSfml.dir/src/Button.cpp.o	a4b031312a5c04
-1	2274	1704156262504005833	CMakeFiles/pacmanSfml.dir/src/factory/SFMLFactory.cpp.o	20836370b3d47ea3
 0	2362	1704156262593578035	CMakeFiles/pacmanSfml.dir/src/state/State.cpp.o	9f2933811bed158b
+1	2274	1704156262504005833	CMakeFiles/pacmanSfml.dir/src/factory/SFMLFactory.cpp.o	20836370b3d47ea3
 1	2466	1704156262693669039	CMakeFiles/pacmanSfml.dir/src/state/StateManager.cpp.o	14dafc634f38f44a
 2	2612	1704156262836909519	CMakeFiles/pacmanSfml.dir/src/factory/StateFactory.cpp.o	d6a967769e634cad
 0	2617	1704156262845343220	CMakeFiles/pacmanSfml.dir/src/GameWindow.cpp.o	d7b41442ef661485
 2265	3450	1704156263686551255	CMakeFiles/pacmanSfml.dir/src/Stopwatch.cpp.o	279c1f86a109b0e1
-2275	3736	1704156263979474218	CMakeFiles/pacmanSfml.dir/src/state/PlayingState.cpp.o	c46ae5b385deb4f
-2362	3913	1704156264157245771	CMakeFiles/pacmanSfml.dir/main.cpp.o	c38ded6a2de9ac86
-3914	4010	1704156264260356930	pacmanSfml	3c716b520ff54d55
-10	1407	1704156281278181740	CMakeFiles/pacmanSfml.dir/main.cpp.o	c38ded6a2de9ac86
 1408	1503	1704156281381466261	pacmanSfml	3c716b520ff54d55
+2275	3736	1704156263979474218	CMakeFiles/pacmanSfml.dir/src/state/PlayingState.cpp.o	c46ae5b385deb4f
+10	1407	1704156281278181740	CMakeFiles/pacmanSfml.dir/main.cpp.o	c38ded6a2de9ac86

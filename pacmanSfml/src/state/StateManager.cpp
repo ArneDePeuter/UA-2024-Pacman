@@ -12,3 +12,7 @@ const std::shared_ptr<State> &StateManager::getCurrentState() {
 void StateManager::pop() {
     stateStack.pop();
 }
+
+void StateManager::pushPlayingState(const std::string &levelFile) {
+    stateStack.push(stateFactory.createLevelState(this, levelFile));
+}
