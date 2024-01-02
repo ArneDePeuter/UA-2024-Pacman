@@ -68,7 +68,7 @@ std::forward_list<std::shared_ptr<PathNode>> PathGenerator::AStar(const std::sha
     return path;
 }
 
-std::forward_list<std::shared_ptr<PathNode>> PathGenerator::RandomPath(const std::shared_ptr<PathNode> &start, int size) {
+std::forward_list<std::shared_ptr<PathNode>> PathGenerator::RandomPath(std::shared_ptr<PathNode> start, int size) {
     std::vector<std::shared_ptr<PathNode>> pathVec;
     std::vector<Direction> dirVec = allDirections(true);
 

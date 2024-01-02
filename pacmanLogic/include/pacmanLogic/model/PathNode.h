@@ -23,7 +23,7 @@ public:
      * @param direction
      * @return
      */
-    [[nodiscard]] const std::shared_ptr<PathNode> &getNeighbour(Direction direction) const;
+    [[nodiscard]] std::shared_ptr<PathNode> getNeighbour(Direction direction) const;
 };
 
 

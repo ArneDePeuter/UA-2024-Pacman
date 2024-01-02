@@ -18,7 +18,7 @@ public:
     /**
      * Get the next target node.
      */
-    const std::shared_ptr<PathNode> &getNextTargetNode() override;
+    [[nodiscard]] std::shared_ptr<PathNode> getNextTargetNode() override;
 };
 
 

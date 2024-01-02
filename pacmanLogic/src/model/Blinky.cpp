@@ -4,7 +4,7 @@ Blinky::Blinky(const std::shared_ptr<PathNode> &startNode, float speed, const st
                GhostState state, float durationSeconds, bool forceFinish, const std::shared_ptr<Pacman> &pacman)
 : Ghost(startNode, speed, respawn, state, durationSeconds, forceFinish), pacman(pacman) {}
 
-const std::shared_ptr<PathNode> &Blinky::getChaseTarget() const {
-    return pacman->getTargetNode();
+std::shared_ptr<PathNode> Blinky::getChaseTarget() const {
+    return pacman->getLastNode();
 }
 

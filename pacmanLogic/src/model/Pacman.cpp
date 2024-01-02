@@ -11,7 +11,7 @@ void Pacman::requestDirection(Direction newDirection) {
     }
 }
 
-const std::shared_ptr<PathNode> &Pacman::getNextTargetNode() {
+std::shared_ptr<PathNode> Pacman::getNextTargetNode() {
     if (requestedDirection != Direction::none) {
         const std::shared_ptr<PathNode> &nextTargetNode = targetNode->getNeighbour(requestedDirection);
         if (nextTargetNode != nullptr) {

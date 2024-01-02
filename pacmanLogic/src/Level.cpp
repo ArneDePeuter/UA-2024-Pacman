@@ -11,6 +11,7 @@ void Level::tick(float deltaTimeSeconds) {
     pacman->updatePosition(deltaTimeSeconds);
 
     for (const auto &ghost: ghosts) {
+        ghost->updateState(deltaTimeSeconds);
         ghost->updatePath();
         ghost->updatePosition(deltaTimeSeconds);
 
@@ -51,7 +52,6 @@ bool Level::isGameOver() const {
 bool Level::isGameWon() const {
     return gameWon;
 }
-
 
 void Level::applyGlobalGhostEffect(GhostState state, float duration, bool forced) {
     for (const auto &ghost: ghosts) {

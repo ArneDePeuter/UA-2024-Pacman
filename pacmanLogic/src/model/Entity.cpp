@@ -1,7 +1,7 @@
 #include "../../include/pacmanLogic/model/Entity.h"
 
 Entity::Entity(const std::shared_ptr<PathNode> &startNode, float speed)
-: Model(Pos(startNode->getPos().getX(), startNode->getPos().getY())), speed(speed), targetNode(startNode), direction(Direction::none) {}
+: Model(Pos(startNode->getPos().getX(), startNode->getPos().getY())), speed(speed), targetNode(startNode), lastNode(startNode), direction(Direction::none) {}
 
 void Entity::updatePosition(float deltaTimeSeconds) {
     float distance = speed * deltaTimeSeconds;
@@ -18,6 +18,7 @@ void Entity::updatePosition(float deltaTimeSeconds) {
         distance -= smallestDistance;
 
         if (smallestDistance == distanceToTarget) {
+            lastNode = targetNode;
             setTargetNode(getNextTargetNode());
         }
     }
@@ -78,6 +79,11 @@ void Entity::updateDirection() {
     }
 }
 
-const std::shared_ptr<PathNode> &Entity::getTargetNode() const {
+std::shared_ptr<PathNode> Entity::getLastNode() const {
+    return lastNode;
+}
+
+std::shared_ptr<PathNode> Entity::getTargetNode() const {
     return targetNode;
 }
+

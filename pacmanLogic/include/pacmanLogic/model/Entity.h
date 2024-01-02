@@ -8,6 +8,7 @@
 class Entity: public Model {
 protected:
     std::shared_ptr<PathNode> targetNode;
+    std::shared_ptr<PathNode> lastNode;
     float speed;
     Direction direction;
 public:
@@ -19,10 +20,13 @@ public:
      */
     [[nodiscard]] Direction getDirection() const;
     /**
+     * Get the last node
+     */
+    std::shared_ptr<PathNode> getLastNode() const;
+    /**
      * Get the target node
      */
-    const std::shared_ptr<PathNode> &getTargetNode() const;
-
+    std::shared_ptr<PathNode> getTargetNode() const;
 public:
     /**
      * Update the position of the entity.
@@ -37,7 +41,7 @@ public:
     /**
      * Get the next target node.
      */
-    virtual const std::shared_ptr<PathNode> &getNextTargetNode()=0;
+    virtual std::shared_ptr<PathNode> getNextTargetNode()=0;
     /**
      * Set the targetNode and update the direction accordingly.
      * @param newTargetNode

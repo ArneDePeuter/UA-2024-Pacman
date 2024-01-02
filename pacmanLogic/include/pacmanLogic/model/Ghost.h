@@ -12,7 +12,6 @@ private:
     bool forceFinish;
     float counterSeconds;
 
-    std::shared_ptr<PathNode> lastNode;
     std::shared_ptr<PathNode> spawnNode;
     std::shared_ptr<PathNode> respawn;
     std::forward_list<std::shared_ptr<PathNode>> path;
@@ -22,7 +21,7 @@ public:
     /**
      * Get the next target node.
      */
-    const std::shared_ptr<PathNode> &getNextTargetNode() override;
+    std::shared_ptr<PathNode> getNextTargetNode() override;
     /**
      * Update the current path depending on the current state
      */
@@ -51,9 +50,14 @@ public:
      */
     [[nodiscard]] bool isDeadly() const;
     /**
+     * Get the current state of the ghost
+     * @return
+     */
+    [[nodiscard]] GhostState getState() const;
+    /**
      * Get the target for the case state
      */
-     [[nodiscard]] virtual const std::shared_ptr<PathNode> &getChaseTarget() const=0;
+     [[nodiscard]] virtual std::shared_ptr<PathNode> getChaseTarget() const=0;
 };
 
 

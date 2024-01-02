@@ -11,6 +11,6 @@ void PathNode::setNeighbour(Direction direction, const std::shared_ptr<PathNode>
     neighbours[direction] = pathNode;
 }
 
-const std::shared_ptr<PathNode> &PathNode::getNeighbour(Direction direction) const {
+std::shared_ptr<PathNode> PathNode::getNeighbour(Direction direction) const {
     return neighbours.at(direction);
 }

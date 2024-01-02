@@ -2,17 +2,14 @@
 #include "../../include/pacmanLogic/PathGenerator.h"
 
 Ghost::Ghost(const std::shared_ptr<PathNode> &startNode, float speed, const std::shared_ptr<PathNode> &respawn, GhostState state, float durationSeconds, bool forceFinish)
-: Entity(startNode, speed), spawnNode(startNode), lastNode(startNode), respawn(respawn), state(state), durationSeconds(durationSeconds), forceFinish(forceFinish), counterSeconds(0) {}
+: Entity(startNode, speed), spawnNode(startNode), respawn(respawn), state(state), durationSeconds(durationSeconds), forceFinish(forceFinish), counterSeconds(0) {}
 
-const std::shared_ptr<PathNode> &Ghost::getNextTargetNode() {
-    // A static null shared_ptr for cases when path is empty
-    static const std::shared_ptr<PathNode> nullNode = nullptr;
+std::shared_ptr<PathNode> Ghost::getNextTargetNode() {
     if (path.empty()) {
-        return nullNode;
+        return nullptr;
     }
 
-    lastNode = targetNode;
-    const std::shared_ptr<PathNode> &nextTargetNode = path.front();
+    std::shared_ptr<PathNode> nextTargetNode = path.front();
     path.pop_front();
 
     return nextTargetNode;
@@ -54,6 +51,7 @@ void Ghost::updateState(float deltaTimeSeconds) {
                 state = GhostState::scatter;
                 durationSeconds = 5;
                 forceFinish = false;
+                break;
             default:
                 state = GhostState::chase;
                 durationSeconds = 5;
@@ -82,4 +80,8 @@ bool Ghost::isEdible() const {
 
 bool Ghost::isDeadly() const {
     return !isEdible() && state != GhostState::killed;
+}
+
+GhostState Ghost::getState() const {
+    return state;
 }

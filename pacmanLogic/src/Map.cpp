@@ -24,15 +24,15 @@ void Map::removeConsumable(const std::shared_ptr<Consumable> &consumable) {
     }
 }
 
-const std::shared_ptr<Consumable> &Map::getConsumable(const Pos &pos) const {
+std::shared_ptr<Consumable> Map::getConsumable(const Pos &pos) const {
     return consumables[(int)std::roundf(pos.getY())][(int)std::roundf(pos.getX())];
 }
 
-const std::shared_ptr<PathNode> &Map::getPathNode(const Pos &pos) const {
+std::shared_ptr<PathNode> Map::getPathNode(const Pos &pos) const {
     return pathNodes[(int)std::roundf(pos.getY())][(int)std::roundf(pos.getX())];
 }
 
-const std::shared_ptr<PathNode> &Map::getGhostRespawn() const {
+std::shared_ptr<PathNode> Map::getGhostRespawn() const {
     return ghostRespawn;
 }
 

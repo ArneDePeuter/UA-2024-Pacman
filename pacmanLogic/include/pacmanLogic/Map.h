@@ -41,18 +41,18 @@ public:
      * @param pos
      * @return
      */
-    [[nodiscard]] const std::shared_ptr<Consumable> &getConsumable(const Pos &pos) const;
+    [[nodiscard]] std::shared_ptr<Consumable> getConsumable(const Pos &pos) const;
     /**
      * Retrieve a pathNode at a given positions
      * @param pos
      * @return
      */
-    [[nodiscard]] const std::shared_ptr<PathNode> &getPathNode(const Pos &pos) const;
+    [[nodiscard]] std::shared_ptr<PathNode> getPathNode(const Pos &pos) const;
     /**
      * Get the ghost respawn node
      * @return
      */
-    [[nodiscard]] const std::shared_ptr<PathNode> &getGhostRespawn() const;
+    [[nodiscard]] std::shared_ptr<PathNode> getGhostRespawn() const;
     /**
      * Returns true if the map has consumables
      * @return
