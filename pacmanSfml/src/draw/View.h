@@ -1,13 +1,12 @@
 #ifndef PACMANSFML_VIEW_H
 #define PACMANSFML_VIEW_H
 
-#include <SFML/Graphics.hpp>
+#include "DrawAble.h"
+#include <pacmanLogic/Observer.h>
 
-class View {
+class View: public DrawAble, public Observer {
 public:
     View() = default;
-public:
-    virtual void draw(sf::RenderWindow &window)=0;
 };
 
 

@@ -21,3 +21,10 @@ std::pair<float, float> Camera::getViewPos(float worldX, float worldY) const {
 std::pair<float, float> Camera::getSpriteScale(float textureWidth, float textureHeight) const {
     return {windowContext.factor.first/textureWidth, windowContext.factor.second/textureHeight};
 }
+
+void Camera::setTexture(sf::Sprite &sprite, const sf::Texture &texture) const {
+    sprite.setTexture(texture);
+    sf::Vector2<unsigned int> textureSize = texture.getSize();
+    std::pair<float,float> spriteScale = getSpriteScale((float)textureSize.x, (float)textureSize.y);
+    sprite.setScale(spriteScale.first, spriteScale.second);
+}

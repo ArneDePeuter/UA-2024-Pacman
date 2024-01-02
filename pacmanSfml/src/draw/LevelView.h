@@ -4,12 +4,13 @@
 #include "PacmanView.h"
 #include <pacmanLogic/Level.h>
 #include <pacmanLogic/factory/ViewFactory.h>
+#include "ConsumableView.h"
 
-
-class LevelView: public View, public ViewFactory {
+class LevelView: public DrawAble, public ViewFactory {
 private:
     std::shared_ptr<Level> level;
     std::shared_ptr<PacmanView> pacmanView;
+    std::forward_list<std::shared_ptr<ConsumableView>> consumableViews;
 public:
     LevelView() = default;
 public:

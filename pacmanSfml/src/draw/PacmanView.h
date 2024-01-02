@@ -1,14 +1,14 @@
 #ifndef PACMANSFML_PACMANVIEW_H
 #define PACMANSFML_PACMANVIEW_H
 
-#include "SpriteView.h"
+#include "View.h"
 #include <pacmanLogic/model/Pacman.h>
 #include <memory>
 
-class PacmanView: public SpriteView {
+class PacmanView: public View {
 private:
     bool moved;
-    sf::Texture texture;
+    sf::Sprite sprite;
     std::shared_ptr<Pacman> pacman;
 public:
     PacmanView(const sf::Texture &texture, const std::shared_ptr<Pacman> &pacman);

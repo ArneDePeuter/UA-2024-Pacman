@@ -2,6 +2,7 @@
 #define PACMANSFML_CAMERA_H
 
 #include <utility>
+#include <SFML/Graphics.hpp>
 
 struct WindowContext {
     int screenWidth;
@@ -23,6 +24,7 @@ public:
     void setWindowContext(const WindowContext &newWindowContext);
     [[nodiscard]] std::pair<float,float> getViewPos(float worldX, float worldY) const;
     [[nodiscard]] std::pair<float,float> getSpriteScale(float textureWidth, float textureHeight) const;
+    void setTexture(sf::Sprite &sprite, const sf::Texture &texture) const;
 private:
     explicit Camera() = default;
     virtual ~Camera() = default;

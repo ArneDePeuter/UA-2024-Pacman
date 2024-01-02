@@ -1,10 +1,11 @@
 #include "PacmanView.h"
+#include "../singleton/Camera.h"
 
 PacmanView::PacmanView(const sf::Texture &texture, const std::shared_ptr<Pacman> &pacman)
 : SpriteView(), texture(texture), pacman(pacman), moved(false) {
-    setTexture(texture);
-    Pos pacmanPos = pacman->getPos();
-    move(pacmanPos.getX(), pacmanPos.getY());
+    setTexture(this->texture);
+    Pos pos = pacman->getPos();
+    move(pos.getX(), pos.getY());
 }
 
 void PacmanView::handleEvent(SubjectEvent event) {
