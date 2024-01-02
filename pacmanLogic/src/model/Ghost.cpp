@@ -45,16 +45,22 @@ void Ghost::updateState(float deltaTimeSeconds) {
 
     counterSeconds += deltaTimeSeconds;
 
-    if (counterSeconds > durationSeconds) {
+    bool changedState = false;
+    while (counterSeconds > durationSeconds) {
+        changedState = true;
+        counterSeconds -= durationSeconds;
         switch (state) {
             case GhostState::chase:
                 state = GhostState::scatter;
                 durationSeconds = 5;
+                forceFinish = false;
             default:
                 state = GhostState::chase;
                 durationSeconds = 5;
+                forceFinish = false;
         }
-        forceFinish = false;
+    }
+    if (changedState) {
         counterSeconds = 0;
         notify(SubjectEvent::changedState);
     }

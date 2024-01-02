@@ -15,5 +15,6 @@ public:
 int main() {
     VF vf;
     Level l = LevelFactory::fromJson("./test.json", &vf);
+    l.tick(1000);
     return 0;
 }

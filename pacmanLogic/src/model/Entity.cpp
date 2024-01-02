@@ -1,28 +1,31 @@
 #include "../../include/pacmanLogic/model/Entity.h"
 
 Entity::Entity(const std::shared_ptr<PathNode> &startNode, float speed)
-: Model(Pos(startNode->getPos().getX(), startNode->getPos().getY())), speed(speed), targetNode(startNode) {}
+: Model(Pos(startNode->getPos().getX(), startNode->getPos().getY())), speed(speed), targetNode(startNode), direction(Direction::none) {}
 
 void Entity::updatePosition(float deltaTimeSeconds) {
     float distance = speed * deltaTimeSeconds;
     float distanceToTarget, smallestDistance;
 
     bool moved = false;
+    Direction prevDir = getDirection();
     while (distance > 0 && targetNode != nullptr) {
         moved = true;
         distanceToTarget = getDist(*targetNode);
         smallestDistance = std::min(distance, distanceToTarget);
 
         move(smallestDistance);
-        notify(SubjectEvent::moved);
         distance -= smallestDistance;
 
         if (smallestDistance == distanceToTarget) {
-            Direction prevDir = getDirection();
             setTargetNode(getNextTargetNode());
-            if (prevDir != getDirection()) {
-                notify(SubjectEvent::changedDirection);
-            }
+        }
+    }
+
+    if (moved) {
+        notify(SubjectEvent::moved);
+        if (prevDir != getDirection()) {
+            notify(SubjectEvent::changedDirection);
         }
     }
 }
