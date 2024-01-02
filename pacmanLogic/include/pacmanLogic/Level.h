@@ -14,13 +14,13 @@ class Level {
 private:
     std::shared_ptr<Pacman> pacman;
     std::forward_list<std::shared_ptr<Ghost>> ghosts;
-    ViewFactory *viewFactory;
+    std::shared_ptr<ViewFactory> viewFactory;
     Map map;
     float score;
     bool gameOver;
     bool gameWon;
 public:
-    Level(const std::shared_ptr<Pacman> &pacman, const std::forward_list<std::shared_ptr<Ghost>> &ghosts, const Map &map, ViewFactory *viewFactory);
+    Level(const std::shared_ptr<Pacman> &pacman, const std::forward_list<std::shared_ptr<Ghost>> &ghosts, const Map &map, const std::shared_ptr<ViewFactory> &viewFactory);
 public:
     /**
      * Request a direction for the pacmanLogic

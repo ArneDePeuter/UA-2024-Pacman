@@ -1,7 +1,9 @@
 #include "Camera.h"
 
-WindowContext::WindowContext(float playX, float playY, float playWidth, float playHeight, int mapWidth, int mapHeight)
-: playX(playX), playY(playY), playWidth(playWidth), playHeight(playHeight), mapWidth(mapWidth), mapHeight(mapHeight) {}
+WindowContext::WindowContext(int screenWidth, int screenHeight, int mapWidth, int mapHeight)
+: screenWidth(screenWidth), screenHeight(screenHeight), mapWidth(mapWidth), mapHeight(mapHeight) {
+    factor = {screenWidth/mapWidth, screenHeight/mapHeight};
+}
 
 Camera &Camera::getInstance() {
     static Camera instance;
@@ -12,10 +14,10 @@ void Camera::setWindowContext(const WindowContext &newWindowContext) {
     windowContext = newWindowContext;
 }
 
-std::pair<float, float> Camera::getViewPos(float worldX, float worldY) {
-    return {0.0f, 0.0f};
+std::pair<float, float> Camera::getViewPos(float worldX, float worldY) const {
+    return {worldX*windowContext.factor.first, worldY*windowContext.factor.second};
 }
 
-std::pair<float, float> Camera::getSpriteScale(float textureWidth, float textureHeight) {
-    return {0.0f, 0.0f};
+std::pair<float, float> Camera::getSpriteScale(float textureWidth, float textureHeight) const {
+    return {windowContext.factor.first/textureWidth, windowContext.factor.second/textureHeight};
 }

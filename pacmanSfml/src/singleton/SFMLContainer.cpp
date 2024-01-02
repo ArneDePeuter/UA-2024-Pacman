@@ -1,0 +1,34 @@
+#include "SFMLContainer.h"
+#include "../exc/FactoryException.h"
+
+#include <iostream>
+
+SFMLData::SFMLData(const std::string &sfmlFolder) {
+    if (!font.loadFromFile(sfmlFolder + "/font.ttf")) {
+        throw FactoryException(sfmlFolder + "/font.ttf");
+    }
+
+    if (!pacmanTexture.loadFromFile(sfmlFolder + "/sprites/pacman.png")) {
+        throw FactoryException(sfmlFolder + "/sprites/pacman.png");
+    }
+}
+
+void SFMLContainer::setTargetFolder(const std::string &newTargetFolder) {
+    targetFolder = newTargetFolder;
+    if (data.find(targetFolder) == data.end()) {
+        data[targetFolder] = SFMLData(newTargetFolder);
+    }
+}
+
+SFMLContainer &SFMLContainer::getInstance() {
+    static SFMLContainer instance;
+    return instance;
+}
+
+const sf::Font &SFMLContainer::getFont() {
+    return data.at(targetFolder).font;
+}
+
+const sf::Texture &SFMLContainer::getPacmanTexture() {
+    return data.at(targetFolder).pacmanTexture;
+}

@@ -18,22 +18,18 @@ if(NOT pacmanLogic)
 endif()
 
 set(SRC
-    src/GameWindow.cpp
-    src/state/State.cpp
-    src/state/StateManager.cpp
-    src/Button.cpp
-    src/factory/SFMLFactory.cpp
-    src/factory/StateFactory.cpp
-    src/Stopwatch.cpp
+    src/Game.cpp
+        src/Stopwatch.cpp
     src/exc/PacmanSfmlException.h
     src/exc/FactoryException.h
-    src/state/PlayingState.cpp
     src/view/PacmanView.cpp
     src/singleton/Mp3.cpp
     src/singleton/Camera.cpp
-        src/view/SpriteView.cpp
-        src/view/LevelView.cpp
-        src/view/View.cpp
+    src/view/SpriteView.cpp
+    src/view/LevelView.cpp
+    src/view/View.cpp
+        src/Game.cpp
+        src/singleton/SFMLContainer.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

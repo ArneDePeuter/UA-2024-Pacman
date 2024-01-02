@@ -13,13 +13,13 @@ public:
      * @param score
      * @return
      */
-    static Level fromJson(const std::string &filename, ViewFactory *viewFactory);
+    static Level fromJson(const std::string &filename, const std::shared_ptr<ViewFactory> &viewFactory);
     /**
      * Create a map from a given 2d vector containing string values
      * @param mapVec
      * @return
      */
-    static Map createMap(const std::vector<std::vector<std::string>> &mapVec, ViewFactory *viewFactory);
+    static Map createMap(const std::vector<std::vector<std::string>> &mapVec, const std::shared_ptr<ViewFactory> &viewFactory);
 };
 
 

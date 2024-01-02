@@ -1,6 +1,6 @@
 #include "../include/pacmanLogic/Level.h"
 
-Level::Level(const std::shared_ptr<Pacman> &pacman, const std::forward_list<std::shared_ptr<Ghost>> &ghosts, const Map &map, ViewFactory *viewFactory)
+Level::Level(const std::shared_ptr<Pacman> &pacman, const std::forward_list<std::shared_ptr<Ghost>> &ghosts, const Map &map, const std::shared_ptr<ViewFactory> &viewFactory)
 : pacman(pacman), ghosts(ghosts), map(map), score(0), gameOver(false), gameWon(false), viewFactory(viewFactory) {}
 
 void Level::requestDirection(Direction direction) {

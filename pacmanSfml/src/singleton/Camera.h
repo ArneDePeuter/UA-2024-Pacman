@@ -4,14 +4,13 @@
 #include <utility>
 
 struct WindowContext {
-    float playX;
-    float playY;
-    float playWidth;
-    float playHeight;
+    int screenWidth;
+    int screenHeight;
     int mapWidth;
     int mapHeight;
+    std::pair<float,float> factor;
 
-    WindowContext(float playX, float playY, float playWidth, float playHeight, int mapWidth, int mapHeight);
+    WindowContext(int screenWidth, int screenHeight, int mapWidth, int mapHeight);
     WindowContext() = default;
 };
 
@@ -22,8 +21,8 @@ public:
     static Camera &getInstance();
 public:
     void setWindowContext(const WindowContext &newWindowContext);
-    [[nodiscard]] std::pair<float,float> getViewPos(float worldX, float worldY);
-    [[nodiscard]] std::pair<float,float> getSpriteScale(float textureWidth, float textureHeight);
+    [[nodiscard]] std::pair<float,float> getViewPos(float worldX, float worldY) const;
+    [[nodiscard]] std::pair<float,float> getSpriteScale(float textureWidth, float textureHeight) const;
 private:
     explicit Camera() = default;
     virtual ~Camera() = default;
