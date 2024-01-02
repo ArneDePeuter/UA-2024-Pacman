@@ -47,61 +47,68 @@ cmake_ninja_workdir = /Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-d
 #############################################
 # Order-only phony target for pacmanSfml
 
-build cmake_object_order_depends_target_pacmanSfml: phony || cmake_object_order_depends_target_pacmanLogicLibrary
+build cmake_object_order_depends_target_pacmanSfml: phony || CMakeFiles/pacmanSfml.dir
 
 build CMakeFiles/pacmanSfml.dir/src/GameWindow.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/GameWindow.cpp || cmake_object_order_depends_target_pacmanSfml
   DEP_FILE = CMakeFiles/pacmanSfml.dir/src/GameWindow.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src -isystem /usr/local/include
+  INCLUDES = -I/usr/local/include/pacmanLogic -isystem /usr/local/include
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src
 
 build CMakeFiles/pacmanSfml.dir/src/state/State.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/state/State.cpp || cmake_object_order_depends_target_pacmanSfml
   DEP_FILE = CMakeFiles/pacmanSfml.dir/src/state/State.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src -isystem /usr/local/include
+  INCLUDES = -I/usr/local/include/pacmanLogic -isystem /usr/local/include
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/state
 
 build CMakeFiles/pacmanSfml.dir/src/state/StateManager.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/state/StateManager.cpp || cmake_object_order_depends_target_pacmanSfml
   DEP_FILE = CMakeFiles/pacmanSfml.dir/src/state/StateManager.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src -isystem /usr/local/include
+  INCLUDES = -I/usr/local/include/pacmanLogic -isystem /usr/local/include
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/state
 
 build CMakeFiles/pacmanSfml.dir/src/Button.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/Button.cpp || cmake_object_order_depends_target_pacmanSfml
   DEP_FILE = CMakeFiles/pacmanSfml.dir/src/Button.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src -isystem /usr/local/include
+  INCLUDES = -I/usr/local/include/pacmanLogic -isystem /usr/local/include
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src
 
 build CMakeFiles/pacmanSfml.dir/src/factory/SFMLFactory.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/factory/SFMLFactory.cpp || cmake_object_order_depends_target_pacmanSfml
   DEP_FILE = CMakeFiles/pacmanSfml.dir/src/factory/SFMLFactory.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src -isystem /usr/local/include
+  INCLUDES = -I/usr/local/include/pacmanLogic -isystem /usr/local/include
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/factory
 
 build CMakeFiles/pacmanSfml.dir/src/factory/StateFactory.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/factory/StateFactory.cpp || cmake_object_order_depends_target_pacmanSfml
   DEP_FILE = CMakeFiles/pacmanSfml.dir/src/factory/StateFactory.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src -isystem /usr/local/include
+  INCLUDES = -I/usr/local/include/pacmanLogic -isystem /usr/local/include
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/factory
 
 build CMakeFiles/pacmanSfml.dir/src/Stopwatch.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/Stopwatch.cpp || cmake_object_order_depends_target_pacmanSfml
   DEP_FILE = CMakeFiles/pacmanSfml.dir/src/Stopwatch.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src -isystem /usr/local/include
+  INCLUDES = -I/usr/local/include/pacmanLogic -isystem /usr/local/include
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src
+
+build CMakeFiles/pacmanSfml.dir/src/state/PlayingState.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/state/PlayingState.cpp || cmake_object_order_depends_target_pacmanSfml
+  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/state/PlayingState.cpp.o.d
+  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
+  INCLUDES = -I/usr/local/include/pacmanLogic -isystem /usr/local/include
+  OBJECT_DIR = CMakeFiles/pacmanSfml.dir
+  OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/state
 
 build CMakeFiles/pacmanSfml.dir/main.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/main.cpp || cmake_object_order_depends_target_pacmanSfml
   DEP_FILE = CMakeFiles/pacmanSfml.dir/main.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src -isystem /usr/local/include
+  INCLUDES = -I/usr/local/include/pacmanLogic -isystem /usr/local/include
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir
 
@@ -113,9 +120,9 @@ build CMakeFiles/pacmanSfml.dir/main.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_D
 #############################################
 # Link the executable pacmanSfml
 
-build pacmanSfml: CXX_EXECUTABLE_LINKER__pacmanSfml_Debug CMakeFiles/pacmanSfml.dir/src/GameWindow.cpp.o CMakeFiles/pacmanSfml.dir/src/state/State.cpp.o CMakeFiles/pacmanSfml.dir/src/state/StateManager.cpp.o CMakeFiles/pacmanSfml.dir/src/Button.cpp.o CMakeFiles/pacmanSfml.dir/src/factory/SFMLFactory.cpp.o CMakeFiles/pacmanSfml.dir/src/factory/StateFactory.cpp.o CMakeFiles/pacmanSfml.dir/src/Stopwatch.cpp.o CMakeFiles/pacmanSfml.dir/main.cpp.o | /usr/local/lib/libsfml-graphics.2.6.1.dylib /usr/local/lib/libsfml-window.2.6.1.dylib pacmanLogicLibrary/libpacmanLogicLibrary.a /usr/local/lib/libsfml-system.2.6.1.dylib || pacmanLogicLibrary/libpacmanLogicLibrary.a
+build pacmanSfml: CXX_EXECUTABLE_LINKER__pacmanSfml_Debug CMakeFiles/pacmanSfml.dir/src/GameWindow.cpp.o CMakeFiles/pacmanSfml.dir/src/state/State.cpp.o CMakeFiles/pacmanSfml.dir/src/state/StateManager.cpp.o CMakeFiles/pacmanSfml.dir/src/Button.cpp.o CMakeFiles/pacmanSfml.dir/src/factory/SFMLFactory.cpp.o CMakeFiles/pacmanSfml.dir/src/factory/StateFactory.cpp.o CMakeFiles/pacmanSfml.dir/src/Stopwatch.cpp.o CMakeFiles/pacmanSfml.dir/src/state/PlayingState.cpp.o CMakeFiles/pacmanSfml.dir/main.cpp.o | /usr/local/lib/libsfml-graphics.2.6.1.dylib /usr/local/lib/libsfml-window.2.6.1.dylib /usr/local/lib/libpacmanLogic.dylib /usr/local/lib/libsfml-system.2.6.1.dylib
   FLAGS = -g -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6
-  LINK_LIBRARIES = -Wl,-rpath,/usr/local/lib  /usr/local/lib/libsfml-graphics.2.6.1.dylib  /usr/local/lib/libsfml-window.2.6.1.dylib  pacmanLogicLibrary/libpacmanLogicLibrary.a  /usr/local/lib/libsfml-system.2.6.1.dylib
+  LINK_LIBRARIES = -Wl,-rpath,/usr/local/lib  /usr/local/lib/libsfml-graphics.2.6.1.dylib  /usr/local/lib/libsfml-window.2.6.1.dylib  /usr/local/lib/libpacmanLogic.dylib  /usr/local/lib/libsfml-system.2.6.1.dylib
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
   POST_BUILD = :
   PRE_LINK = :
@@ -146,191 +153,7 @@ build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
 build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 
 # =============================================================================
-# Write statements declared in CMakeLists.txt:
-# /Users/arne/CLionProjects/pacman4/pacmanSfml/CMakeLists.txt
-# =============================================================================
-
-# =============================================================================
-# Object build statements for STATIC_LIBRARY target pacmanLogicLibrary
-
-
-#############################################
-# Order-only phony target for pacmanLogicLibrary
-
-build cmake_object_order_depends_target_pacmanLogicLibrary: phony || pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/datastruct/Pos.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/datastruct/Pos.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/datastruct/Pos.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/datastruct
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/enum/Direction.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/enum/Direction.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/enum/Direction.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/enum
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/singleton/Random.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/singleton/Random.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/singleton/Random.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/singleton
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/factory/LevelFactory.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/factory/LevelFactory.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/factory/LevelFactory.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/factory
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/ghost/Blinky.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/model/entity/ghost/Blinky.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/ghost/Blinky.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/ghost
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/Entity.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/model/entity/Entity.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/Entity.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/ghost/Ghost.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/model/entity/ghost/Ghost.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/ghost/Ghost.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/ghost
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Level.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/Level.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Level.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/Model.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/model/Model.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/Model.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/Pacman.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/model/entity/Pacman.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/Pacman.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/PathGenerator.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/PathGenerator.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/PathGenerator.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/other/PathNode.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/model/other/PathNode.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/other/PathNode.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/other
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/Consumable.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/model/consumable/Consumable.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/Consumable.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/Dot.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/model/consumable/Dot.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/Dot.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/powerup/PowerDot.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/model/consumable/powerup/PowerDot.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/powerup/PowerDot.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/powerup
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Map.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/Map.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Map.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Leaderboard.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/Leaderboard.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Leaderboard.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src
-
-build pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Subject.cpp.o: CXX_COMPILER__pacmanLogicLibrary_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src/Subject.cpp || cmake_object_order_depends_target_pacmanLogicLibrary
-  DEP_FILE = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Subject.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/src
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  OBJECT_FILE_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src
-
-
-# =============================================================================
-# Link build statements for STATIC_LIBRARY target pacmanLogicLibrary
-
-
-#############################################
-# Link the static library pacmanLogicLibrary/libpacmanLogicLibrary.a
-
-build pacmanLogicLibrary/libpacmanLogicLibrary.a: CXX_STATIC_LIBRARY_LINKER__pacmanLogicLibrary_Debug pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/datastruct/Pos.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/enum/Direction.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/singleton/Random.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/factory/LevelFactory.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/ghost/Blinky.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/Entity.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/ghost/Ghost.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Level.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/Model.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/entity/Pacman.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/PathGenerator.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/other/PathNode.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/Consumable.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/Dot.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/model/consumable/powerup/PowerDot.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Map.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Leaderboard.cpp.o pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir/src/Subject.cpp.o
-  ARCH_FLAGS = -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6
-  LANGUAGE_COMPILE_FLAGS = -g
-  OBJECT_DIR = pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-  POST_BUILD = :
-  PRE_LINK = :
-  TARGET_FILE = pacmanLogicLibrary/libpacmanLogicLibrary.a
-  TARGET_PDB = pacmanLogicLibrary.a.dbg
-
-
-#############################################
-# Utility command for edit_cache
-
-build pacmanLogicLibrary/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/pacmanLogicLibrary && /Applications/CLion.app/Contents/bin/cmake/mac/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
-  DESC = No interactive CMake dialog available...
-  restat = 1
-
-build pacmanLogicLibrary/edit_cache: phony pacmanLogicLibrary/CMakeFiles/edit_cache.util
-
-
-#############################################
-# Utility command for rebuild_cache
-
-build pacmanLogicLibrary/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/pacmanLogicLibrary && /Applications/CLion.app/Contents/bin/cmake/mac/bin/cmake --regenerate-during-build -S/Users/arne/CLionProjects/pacman4/pacmanSfml -B/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug
-  DESC = Running CMake to regenerate build system...
-  pool = console
-  restat = 1
-
-build pacmanLogicLibrary/rebuild_cache: phony pacmanLogicLibrary/CMakeFiles/rebuild_cache.util
-
-# =============================================================================
 # Target aliases.
-
-build libpacmanLogicLibrary.a: phony pacmanLogicLibrary/libpacmanLogicLibrary.a
-
-build pacmanLogicLibrary: phony pacmanLogicLibrary/libpacmanLogicLibrary.a
 
 # =============================================================================
 # Folder targets.
@@ -340,14 +163,7 @@ build pacmanLogicLibrary: phony pacmanLogicLibrary/libpacmanLogicLibrary.a
 #############################################
 # Folder: /Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug
 
-build all: phony pacmanSfml pacmanLogicLibrary/all
-
-# =============================================================================
-
-#############################################
-# Folder: /Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/pacmanLogicLibrary
-
-build pacmanLogicLibrary/all: phony pacmanLogicLibrary/libpacmanLogicLibrary.a
+build all: phony pacmanSfml
 
 # =============================================================================
 # Built-in targets
@@ -356,14 +172,14 @@ build pacmanLogicLibrary/all: phony pacmanLogicLibrary/libpacmanLogicLibrary.a
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja: RERUN_CMAKE | /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCXXInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCommonLanguageInclude.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeGenericSystem.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeInitializeConfigs.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeLanguageInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeSystemSpecificInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeSystemSpecificInitialize.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/AppleClang-C.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/AppleClang-CXX.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/Clang.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/GNU.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-AppleClang-C.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-AppleClang-CXX.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-Clang-C.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-Clang-CXX.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-Clang.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Darwin-Initialize.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Darwin.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/UnixPaths.cmake /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/CMakeLists.txt /Users/arne/CLionProjects/pacman4/pacmanSfml/CMakeLists.txt /usr/local/lib/cmake/SFML/SFMLConfig.cmake /usr/local/lib/cmake/SFML/SFMLConfigDependencies.cmake /usr/local/lib/cmake/SFML/SFMLConfigVersion.cmake /usr/local/lib/cmake/SFML/SFMLSharedTargets-release.cmake /usr/local/lib/cmake/SFML/SFMLSharedTargets.cmake CMakeCache.txt CMakeFiles/3.26.4/CMakeCCompiler.cmake CMakeFiles/3.26.4/CMakeCXXCompiler.cmake CMakeFiles/3.26.4/CMakeSystem.cmake
+build build.ninja: RERUN_CMAKE | /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCXXInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCommonLanguageInclude.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeGenericSystem.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeInitializeConfigs.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeLanguageInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeSystemSpecificInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeSystemSpecificInitialize.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/AppleClang-C.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/AppleClang-CXX.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/Clang.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/GNU.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-AppleClang-C.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-AppleClang-CXX.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-Clang-C.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-Clang-CXX.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-Clang.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Darwin-Initialize.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Darwin.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/UnixPaths.cmake /Users/arne/CLionProjects/pacman4/pacmanSfml/CMakeLists.txt /usr/local/lib/cmake/SFML/SFMLConfig.cmake /usr/local/lib/cmake/SFML/SFMLConfigDependencies.cmake /usr/local/lib/cmake/SFML/SFMLConfigVersion.cmake /usr/local/lib/cmake/SFML/SFMLSharedTargets-release.cmake /usr/local/lib/cmake/SFML/SFMLSharedTargets.cmake CMakeCache.txt CMakeFiles/3.26.4/CMakeCCompiler.cmake CMakeFiles/3.26.4/CMakeCXXCompiler.cmake CMakeFiles/3.26.4/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCXXInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCommonLanguageInclude.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeGenericSystem.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeInitializeConfigs.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeLanguageInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeSystemSpecificInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeSystemSpecificInitialize.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/AppleClang-C.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/AppleClang-CXX.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/Clang.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/GNU.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-AppleClang-C.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-AppleClang-CXX.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-Clang-C.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-Clang-CXX.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-Clang.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Darwin-Initialize.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Darwin.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/UnixPaths.cmake /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary/CMakeLists.txt /Users/arne/CLionProjects/pacman4/pacmanSfml/CMakeLists.txt /usr/local/lib/cmake/SFML/SFMLConfig.cmake /usr/local/lib/cmake/SFML/SFMLConfigDependencies.cmake /usr/local/lib/cmake/SFML/SFMLConfigVersion.cmake /usr/local/lib/cmake/SFML/SFMLSharedTargets-release.cmake /usr/local/lib/cmake/SFML/SFMLSharedTargets.cmake CMakeCache.txt CMakeFiles/3.26.4/CMakeCCompiler.cmake CMakeFiles/3.26.4/CMakeCXXCompiler.cmake CMakeFiles/3.26.4/CMakeSystem.cmake: phony
+build /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCXXInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeCommonLanguageInclude.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeGenericSystem.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeInitializeConfigs.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeLanguageInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeSystemSpecificInformation.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/CMakeSystemSpecificInitialize.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/AppleClang-C.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/AppleClang-CXX.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/Clang.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Compiler/GNU.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-AppleClang-C.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-AppleClang-CXX.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-Clang-C.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-Clang-CXX.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Apple-Clang.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Darwin-Initialize.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/Darwin.cmake /Applications/CLion.app/Contents/bin/cmake/mac/share/cmake-3.26/Modules/Platform/UnixPaths.cmake /Users/arne/CLionProjects/pacman4/pacmanSfml/CMakeLists.txt /usr/local/lib/cmake/SFML/SFMLConfig.cmake /usr/local/lib/cmake/SFML/SFMLConfigDependencies.cmake /usr/local/lib/cmake/SFML/SFMLConfigVersion.cmake /usr/local/lib/cmake/SFML/SFMLSharedTargets-release.cmake /usr/local/lib/cmake/SFML/SFMLSharedTargets.cmake CMakeCache.txt CMakeFiles/3.26.4/CMakeCCompiler.cmake CMakeFiles/3.26.4/CMakeCXXCompiler.cmake CMakeFiles/3.26.4/CMakeSystem.cmake: phony
 
 
 #############################################

@@ -1,6 +1,3 @@
 /Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/CMakeFiles/pacmanSfml.dir
 /Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/CMakeFiles/edit_cache.dir
 /Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/CMakeFiles/rebuild_cache.dir
-/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/pacmanLogicLibrary/CMakeFiles/pacmanLogicLibrary.dir
-/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/pacmanLogicLibrary/CMakeFiles/edit_cache.dir
-/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/pacmanLogicLibrary/CMakeFiles/rebuild_cache.dir

@@ -1,4 +1,4 @@
-# Install script for directory: /Users/arne/CLionProjects/pacman4/pacmanLogicLibrary
+# Install script for directory: /Users/arne/CLionProjects/pacman4/pacmanLogic
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

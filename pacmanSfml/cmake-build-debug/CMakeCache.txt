@@ -216,6 +216,9 @@ SFML_DIR:PATH=/usr/local/lib/cmake/SFML
 //Path to a file.
 SFML_DOC_DIR:PATH=/usr/local/share/doc/SFML
 
+//Path to a library.
+pacmanLogic:FILEPATH=/usr/local/lib/libpacmanLogic.dylib
+
 //Value Computed by CMake
 pacmanLogicLibrary_BINARY_DIR:STATIC=/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/pacmanLogicLibrary
 
@@ -223,7 +226,7 @@ pacmanLogicLibrary_BINARY_DIR:STATIC=/Users/arne/CLionProjects/pacman4/pacmanSfm
 pacmanLogicLibrary_IS_TOP_LEVEL:STATIC=OFF
 
 //Value Computed by CMake
-pacmanLogicLibrary_SOURCE_DIR:STATIC=/Users/arne/CLionProjects/pacman4/pacmanLogicLibrary
+pacmanLogicLibrary_SOURCE_DIR:STATIC=/Users/arne/CLionProjects/pacman4/pacmanLogic
 
 //Value Computed by CMake
 pacmanSfmlLibrary_BINARY_DIR:STATIC=/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug
@@ -336,7 +339,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=2
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP
