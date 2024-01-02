@@ -13,22 +13,21 @@ FIND_PACKAGE(SFML 2 COMPONENTS system window graphics)
 # Logic library SETUP
 find_library(pacmanLogic pacmanLogic HINTS ${CMAKE_INSTALL_PREFIX}/lib)
 include_directories(${CMAKE_INSTALL_PREFIX}/include/pacmanLogic)
-
 if(NOT pacmanLogic)
     message(FATAL_ERROR "pacmanLogic library not found.")
 endif()
 
 set(SRC
-        src/GameWindow.cpp
-        src/state/State.cpp
-        src/state/StateManager.cpp
-        src/Button.cpp
-        src/factory/SFMLFactory.cpp
-        src/factory/StateFactory.cpp
-        src/Stopwatch.cpp
-        src/exc/PacmanSfmlException.h
-        src/exc/FactoryException.h
-        src/state/PlayingState.cpp
+    src/GameWindow.cpp
+    src/state/State.cpp
+    src/state/StateManager.cpp
+    src/Button.cpp
+    src/factory/SFMLFactory.cpp
+    src/factory/StateFactory.cpp
+    src/Stopwatch.cpp
+    src/exc/PacmanSfmlException.h
+    src/exc/FactoryException.h
+    src/state/PlayingState.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

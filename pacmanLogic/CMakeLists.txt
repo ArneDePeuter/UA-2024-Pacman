@@ -5,38 +5,38 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(SOURCES
-        # datastruct
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/datastruct/Pos.cpp
-        # enum
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/enum/Direction.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/enum/GhostState.h
-        ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/enum/SubjectEvent.h
-        # exc
-        ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/exc/FileError.h
-        ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/exc/PacmanException.h
-        # singleton
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/singleton/Random.cpp
-        # factory
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/factory/LevelFactory.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/factory/ViewFactory.h
-        # model
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Blinky.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Entity.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Ghost.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Model.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Pacman.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/model/PathNode.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Consumable.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Dot.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/model/PowerUp.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/model/PowerDot.cpp
-        # rest
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/Level.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/PathGenerator.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/Map.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/Leaderboard.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/src/Subject.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/Observer.h
+    # datastruct
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/datastruct/Pos.cpp
+    # enum
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/enum/Direction.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/enum/GhostState.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/enum/SubjectEvent.h
+    # exc
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/exc/FileError.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/exc/PacmanException.h
+    # singleton
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/singleton/Random.cpp
+    # factory
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/factory/LevelFactory.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/factory/ViewFactory.h
+    # model
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Blinky.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Entity.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Ghost.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Model.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Pacman.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/model/PathNode.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Consumable.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Dot.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/model/PowerUp.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/model/PowerDot.cpp
+    # rest
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Level.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/PathGenerator.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Map.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Leaderboard.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Subject.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/Observer.h
 )
 
 add_library(pacmanLogic SHARED ${SOURCES})
