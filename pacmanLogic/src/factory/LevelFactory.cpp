@@ -108,7 +108,7 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
             }
 
             if (prevNode != nullptr) {
-                if (mapVec[y][x] == "G") {
+                if (mapVec[y][x] != "G") {
                     prevNode->setNeighbour(Direction::down, currNode);
                 }
                 currNode->setNeighbour(Direction::up, prevNode);

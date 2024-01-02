@@ -90,3 +90,6 @@
 11	2318	1704234252564622169	CMakeFiles/pacmanSfml.dir/src/draw/PacmanView.cpp.o	45b3ab68e1a871cc
 11	2778	1704234253032733010	CMakeFiles/pacmanSfml.dir/src/Game.cpp.o	2717b95ff2534d63
 2778	2899	1704234253163087290	pacmanSfml	a2bc3d3e4a9bfa18
+10	2776	1704234328599587644	CMakeFiles/pacmanSfml.dir/src/draw/PacmanView.cpp.o	45b3ab68e1a871cc
+2777	2888	1704234328740032845	pacmanSfml	a2bc3d3e4a9bfa18
+8	121	1704234394422080296	pacmanSfml	a2bc3d3e4a9bfa18
