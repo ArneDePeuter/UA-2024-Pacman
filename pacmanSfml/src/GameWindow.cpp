@@ -1,8 +1,10 @@
 #include "GameWindow.h"
 #include <thread>
+#include <utility>
 
-GameWindow::GameWindow(int screenWidth, int screenHeight, int fps, const StateManager &stateManager)
-: screenWidth(screenWidth), screenHeight(screenHeight), stateManager(stateManager), running(false) {
+GameWindow::GameWindow(int screenWidth, int screenHeight, int fps, StateManager stateManager)
+: screenWidth(screenWidth), screenHeight(screenHeight), stateManager(std::move(stateManager)), running(false) {
+    this->stateManager.pushMenuState();
     if (fps > 0) {
         stopwatch = Stopwatch(std::chrono::seconds(1/fps));
     } // else use default constructor

@@ -1,10 +1,11 @@
 #include "StateFactory.h"
 #include <iostream>
+#include <utility>
 #include <pacmanLogic/factory/LevelFactory.h>
 #include "../state/StateManager.h"
 
-StateFactory::StateFactory(const SFMLFactory &sfmlFactory, int screenWidth, int screenHeight)
-: sfmlFactory(sfmlFactory), screenWidth(screenWidth), screenHeight(screenHeight) {}
+StateFactory::StateFactory(SFMLFactory sfmlFactory, int screenWidth, int screenHeight)
+: sfmlFactory(std::move(sfmlFactory)), screenWidth(screenWidth), screenHeight(screenHeight) {}
 
 std::shared_ptr<State> StateFactory::createMenuState(StateManager *stateManager) const {
     std::forward_list<Button> buttons;

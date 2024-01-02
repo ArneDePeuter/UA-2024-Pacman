@@ -13,7 +13,7 @@ class GameWindow {
     bool running;
     sf::RenderWindow window;
 public:
-    GameWindow(int screenWidth, int screenHeight, int fps, const StateManager &stateManager);
+    GameWindow(int screenWidth, int screenHeight, int fps, StateManager stateManager);
 public:
     void start();
 private:

@@ -1,16 +1,19 @@
 #include "StateManager.h"
+#include <utility>
 
-StateManager::StateManager(const StateFactory &stateFactory)
-: stateFactory(stateFactory) {
-    stateStack.push(stateFactory.createMenuState(this));
-}
+StateManager::StateManager(StateFactory stateFactory)
+: stateFactory(std::move(stateFactory)) {}
 
-const std::shared_ptr<State> &StateManager::getCurrentState() {
+std::shared_ptr<State> StateManager::getCurrentState() {
     return stateStack.top();
 }
 
 void StateManager::pop() {
     stateStack.pop();
+}
+
+void StateManager::pushMenuState() {
+    stateStack.push(stateFactory.createMenuState(this));
 }
 
 void StateManager::pushPlayingState(const std::string &levelFile) {

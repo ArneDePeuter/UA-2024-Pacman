@@ -12,22 +12,27 @@ private:
     std::stack<std::shared_ptr<State>> stateStack;
     StateFactory stateFactory;
 public:
-    explicit StateManager(const StateFactory &stateFactory);
+    explicit StateManager(StateFactory stateFactory);
 public:
     /**
      * Returns the current state
      * @return
      */
-    const std::shared_ptr<State> &getCurrentState();
+    std::shared_ptr<State> getCurrentState();
+    /**
+     * Removes the last state from the stack.
+     */
+    void pop();
+public:
+    /**
+     * Push menu state to the stack
+     */
+    void pushMenuState();
     /**
      * Push playing state to the stack with a given level file
      * @param levelFile
      */
     void pushPlayingState(const std::string &levelFile);
-    /**
-     * Removes the last state from the stack.
-     */
-    void pop();
 };
 
 #endif //PACMANSFMLLIBRARY_STATEMANAGER_H
