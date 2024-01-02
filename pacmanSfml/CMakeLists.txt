@@ -24,13 +24,13 @@ set(SRC
     src/exc/FactoryException.h
         src/draw/PacmanView.cpp
     src/singleton/Mp3.cpp
-    src/singleton/Camera.cpp
-        src/draw/LevelView.cpp
+        src/draw/Camera.cpp
+        src/draw/LevelViewManager.cpp
         src/draw/DrawAble.cpp
         src/Game.cpp
         src/singleton/SFMLContainer.cpp
-        src/draw/ConsumableView.cpp
         src/draw/View.cpp
+        src/draw/PathNodeView.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

@@ -1,18 +1,21 @@
-#ifndef PACMANSFML_LEVELVIEW_H
-#define PACMANSFML_LEVELVIEW_H
+#ifndef PACMANSFML_LEVELVIEWMANAGER_H
+#define PACMANSFML_LEVELVIEWMANAGER_H
 
+#include <forward_list>
 #include "PacmanView.h"
+#include "PathNodeView.h"
 #include <pacmanLogic/Level.h>
 #include <pacmanLogic/factory/ViewFactory.h>
-#include "ConsumableView.h"
+#include <memory>
 
-class LevelView: public DrawAble, public ViewFactory {
+class LevelViewManager: public DrawAble, public ViewFactory {
 private:
+    std::shared_ptr<Camera> camera;
     std::shared_ptr<Level> level;
     std::shared_ptr<PacmanView> pacmanView;
-    std::forward_list<std::shared_ptr<ConsumableView>> consumableViews;
+    std::forward_list<std::shared_ptr<PathNodeView>> pathNodeViews;
 public:
-    LevelView() = default;
+    LevelViewManager(int screenWidth, int screenHeight, int mapWidth, int mapHeight);
 public:
     void draw(sf::RenderWindow &window) override;
 public:
@@ -26,4 +29,4 @@ public:
 };
 
 
-#endif //PACMANSFML_LEVELVIEW_H
+#endif //PACMANSFML_LEVELVIEWMANAGER_H

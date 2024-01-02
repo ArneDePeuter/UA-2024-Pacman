@@ -11,14 +11,6 @@ SFMLData::SFMLData(const std::string &sfmlFolder) {
     if (!pacmanTexture.loadFromFile(sfmlFolder + "/sprites/pacman.png")) {
         throw FactoryException(sfmlFolder + "/sprites/pacman.png");
     }
-
-    if (!dotTexture.loadFromFile(sfmlFolder + "/sprites/dot.png")) {
-        throw FactoryException(sfmlFolder + "/sprites/dot.png");
-    }
-
-    if (!powerDotTexture.loadFromFile(sfmlFolder + "/sprites/powerDot.png")) {
-        throw FactoryException(sfmlFolder + "/sprites/powerDot.png");
-    }
 }
 
 void SFMLContainer::setTargetFolder(const std::string &newTargetFolder) {
@@ -39,12 +31,4 @@ const sf::Font &SFMLContainer::getFont() {
 
 const sf::Texture &SFMLContainer::getPacmanTexture() {
     return data.at(targetFolder).pacmanTexture;
-}
-
-const sf::Texture &SFMLContainer::getDotTexture() {
-    return data.at(targetFolder).dotTexture;
-}
-
-const sf::Texture &SFMLContainer::getPowerDotTexture() {
-    return data.at(targetFolder).powerDotTexture;
 }

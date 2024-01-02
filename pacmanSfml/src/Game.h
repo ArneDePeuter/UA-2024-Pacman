@@ -4,8 +4,9 @@
 #include <pacmanLogic/Level.h>
 #include <pacmanLogic/Leaderboard.h>
 #include "./Stopwatch.h"
-#include "./view/LevelView.h"
+#include "./draw/LevelViewManager.h"
 #include <SFML/Graphics.hpp>
+#include <memory>
 
 class Game {
     int screenWidth;
@@ -14,7 +15,7 @@ class Game {
     Stopwatch updateStopwatch;
 
     std::shared_ptr<Level> level;
-    std::shared_ptr<LevelView> levelView;
+    std::shared_ptr<LevelViewManager> levelViewManager;
 
     Leaderboard leaderBoard;
 

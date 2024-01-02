@@ -6,8 +6,6 @@
 struct SFMLData {
     sf::Font font;
     sf::Texture pacmanTexture;
-    sf::Texture dotTexture;
-    sf::Texture powerDotTexture;
     explicit SFMLData(const std::string &sfmlFolder);
     SFMLData() = default;
 };
@@ -29,8 +27,6 @@ public:
 public:
     const sf::Font &getFont();
     const sf::Texture &getPacmanTexture();
-    const sf::Texture &getDotTexture();
-    const sf::Texture &getPowerDotTexture();
 };
 
 

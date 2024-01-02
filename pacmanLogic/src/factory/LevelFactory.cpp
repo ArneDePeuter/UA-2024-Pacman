@@ -57,7 +57,7 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
                 viewFactory->createPowerDotView(powerDot);
             }
 
-            if (x == 0 || x == width - 1 || y == 0 || y == height - 1) continue;
+            if (x == 0 || x == width - 1 || y == 0 || y == height - 1 || s == "#") continue;
 
             bool top = mapVec[y-1][x] == "#";
             bool bottom = mapVec[y+1][x] == "#";
