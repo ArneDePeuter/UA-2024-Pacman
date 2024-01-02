@@ -563,11 +563,11 @@
 			[
 				{
 					"name" : "HELPSTRING",
-					"value" : "Install path prefix, prepended onto install directories."
+					"value" : "default install path"
 				}
 			],
 			"type" : "PATH",
-			"value" : "/usr/local"
+			"value" : "/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/installed"
 		},
 		{
 			"name" : "CMAKE_LINKER",
@@ -1136,78 +1136,6 @@
 			],
 			"type" : "FILEPATH",
 			"value" : "/usr/local/lib/libpacmanLogic.dylib"
-		},
-		{
-			"name" : "pacmanLogicLibrary_BINARY_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/pacmanLogicLibrary"
-		},
-		{
-			"name" : "pacmanLogicLibrary_IS_TOP_LEVEL",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "OFF"
-		},
-		{
-			"name" : "pacmanLogicLibrary_SOURCE_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "/Users/arne/CLionProjects/pacman4/pacmanLogic"
-		},
-		{
-			"name" : "pacmanSfmlLibrary_BINARY_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug"
-		},
-		{
-			"name" : "pacmanSfmlLibrary_IS_TOP_LEVEL",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "ON"
-		},
-		{
-			"name" : "pacmanSfmlLibrary_SOURCE_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "/Users/arne/CLionProjects/pacman4/pacmanSfml"
 		},
 		{
 			"name" : "pacmanSfml_BINARY_DIR",

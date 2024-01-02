@@ -47,4 +47,4 @@ target_include_directories(pacmanLogic PUBLIC
 )
 
 install(TARGETS pacmanLogic LIBRARY DESTINATION lib)
-install(DIRECTORY include/ DESTINATION include/pacmanLogic)
+install(DIRECTORY include/ DESTINATION include)

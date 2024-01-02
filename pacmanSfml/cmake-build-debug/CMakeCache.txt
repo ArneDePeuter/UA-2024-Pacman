@@ -90,8 +90,8 @@ CMAKE_FIND_PACKAGE_REDIRECTS_DIR:STATIC=/Users/arne/CLionProjects/pacman4/pacman
 //Path to a program.
 CMAKE_INSTALL_NAME_TOOL:FILEPATH=/usr/bin/install_name_tool
 
-//Install path prefix, prepended onto install directories.
-CMAKE_INSTALL_PREFIX:PATH=/usr/local
+//default install path
+CMAKE_INSTALL_PREFIX:PATH=/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/installed
 
 //Path to a program.
 CMAKE_LINKER:FILEPATH=/Library/Developer/CommandLineTools/usr/bin/ld
@@ -218,24 +218,6 @@ SFML_DOC_DIR:PATH=/usr/local/share/doc/SFML
 
 //Path to a library.
 pacmanLogic:FILEPATH=/usr/local/lib/libpacmanLogic.dylib
-
-//Value Computed by CMake
-pacmanLogicLibrary_BINARY_DIR:STATIC=/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/pacmanLogicLibrary
-
-//Value Computed by CMake
-pacmanLogicLibrary_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-pacmanLogicLibrary_SOURCE_DIR:STATIC=/Users/arne/CLionProjects/pacman4/pacmanLogic
-
-//Value Computed by CMake
-pacmanSfmlLibrary_BINARY_DIR:STATIC=/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug
-
-//Value Computed by CMake
-pacmanSfmlLibrary_IS_TOP_LEVEL:STATIC=ON
-
-//Value Computed by CMake
-pacmanSfmlLibrary_SOURCE_DIR:STATIC=/Users/arne/CLionProjects/pacman4/pacmanSfml
 
 //Value Computed by CMake
 pacmanSfml_BINARY_DIR:STATIC=/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug

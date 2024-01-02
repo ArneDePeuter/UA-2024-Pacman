@@ -51,7 +51,7 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include/pacmanLogic" TYPE DIRECTORY FILES "/Users/arne/CLionProjects/pacman4/pacmanLogic/include/")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include" TYPE DIRECTORY FILES "/Users/arne/CLionProjects/pacman4/pacmanLogic/include/")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)
