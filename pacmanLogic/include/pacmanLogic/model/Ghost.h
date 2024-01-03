@@ -9,14 +9,13 @@ class Ghost: public Entity {
 private:
     GhostState state;
     float durationSeconds;
-    bool forceFinish;
     float counterSeconds;
 
     std::shared_ptr<PathNode> spawnNode;
     std::shared_ptr<PathNode> respawn;
     std::forward_list<std::shared_ptr<PathNode>> path;
 public:
-    Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<PathNode> respawn, GhostState state, float durationSeconds, bool forceFinish);
+    Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<PathNode> respawn, GhostState state, float durationSeconds);
 public:
     /**
      * update the direction of the entity
@@ -32,12 +31,11 @@ public:
      */
     void updateState(float deltaTimeSeconds);
     /**
-     * Request a new state, if the current state is forceFinish and the requested is not. It wont be applied.
+     * Request a new state for a certain duration in seconds, applied if possible
      * @param state
      * @param durationSeconds
-     * @param forceFinish
      */
-    void requestState(GhostState newState, float newDurationSeconds, bool newForceFinish);
+    void requestState(GhostState newState, float newDurationSeconds);
 public:
     /**
      * true if pacman can eat the ghost

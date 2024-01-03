@@ -19,7 +19,7 @@ void Level::tick(float deltaTimeSeconds) {
         if (pacman->getDist(*ghost) < 1) {
             if (!ghost->isDeadly()) {
                 if (ghost->isEdible()) {
-                    ghost->requestState(GhostState::killed, 100000, true);
+                    ghost->requestState(GhostState::killed, 100000);
                     addScore(100);
                 }
             } else {
@@ -54,8 +54,8 @@ bool Level::isGameWon() const {
     return gameWon;
 }
 
-void Level::applyGlobalGhostEffect(GhostState state, float duration, bool forced) {
+void Level::applyGlobalGhostEffect(GhostState state, float duration) {
     for (const auto &ghost: ghosts) {
-        ghost->requestState(state, duration, forced);
+        ghost->requestState(state, duration);
     }
 }

@@ -30,7 +30,7 @@ Level LevelFactory::fromJson(const std::string &filename, std::shared_ptr<ViewFa
         const std::shared_ptr<PathNode> &ghostStartNode = map.getPathNode(Pos(ghostPos[0], ghostPos[1]));
 
         if (type == "blinky") {
-            std::shared_ptr<Blinky> blinky = std::make_shared<Blinky>(ghostStartNode, ghostSpeed, respawn, GhostState::frozen, 10, true, pacman);
+            std::shared_ptr<Blinky> blinky = std::make_shared<Blinky>(ghostStartNode, ghostSpeed, respawn, GhostState::frozen, 10, pacman);
             viewFactory->createBlinkyView(blinky);
             ghosts.push_front(blinky);
         }

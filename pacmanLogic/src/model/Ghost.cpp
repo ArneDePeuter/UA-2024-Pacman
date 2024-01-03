@@ -2,8 +2,8 @@
 #include "../../include/pacmanLogic/PathGenerator.h"
 #include <utility>
 
-Ghost::Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<PathNode> respawn, GhostState state, float durationSeconds, bool forceFinish)
-: Entity(std::move(startNode), speed), respawn(std::move(respawn)), state(state), durationSeconds(durationSeconds), forceFinish(forceFinish), counterSeconds(0) {
+Ghost::Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<PathNode> respawn, GhostState state, float durationSeconds)
+: Entity(std::move(startNode), speed), respawn(std::move(respawn)), state(state), durationSeconds(durationSeconds), counterSeconds(0) {
     spawnNode = lastNode;
 }
 
@@ -47,7 +47,6 @@ void Ghost::updateState(float deltaTimeSeconds) {
     if (state == GhostState::killed && lastNode == respawn) {
         state = GhostState::scatter;
         durationSeconds = 2;
-        forceFinish = false;
         counterSeconds = 0;
         notify(SubjectEvent::changedState);
         return;
@@ -63,12 +62,10 @@ void Ghost::updateState(float deltaTimeSeconds) {
             case GhostState::chase:
                 state = GhostState::scatter;
                 durationSeconds = 5;
-                forceFinish = false;
                 break;
             default:
                 state = GhostState::chase;
                 durationSeconds = 5;
-                forceFinish = false;
         }
     }
     if (changedState) {
@@ -77,13 +74,11 @@ void Ghost::updateState(float deltaTimeSeconds) {
     }
 }
 
-void Ghost::requestState(GhostState newState, float newDurationSeconds, bool newForceFinish) {
-    if (forceFinish && !newForceFinish) {
-        return;
-    }
+void Ghost::requestState(GhostState newState, float newDurationSeconds) {
+    if (state == GhostState::killed || state == GhostState::frozen) return;
+
     state = newState;
     durationSeconds = newDurationSeconds;
-    forceFinish = newForceFinish;
     notify(SubjectEvent::changedState);
 }
 

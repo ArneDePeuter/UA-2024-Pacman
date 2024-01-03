@@ -5,6 +5,6 @@ PowerDot::PowerDot(const Pos &pos, float value, float duration) : PowerUp(pos, v
 
 void PowerDot::consume(Level &level) {
     level.addScore(value);
-    level.applyGlobalGhostEffect(GhostState::feared, 10, true);
+    level.applyGlobalGhostEffect(GhostState::feared, 10);
     notify(SubjectEvent::consumed);
 }
