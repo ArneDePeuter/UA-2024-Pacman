@@ -6,6 +6,7 @@
 struct SFMLData {
     sf::Font font;
     sf::Texture pacmanTexture;
+    sf::Texture blinkyTexture;
     explicit SFMLData(const std::string &sfmlFolder);
     SFMLData() = default;
 };
@@ -25,8 +26,9 @@ public:
 public:
     void setTargetFolder(const std::string &targetFolder);
 public:
-    const sf::Font &getFont();
-    const sf::Texture &getPacmanTexture();
+    [[nodiscard]] const sf::Font &getFont();
+    [[nodiscard]] const sf::Texture &getPacmanTexture();
+    [[nodiscard]] const sf::Texture &getBlinkyTexture();
 };
 
 

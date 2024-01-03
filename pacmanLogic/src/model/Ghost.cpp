@@ -3,7 +3,9 @@
 #include <utility>
 
 Ghost::Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<PathNode> respawn, GhostState state, float durationSeconds, bool forceFinish)
-: Entity(std::move(startNode), speed), spawnNode(startNode), respawn(std::move(respawn)), state(state), durationSeconds(durationSeconds), forceFinish(forceFinish), counterSeconds(0) {}
+: Entity(std::move(startNode), speed), respawn(std::move(respawn)), state(state), durationSeconds(durationSeconds), forceFinish(forceFinish), counterSeconds(0) {
+    spawnNode = lastNode;
+}
 
 void Ghost::updateDirection() {
     if (path.empty()) {
@@ -42,7 +44,7 @@ void Ghost::updatePath() {
 }
 
 void Ghost::updateState(float deltaTimeSeconds) {
-    if (state == GhostState::killed && lastNode == spawnNode) {
+    if (state == GhostState::killed && lastNode == respawn) {
         state = GhostState::scatter;
         durationSeconds = 5;
         forceFinish = false;

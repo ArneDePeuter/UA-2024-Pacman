@@ -14,6 +14,7 @@ void PacmanView::handleEvent(SubjectEvent event) {
     switch (event) {
         case SubjectEvent::moved:
             moved = true;
+        case SubjectEvent::changedDirection:
         default:
             return;
     }

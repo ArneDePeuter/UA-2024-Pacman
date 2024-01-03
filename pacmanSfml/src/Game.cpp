@@ -10,7 +10,7 @@ Game::Game(int screenWidth, int screenHeight, int fps, int ups, const std::strin
     } // else use default constructor
 
     if (ups > 0) {
-        updateStopwatch = Stopwatch(std::chrono::seconds(1/fps));
+        updateStopwatch = Stopwatch(std::chrono::seconds(1/ups));
     } // else use default constructor
 }
 

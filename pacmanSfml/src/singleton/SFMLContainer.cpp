@@ -11,6 +11,10 @@ SFMLData::SFMLData(const std::string &sfmlFolder) {
     if (!pacmanTexture.loadFromFile(sfmlFolder + "/sprites/pacman.png")) {
         throw FactoryException(sfmlFolder + "/sprites/pacman.png");
     }
+
+    if (!blinkyTexture.loadFromFile(sfmlFolder + "/sprites/blinky.png")) {
+        throw FactoryException(sfmlFolder + "/sprites/blinky.png");
+    }
 }
 
 void SFMLContainer::setTargetFolder(const std::string &newTargetFolder) {
@@ -31,4 +35,8 @@ const sf::Font &SFMLContainer::getFont() {
 
 const sf::Texture &SFMLContainer::getPacmanTexture() {
     return data.at(targetFolder).pacmanTexture;
+}
+
+const sf::Texture &SFMLContainer::getBlinkyTexture() {
+    return data.at(targetFolder).blinkyTexture;
 }

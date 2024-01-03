@@ -4,7 +4,7 @@
 
 // inspired by: https://www.youtube.com/watch?v=-L-WgKMFuhE&t=313s
 std::forward_list<std::shared_ptr<PathNode>> PathGenerator::AStar(const std::shared_ptr<PathNode>& start, const std::shared_ptr<PathNode>& end) {
-    if ( start == nullptr || end == nullptr) {
+    if ( start == nullptr || end == nullptr || start == end) {
         return {};
     }
 
@@ -66,7 +66,7 @@ std::forward_list<std::shared_ptr<PathNode>> PathGenerator::AStar(const std::sha
     std::forward_list<std::shared_ptr<PathNode>> path;
     std::shared_ptr<PathNode> child = end;
     while (parentMap[child] != nullptr) {
-        path.push_front(std::move(child));
+        path.push_front(child);
         child = parentMap[child];
     }
     return path;

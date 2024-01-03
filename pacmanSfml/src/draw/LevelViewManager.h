@@ -4,6 +4,7 @@
 #include <forward_list>
 #include "PacmanView.h"
 #include "PathNodeView.h"
+#include "GhostView.h"
 #include <pacmanLogic/Level.h>
 #include <pacmanLogic/factory/ViewFactory.h>
 #include <memory>
@@ -13,6 +14,7 @@ private:
     std::shared_ptr<Camera> camera;
     std::shared_ptr<Level> level;
     std::shared_ptr<PacmanView> pacmanView;
+    std::forward_list<std::shared_ptr<GhostView>> ghostViews;
     std::forward_list<std::shared_ptr<PathNodeView>> pathNodeViews;
 public:
     LevelViewManager(int screenWidth, int screenHeight, int mapWidth, int mapHeight);

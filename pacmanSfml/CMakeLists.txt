@@ -31,6 +31,7 @@ set(SRC
         src/singleton/SFMLContainer.cpp
         src/draw/View.cpp
         src/draw/PathNodeView.cpp
+        src/draw/GhostView.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)
