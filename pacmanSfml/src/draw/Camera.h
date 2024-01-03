@@ -7,6 +7,8 @@
 
 class Camera {
 private:
+    int screenWidth;
+    int screenHeight;
     std::pair<float,float> viewCellDims;
 public:
     Camera(int screenWidth, int screenHeight, int mapWidth, int mapHeight);
@@ -16,6 +18,8 @@ public:
     [[nodiscard]] std::pair<float,float> getViewPos(float worldX, float worldY) const;
     [[nodiscard]] std::pair<float,float> getSpriteScale(float textureWidth, float textureHeight) const;
     [[nodiscard]] const std::pair<float, float> &getViewCellDims() const;
+    [[nodiscard]] int getScreenWidth() const;
+    [[nodiscard]] int getScreenHeight() const;
 };
 
 

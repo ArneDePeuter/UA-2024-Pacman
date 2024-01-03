@@ -19,12 +19,12 @@ void GhostView::handleEvent(SubjectEvent event) {
     }
 }
 
-void GhostView::draw(sf::RenderWindow &window) {
+void GhostView::draw(sf::RenderTarget &target) {
     if (moved) {
         Pos pos = ghost->getPos();
         std::pair<float,float> vPos = camera->getViewPos(pos.getX(), pos.getY());
         sprite.setPosition(vPos.first, vPos.second);
         moved = false;
     }
-    window.draw(sprite);
+    target.draw(sprite);
 }

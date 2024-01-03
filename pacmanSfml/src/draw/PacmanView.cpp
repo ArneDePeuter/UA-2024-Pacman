@@ -20,12 +20,12 @@ void PacmanView::handleEvent(SubjectEvent event) {
     }
 }
 
-void PacmanView::draw(sf::RenderWindow &window) {
+void PacmanView::draw(sf::RenderTarget &target) {
     if (moved) {
         Pos pos = pacman->getPos();
         std::pair<float,float> vPos = camera->getViewPos(pos.getX(), pos.getY());
         sprite.setPosition(vPos.first, vPos.second);
         moved = false;
     }
-    window.draw(sprite);
+    target.draw(sprite);
 }

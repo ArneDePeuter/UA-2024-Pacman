@@ -7,7 +7,7 @@ class DrawAble {
 public:
     DrawAble() = default;
 public:
-    virtual void draw(sf::RenderWindow &window)=0;
+    virtual void draw(sf::RenderTarget &target)=0;
 };
 
 

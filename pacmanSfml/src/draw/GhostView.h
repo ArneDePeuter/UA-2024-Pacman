@@ -13,7 +13,7 @@ public:
     GhostView(std::shared_ptr<Camera> camera, const sf::Texture &texture, std::shared_ptr<Ghost> ghost);
 public:
     void handleEvent(SubjectEvent event) override;
-    void draw(sf::RenderWindow &window) override;
+    void draw(sf::RenderTarget &target) override;
 };
 
 #endif //PACMANSFML_GHOSTVIEW_H

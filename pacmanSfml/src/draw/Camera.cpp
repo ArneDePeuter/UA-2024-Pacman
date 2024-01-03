@@ -1,6 +1,7 @@
 #include "Camera.h"
 
-Camera::Camera(int screenWidth, int screenHeight, int mapWidth, int mapHeight) {
+Camera::Camera(int screenWidth, int screenHeight, int mapWidth, int mapHeight)
+: screenWidth(screenWidth), screenHeight(screenHeight) {
     viewCellDims = {screenWidth/mapWidth, screenHeight/mapHeight};
 }
 
@@ -21,4 +22,12 @@ void Camera::setTexture(sf::Sprite &sprite, const sf::Texture &texture) const {
 
 const std::pair<float, float> &Camera::getViewCellDims() const {
     return viewCellDims;
+}
+
+int Camera::getScreenWidth() const {
+    return screenWidth;
+}
+
+int Camera::getScreenHeight() const {
+    return screenHeight;
 }

@@ -11,7 +11,7 @@ public:
     PathNodeView(std::shared_ptr<Camera> camera, std::shared_ptr<PathNode> pathNode);
 public:
     void handleEvent(SubjectEvent event) override;
-    void draw(sf::RenderWindow &window) override;
+    void draw(sf::RenderTarget &target) override;
 };
 
 

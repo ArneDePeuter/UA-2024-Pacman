@@ -16,10 +16,13 @@ private:
     std::shared_ptr<PacmanView> pacmanView;
     std::forward_list<std::shared_ptr<GhostView>> ghostViews;
     std::forward_list<std::shared_ptr<PathNodeView>> pathNodeViews;
+    sf::Sprite background;
+    sf::Texture backgroundTexture;
+    bool backGroundNeedUpdate;
 public:
     LevelViewManager(int screenWidth, int screenHeight, int mapWidth, int mapHeight);
 public:
-    void draw(sf::RenderWindow &window) override;
+    void draw(sf::RenderTarget &target) override;
 public:
     void createPacmanView(std::shared_ptr<Pacman> pacman) override;
     void createBlinkyView(std::shared_ptr<Blinky> blinky) override;
@@ -28,6 +31,8 @@ public:
     void createPathNodeView(std::shared_ptr<PathNode> pathNode) override;
 public:
     void setLevel(std::shared_ptr<Level> newLevel);
+private:
+    void updateBackground();
 };
 
 
