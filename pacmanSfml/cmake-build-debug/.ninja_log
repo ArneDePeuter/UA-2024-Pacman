@@ -33,3 +33,5 @@
 15	2695	1704286372795912644	CMakeFiles/pacmanSfml.dir/src/draw/LevelViewManager.cpp.o	460129efd0894ace
 13	2913	1704286373019875296	CMakeFiles/pacmanSfml.dir/src/Game.cpp.o	2717b95ff2534d63
 2913	3021	1704286373131057804	pacmanSfml	a2bc3d3e4a9bfa18
+12	2232	1704286992772939056	CMakeFiles/pacmanSfml.dir/src/draw/PacmanView.cpp.o	45b3ab68e1a871cc
+2233	2334	1704286992889118124	pacmanSfml	a2bc3d3e4a9bfa18
