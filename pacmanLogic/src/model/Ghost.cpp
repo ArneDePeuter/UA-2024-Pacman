@@ -46,7 +46,7 @@ void Ghost::updatePath() {
 void Ghost::updateState(float deltaTimeSeconds) {
     if (state == GhostState::killed && lastNode == respawn) {
         state = GhostState::scatter;
-        durationSeconds = 5;
+        durationSeconds = 2;
         forceFinish = false;
         counterSeconds = 0;
         notify(SubjectEvent::changedState);

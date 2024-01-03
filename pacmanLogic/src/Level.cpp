@@ -17,7 +17,7 @@ void Level::tick(float deltaTimeSeconds) {
         ghost->updatePosition(deltaTimeSeconds);
 
         if (pacman->getDist(*ghost) < 1) {
-            if (ghost->isDeadly()) {
+            if (!ghost->isDeadly()) {
                 if (ghost->isEdible()) {
                     ghost->requestState(GhostState::killed, 100000, true);
                     addScore(100);
