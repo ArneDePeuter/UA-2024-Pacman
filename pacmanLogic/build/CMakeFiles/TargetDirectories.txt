@@ -1,0 +1,7 @@
+/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles/pacmanLogic.dir
+/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles/edit_cache.dir
+/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles/rebuild_cache.dir
+/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles/list_install_components.dir
+/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles/install.dir
+/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles/install/local.dir
+/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles/install/strip.dir
