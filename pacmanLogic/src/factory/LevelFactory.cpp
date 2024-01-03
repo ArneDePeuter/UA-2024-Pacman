@@ -65,7 +65,7 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
             bool right = mapVec[y][x+1] == "#";
 
             if ((top ^ bottom) || (left ^ right) || (!top && !bottom && !left && !right)) {
-                std::shared_ptr<PathNode> newNode = std::make_shared<PathNode>(Pos((float)x,(float)y));
+                std::shared_ptr<PathNode> newNode = std::make_shared<PathNode>(Pos((float)x,(float)y), s!="G");
                 map.addPathNode(newNode);
                 viewFactory->createPathNodeView(newNode);
                 if (s == "S") {
@@ -108,9 +108,7 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
             }
 
             if (prevNode != nullptr) {
-                if (mapVec[y][x] != "G") {
-                    prevNode->setNeighbour(Direction::down, currNode);
-                }
+                prevNode->setNeighbour(Direction::down, currNode);
                 currNode->setNeighbour(Direction::up, prevNode);
             }
             prevNode = currNode;

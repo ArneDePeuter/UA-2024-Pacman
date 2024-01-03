@@ -48,3 +48,10 @@
 10	113	1704295562340633430	pacmanSfml	6349e05b2163cbf7
 12	132	1704295636017334753	pacmanSfml	6349e05b2163cbf7
 9	136	1704295719583827153	pacmanSfml	6349e05b2163cbf7
+21	4371	1704296591167718940	CMakeFiles/pacmanSfml.dir/src/draw/GhostView.cpp.o	9389b7e5fc0be9be
+21	4391	1704296591181543568	CMakeFiles/pacmanSfml.dir/src/draw/PathNodeView.cpp.o	9e75168592b5ed06
+20	4457	1704296591260910328	CMakeFiles/pacmanSfml.dir/src/draw/PacmanView.cpp.o	45b3ab68e1a871cc
+22	4707	1704296591525050843	CMakeFiles/pacmanSfml.dir/main.cpp.o	c38ded6a2de9ac86
+20	4883	1704296591702183749	CMakeFiles/pacmanSfml.dir/src/draw/LevelViewManager.cpp.o	460129efd0894ace
+19	5225	1704296592035191567	CMakeFiles/pacmanSfml.dir/src/Game.cpp.o	2717b95ff2534d63
+5225	5368	1704296592201502919	pacmanSfml	6349e05b2163cbf7

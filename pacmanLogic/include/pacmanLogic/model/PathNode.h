@@ -9,8 +9,9 @@
 class PathNode: public Model {
 private:
     std::unordered_map<Direction, std::shared_ptr<PathNode>> neighbours;
+    bool walkAbleByPacman;
 public:
-    PathNode(const Pos &pos);
+    PathNode(const Pos &pos, bool walkAbleByPacman);
     /**
      * Set the neighbour of the given direction. (Overwrites previous set neighbour)
      * @param direction
@@ -24,6 +25,11 @@ public:
      * @return
      */
     [[nodiscard]] std::shared_ptr<PathNode> getNeighbour(Direction direction) const;
+    /**
+     * Wether pacman can walk on/towards this node
+     * @return
+     */
+    [[nodiscard]] bool isWalkableByPacman() const;
 };
 
 
