@@ -6,6 +6,7 @@ Pacman::Pacman(std::shared_ptr<PathNode> startNode, float speed)
 
 void Pacman::requestDirection(Direction newDirection) {
     if (newDirection == getOpposite(direction)) {
+        lastNode = getTargetNode();
         direction = newDirection;
         notify(SubjectEvent::changedDirection);
     } else {
