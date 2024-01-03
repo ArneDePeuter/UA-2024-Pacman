@@ -19,13 +19,13 @@ public:
 public:
     void draw(sf::RenderWindow &window) override;
 public:
-    void createPacmanView(const std::shared_ptr<Pacman> &pacman) override;
-    void createBlinkyView(const std::shared_ptr<Blinky> &blinky) override;
-    void createDotView(const std::shared_ptr<Dot> &dot) override;
-    void createPowerDotView(const std::shared_ptr<PowerDot> &powerDot) override;
-    void createPathNodeView(const std::shared_ptr<PathNode> &pathNode) override;
+    void createPacmanView(std::shared_ptr<Pacman> pacman) override;
+    void createBlinkyView(std::shared_ptr<Blinky> blinky) override;
+    void createDotView(std::shared_ptr<Dot> dot) override;
+    void createPowerDotView(std::shared_ptr<PowerDot> powerDot) override;
+    void createPathNodeView(std::shared_ptr<PathNode> pathNode) override;
 public:
-    void setLevel(const std::shared_ptr<Level> &newLevel);
+    void setLevel(std::shared_ptr<Level> newLevel);
 };
 
 
