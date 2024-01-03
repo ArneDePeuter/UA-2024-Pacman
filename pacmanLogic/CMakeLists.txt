@@ -49,8 +49,7 @@ target_include_directories(pacmanLogic PUBLIC
 install(TARGETS pacmanLogic LIBRARY DESTINATION lib)
 install(DIRECTORY include/ DESTINATION include)
 
-#DEV
-## Create an executable using the library
+# Create an executable using the library
 #add_executable(pacmanExecutable ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp)
-## Link the executable with the library
+# Link the executable with the library
 #target_link_libraries(pacmanExecutable PRIVATE pacmanLogic)
