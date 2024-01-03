@@ -1,7 +1,8 @@
 #include "PathNodeView.h"
+#include <utility>
 
-PathNodeView::PathNodeView(const std::shared_ptr<Camera> &camera, const std::shared_ptr<PathNode> &pathNode)
-: View(camera), pathNode(pathNode) {}
+PathNodeView::PathNodeView(std::shared_ptr<Camera> camera, std::shared_ptr<PathNode> pathNode)
+: View(std::move(camera)), pathNode(std::move(pathNode)) {}
 
 void PathNodeView::draw(sf::RenderWindow &window) {
     Pos pos = pathNode->getPos();

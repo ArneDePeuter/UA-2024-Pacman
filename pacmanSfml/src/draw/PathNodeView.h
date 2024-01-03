@@ -8,7 +8,7 @@ class PathNodeView: public View {
 private:
     std::shared_ptr<PathNode> pathNode;
 public:
-    PathNodeView(const std::shared_ptr<Camera> &camera, const std::shared_ptr<PathNode> &pathNode);
+    PathNodeView(std::shared_ptr<Camera> camera, std::shared_ptr<PathNode> pathNode);
 public:
     void handleEvent(SubjectEvent event) override;
     void draw(sf::RenderWindow &window) override;

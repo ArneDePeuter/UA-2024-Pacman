@@ -11,7 +11,7 @@ private:
     sf::Sprite sprite;
     std::shared_ptr<Pacman> pacman;
 public:
-    PacmanView(const std::shared_ptr<Camera> &camera, const sf::Texture &texture, const std::shared_ptr<Pacman> &pacman);
+    PacmanView(std::shared_ptr<Camera> camera, const sf::Texture &texture, std::shared_ptr<Pacman> pacman);
 public:
     void handleEvent(SubjectEvent event) override;
     void draw(sf::RenderWindow &window) override;

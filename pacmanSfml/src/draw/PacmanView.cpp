@@ -1,11 +1,12 @@
 #include "PacmanView.h"
 #include "Camera.h"
+#include <utility>
 
-PacmanView::PacmanView(const std::shared_ptr<Camera> &camera, const sf::Texture &texture, const std::shared_ptr<Pacman> &pacman)
-: View(camera), sprite(), pacman(pacman), moved(false) {
-    camera->setTexture(sprite, texture);
-    Pos pos = pacman->getPos();
-    std::pair<float,float> vPos = camera->getViewPos(pos.getX(), pos.getY());
+PacmanView::PacmanView(std::shared_ptr<Camera> camera, const sf::Texture &texture, std::shared_ptr<Pacman> pacman)
+: View(std::move(camera)), sprite(), pacman(std::move(pacman)), moved(false) {
+    this->camera->setTexture(sprite, texture);
+    Pos pos = this->pacman->getPos();
+    std::pair<float,float> vPos = this->camera->getViewPos(pos.getX(), pos.getY());
     sprite.setPosition(vPos.first, vPos.second);
 }
 

@@ -10,7 +10,7 @@ class View: public DrawAble, public Observer {
 protected:
     std::shared_ptr<Camera> camera;
 public:
-    explicit View(const std::shared_ptr<Camera> &camera);
+    explicit View(std::shared_ptr<Camera> camera);
 };
 
 
