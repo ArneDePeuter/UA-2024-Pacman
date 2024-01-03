@@ -25,10 +25,6 @@ void Entity::updatePosition(float deltaTimeSeconds) {
             setTargetNode(getNextTargetNode());
         }
     }
-    notify(SubjectEvent::moved);
-    if (prevDir != getDirection()) {
-        notify(SubjectEvent::changedDirection);
-    }
 }
 
 void Entity::move(float distance) {
@@ -44,6 +40,7 @@ void Entity::move(float distance) {
         case Direction::none:
             return;
     }
+    notify(SubjectEvent::moved);
 }
 
 Direction Entity::getDirection() const {
@@ -56,26 +53,28 @@ void Entity::setTargetNode(const std::shared_ptr<PathNode> &newTargetNode) {
 }
 
 void Entity::updateDirection() {
+    Direction b4 = direction;
     if (targetNode == nullptr) {
         direction = Direction::none;
-        return;
-    }
-
-    Pos targetPos = targetNode->getPos();
-    bool verticalMovement = targetPos.getX() == pos.getX();
-
-    if (verticalMovement) {
-        if (targetPos.getX() < pos.getX()) {
-            direction = Direction::left;
-        } else {
-            direction = Direction::right;
-        }
     } else {
-        if (targetPos.getY() < pos.getY()) {
-            direction = Direction::up;
+        Pos targetPos = targetNode->getPos();
+        bool verticalMovement = targetPos.getX() == pos.getX();
+        if (verticalMovement) {
+            if (targetPos.getX() < pos.getX()) {
+                direction = Direction::left;
+            } else {
+                direction = Direction::right;
+            }
         } else {
-            direction = Direction::right;
+            if (targetPos.getY() < pos.getY()) {
+                direction = Direction::up;
+            } else {
+                direction = Direction::right;
+            }
         }
+    }
+    if (b4 != direction) {
+        notify(SubjectEvent::changedDirection);
     }
 }
 
