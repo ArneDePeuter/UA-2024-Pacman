@@ -13,10 +13,34 @@ void LevelViewManager::draw(sf::RenderTarget &target) {
     }
     target.draw(background);
 
+    for (const auto &consumableView: consumableViews) {
+        if (consumableView->isConsumed()) {
+            consumableViews.remove(consumableView);
+            return;
+        }
+        consumableView->draw(target);
+    }
+
     for (const auto &ghostView: ghostViews) {
         ghostView->draw(target);
     }
+
     pacmanView->draw(target);
+}
+
+void LevelViewManager::updateBackground() {
+    sf::RenderTexture backgroundTarget;
+    backgroundTarget.create(camera->getScreenWidth(), camera->getScreenHeight());
+    backgroundTarget.clear(sf::Color::Black);
+
+    for (const auto &pathNodeView: pathNodeViews) {
+        pathNodeView->draw(backgroundTarget);
+    }
+
+    backgroundTexture = backgroundTarget.getTexture();
+    background.setTexture(backgroundTexture);
+    background.setScale(1, -1);
+    background.setPosition(0,(float)camera->getScreenHeight());
 }
 
 void LevelViewManager::createPacmanView(std::shared_ptr<Pacman> pacman) {
@@ -37,25 +61,14 @@ void LevelViewManager::createPathNodeView(std::shared_ptr<PathNode> pathNode) {
     pathNodeViews.push_front(pathNodeView);
 }
 
-void LevelViewManager::createPowerDotView(std::shared_ptr<PowerDot> powerDot) {}
-
-void LevelViewManager::createDotView(std::shared_ptr<Dot> dot) {}
-
-void LevelViewManager::setLevel(std::shared_ptr<Level> newLevel) {
-    level = std::move(newLevel);
+void LevelViewManager::createPowerDotView(std::shared_ptr<PowerDot> powerDot) {
+    std::shared_ptr<ConsumableView> consumableView = std::make_shared<ConsumableView>(camera, SFMLContainer::getInstance().getPowerDotTexture(), powerDot);
+    powerDot->addObserver(consumableView);
+    consumableViews.push_front(consumableView);
 }
 
-void LevelViewManager::updateBackground() {
-    sf::RenderTexture backgroundTarget;
-    backgroundTarget.clear(sf::Color::Blue);
-    backgroundTarget.create(camera->getScreenWidth(), camera->getScreenHeight());
-
-    for (const auto &pathNodeView: pathNodeViews) {
-        pathNodeView->draw(backgroundTarget);
-    }
-
-    backgroundTexture = backgroundTarget.getTexture();
-    background.setTexture(backgroundTexture);
-    background.setScale(1, -1);
-    background.setPosition(0,(float)camera->getScreenHeight());
+void LevelViewManager::createDotView(std::shared_ptr<Dot> dot) {
+    std::shared_ptr<ConsumableView> consumableView = std::make_shared<ConsumableView>(camera, SFMLContainer::getInstance().getDotTexture(), dot);
+    dot->addObserver(consumableView);
+    consumableViews.push_front(consumableView);
 }

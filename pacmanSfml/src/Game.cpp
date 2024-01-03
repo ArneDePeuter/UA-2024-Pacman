@@ -31,7 +31,6 @@ void Game::loadLevel(const std::string &levelFile, const std::string &sfmlFolder
     SFMLContainer::getInstance().setTargetFolder(sfmlFolder);
     levelViewManager = std::make_shared<LevelViewManager>(screenWidth, screenHeight, mapWidth, mapHeight);
     level = std::make_shared<Level>(LevelFactory::fromJson(levelFile, levelViewManager));
-    levelViewManager->setLevel(level);
 }
 
 void Game::updateLoop() {
