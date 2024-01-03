@@ -15,6 +15,13 @@ void PathNodeView::draw(sf::RenderWindow &window) {
     float top = vPos.second;
     float bottom =vPos.second + vDims.second;
 
+    if (!pathNode->isWalkableByPacman()) {
+        sf::RectangleShape rect(sf::Vector2f(vDims.first, vDims.second));
+        rect.setPosition(left, top);
+        rect.setFillColor(color);
+        window.draw(rect);
+    }
+
     if (pathNode->getNeighbour(Direction::up) == nullptr) {
         sf::Vertex baseLine[] = {
                 sf::Vertex(sf::Vector2f(left, top), color),
