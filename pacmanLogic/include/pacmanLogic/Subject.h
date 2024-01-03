@@ -18,7 +18,7 @@ public:
      * add an observer
      * @param observer
      */
-    void addObserver(const std::shared_ptr<Observer> &observer);
+    void addObserver(std::shared_ptr<Observer> observer);
 };
 
 

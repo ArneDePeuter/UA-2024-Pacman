@@ -11,7 +11,7 @@ protected:
 public:
     explicit Consumable(const Pos &pos, float value);
 public:
-    virtual void consume(Level *level) = 0;
+    virtual void consume(Level &level) = 0;
 };
 
 

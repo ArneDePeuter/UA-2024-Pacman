@@ -1,4 +1,5 @@
 #include "../include/pacmanLogic/Subject.h"
+#include <utility>
 
 void Subject::notify(SubjectEvent event) {
     for (const std::shared_ptr<Observer> &observer: observers) {
@@ -6,6 +7,6 @@ void Subject::notify(SubjectEvent event) {
     }
 }
 
-void Subject::addObserver(const std::shared_ptr<Observer> &observer) {
-    observers.push_front(observer);
+void Subject::addObserver(std::shared_ptr<Observer> observer) {
+    observers.push_front(std::move(observer));
 }

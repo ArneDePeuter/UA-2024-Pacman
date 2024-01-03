@@ -7,7 +7,7 @@ class Pacman: public Entity {
 private:
     Direction requestedDirection;
 public:
-    Pacman(const std::shared_ptr<PathNode> &startNode, float speed);
+    Pacman(std::shared_ptr<PathNode> startNode, float speed);
 public:
     /**
      * Request a new direction. This will be stored and applied when possible.

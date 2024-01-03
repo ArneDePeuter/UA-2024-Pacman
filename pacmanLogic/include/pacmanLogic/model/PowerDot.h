@@ -7,7 +7,7 @@ class PowerDot: public PowerUp {
 public:
     PowerDot(const Pos &pos, float value, float duration);
 public:
-    void consume(Level *level) override;
+    void consume(Level &level) override;
 };
 
 

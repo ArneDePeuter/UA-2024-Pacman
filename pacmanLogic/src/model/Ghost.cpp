@@ -1,8 +1,9 @@
 #include "../../include/pacmanLogic/model/Ghost.h"
 #include "../../include/pacmanLogic/PathGenerator.h"
+#include <utility>
 
-Ghost::Ghost(const std::shared_ptr<PathNode> &startNode, float speed, const std::shared_ptr<PathNode> &respawn, GhostState state, float durationSeconds, bool forceFinish)
-: Entity(startNode, speed), spawnNode(startNode), respawn(respawn), state(state), durationSeconds(durationSeconds), forceFinish(forceFinish), counterSeconds(0) {}
+Ghost::Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<PathNode> respawn, GhostState state, float durationSeconds, bool forceFinish)
+: Entity(std::move(startNode), speed), spawnNode(startNode), respawn(std::move(respawn)), state(state), durationSeconds(durationSeconds), forceFinish(forceFinish), counterSeconds(0) {}
 
 std::shared_ptr<PathNode> Ghost::getNextTargetNode() {
     if (path.empty()) {

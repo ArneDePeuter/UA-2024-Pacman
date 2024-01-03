@@ -1,7 +1,8 @@
 #include "../include/pacmanLogic/Level.h"
+#include <utility>
 
-Level::Level(const std::shared_ptr<Pacman> &pacman, const std::forward_list<std::shared_ptr<Ghost>> &ghosts, const Map &map, const std::shared_ptr<ViewFactory> &viewFactory)
-: pacman(pacman), ghosts(ghosts), map(map), score(0), gameOver(false), gameWon(false), viewFactory(viewFactory) {}
+Level::Level(std::shared_ptr<Pacman> pacman, std::forward_list<std::shared_ptr<Ghost>> ghosts, Map map, std::shared_ptr<ViewFactory> viewFactory)
+: pacman(std::move(pacman)), ghosts(std::move(ghosts)), map(std::move(map)), score(0), gameOver(false), gameWon(false), viewFactory(std::move(viewFactory)) {}
 
 void Level::requestDirection(Direction direction) {
     pacman->requestDirection(direction);
@@ -29,7 +30,7 @@ void Level::tick(float deltaTimeSeconds) {
 
     std::shared_ptr<Consumable> consumable = map.getConsumable(pacman->getPos());
     if (consumable != nullptr) {
-        consumable->consume(this);
+        consumable->consume(*this);
         map.removeConsumable(consumable);
         if (!map.hasConsumables()) {
             gameWon = true;

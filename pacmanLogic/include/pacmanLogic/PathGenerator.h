@@ -19,7 +19,7 @@ public:
      * @param size
      * @return
      */
-    static std::forward_list<std::shared_ptr<PathNode>> RandomPath(std::shared_ptr<PathNode> start, int size);
+    static std::forward_list<std::shared_ptr<PathNode>> RandomPath(const std::shared_ptr<PathNode> &start, int size);
 };
 
 

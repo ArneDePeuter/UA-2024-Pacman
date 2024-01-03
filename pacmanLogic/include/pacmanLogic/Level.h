@@ -20,7 +20,7 @@ private:
     bool gameOver;
     bool gameWon;
 public:
-    Level(const std::shared_ptr<Pacman> &pacman, const std::forward_list<std::shared_ptr<Ghost>> &ghosts, const Map &map, const std::shared_ptr<ViewFactory> &viewFactory);
+    Level(std::shared_ptr<Pacman> pacman, std::forward_list<std::shared_ptr<Ghost>> ghosts, Map map, std::shared_ptr<ViewFactory> viewFactory);
 public:
     /**
      * Request a direction for the pacmanLogic

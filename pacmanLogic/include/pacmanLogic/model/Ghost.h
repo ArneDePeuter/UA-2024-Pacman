@@ -16,7 +16,7 @@ private:
     std::shared_ptr<PathNode> respawn;
     std::forward_list<std::shared_ptr<PathNode>> path;
 public:
-    Ghost(const std::shared_ptr<PathNode> &startNode, float speed, const std::shared_ptr<PathNode> &respawn, GhostState state, float durationSeconds, bool forceFinish);
+    Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<PathNode> respawn, GhostState state, float durationSeconds, bool forceFinish);
 public:
     /**
      * Get the next target node.

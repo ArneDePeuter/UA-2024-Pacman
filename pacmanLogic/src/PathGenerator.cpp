@@ -3,7 +3,11 @@
 #include "../include/pacmanLogic/singleton/Random.h"
 
 // inspired by: https://www.youtube.com/watch?v=-L-WgKMFuhE&t=313s
-std::forward_list<std::shared_ptr<PathNode>> PathGenerator::AStar(const std::shared_ptr<PathNode> &start, const std::shared_ptr<PathNode> &end) {
+std::forward_list<std::shared_ptr<PathNode>> PathGenerator::AStar(const std::shared_ptr<PathNode>& start, const std::shared_ptr<PathNode>& end) {
+    if ( start == nullptr || end == nullptr) {
+        return {};
+    }
+
     std::forward_list<std::shared_ptr<PathNode>> open;
     std::forward_list<std::shared_ptr<PathNode>> closed;
     std::unordered_map<std::shared_ptr<PathNode>, float> fCostMap;
@@ -62,13 +66,17 @@ std::forward_list<std::shared_ptr<PathNode>> PathGenerator::AStar(const std::sha
     std::forward_list<std::shared_ptr<PathNode>> path;
     std::shared_ptr<PathNode> child = end;
     while (parentMap[child] != nullptr) {
-        path.push_front(child);
+        path.push_front(std::move(child));
         child = parentMap[child];
     }
     return path;
 }
 
-std::forward_list<std::shared_ptr<PathNode>> PathGenerator::RandomPath(std::shared_ptr<PathNode> start, int size) {
+std::forward_list<std::shared_ptr<PathNode>> PathGenerator::RandomPath(const std::shared_ptr<PathNode> &start, int size) {
+    if (start == nullptr) {
+        return {};
+    }
+
     std::vector<std::shared_ptr<PathNode>> pathVec;
     std::vector<Direction> dirVec = allDirections(true);
 

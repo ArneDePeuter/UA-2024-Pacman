@@ -1,7 +1,8 @@
 #include "../../include/pacmanLogic/model/Pacman.h"
+#include <utility>
 
-Pacman::Pacman(const std::shared_ptr<PathNode> &startNode, float speed)
-: Entity(startNode, speed), requestedDirection(Direction::none) {}
+Pacman::Pacman(std::shared_ptr<PathNode> startNode, float speed)
+: Entity(std::move(startNode), speed), requestedDirection(Direction::none) {}
 
 void Pacman::requestDirection(Direction newDirection) {
     if (newDirection == getOpposite(direction)) {

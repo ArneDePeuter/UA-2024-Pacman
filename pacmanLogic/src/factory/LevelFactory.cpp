@@ -5,7 +5,7 @@
 
 using namespace nlohmann;
 
-Level LevelFactory::fromJson(const std::string &filename, const std::shared_ptr<ViewFactory> &viewFactory) {
+Level LevelFactory::fromJson(const std::string &filename, std::shared_ptr<ViewFactory> viewFactory) {
     std::ifstream file(filename);
     if (!file.is_open()) {
         throw OpenError(filename);
@@ -36,10 +36,10 @@ Level LevelFactory::fromJson(const std::string &filename, const std::shared_ptr<
         }
     }
 
-    return {pacman, ghosts, map, viewFactory};
+    return {pacman, ghosts, map, std::move(viewFactory)};
 }
 
-Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec, const std::shared_ptr<ViewFactory> &viewFactory) {
+Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec, const std::shared_ptr<ViewFactory>& viewFactory) {
     int width = (int)mapVec.at(0).size();
     int height = (int)mapVec.size();
     Map map(width, height);

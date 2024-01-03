@@ -7,8 +7,6 @@
 
 class Map {
 private:
-    int width;
-    int height;
     std::vector<std::vector<std::shared_ptr<Consumable>>> consumables;
     int consumableCount;
     std::vector<std::vector<std::shared_ptr<PathNode>>> pathNodes;
@@ -19,22 +17,22 @@ public:
      * Add a given consumable to the map
      * @param consumable
      */
-    void addConsumable(const std::shared_ptr<Consumable> &consumable);
+    void addConsumable(std::shared_ptr<Consumable> consumable);
     /**
      * Add a given pathNode to the map
      * @param pathNode
      */
-    void addPathNode(const std::shared_ptr<PathNode> &pathNode);
+    void addPathNode(std::shared_ptr<PathNode> pathNode);
     /**
      * Remove a given consumable from the map.
      * @param pathNode
      */
-    void removeConsumable(const std::shared_ptr<Consumable> &consumable);
+    void removeConsumable(const std::shared_ptr<Consumable>& consumable);
     /**
      * Set the ghost respawn node
      * @param newGhostRespawn
      */
-    void setGhostRespawn(const std::shared_ptr<PathNode> &newGhostRespawn);
+    void setGhostRespawn(std::shared_ptr<PathNode> newGhostRespawn);
 public:
     /**
      * Retrieve a consumable at a given positions

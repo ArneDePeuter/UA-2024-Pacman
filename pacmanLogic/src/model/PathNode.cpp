@@ -1,4 +1,5 @@
 #include "../../include/pacmanLogic/model/PathNode.h"
+#include <utility>
 
 PathNode::PathNode(const Pos &pos): Model(pos) {
     // ensure that neighbours.at() does not throw an error
@@ -7,8 +8,8 @@ PathNode::PathNode(const Pos &pos): Model(pos) {
     }
 }
 
-void PathNode::setNeighbour(Direction direction, const std::shared_ptr<PathNode> &pathNode) {
-    neighbours[direction] = pathNode;
+void PathNode::setNeighbour(Direction direction, std::shared_ptr<PathNode> pathNode) {
+    neighbours[direction] = std::move(pathNode);
 }
 
 std::shared_ptr<PathNode> PathNode::getNeighbour(Direction direction) const {

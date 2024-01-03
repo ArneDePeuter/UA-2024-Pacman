@@ -1,22 +1,24 @@
 #include "../include/pacmanLogic/Map.h"
+#include <utility>
 
-Map::Map(int width, int height): width(width), height(height), consumableCount(0) {
+Map::Map(int width, int height): consumableCount(0) {
     consumables = std::vector<std::vector<std::shared_ptr<Consumable>>>(height, std::vector<std::shared_ptr<Consumable>>(width, nullptr));
     pathNodes = std::vector<std::vector<std::shared_ptr<PathNode>>>(height, std::vector<std::shared_ptr<PathNode>>(width, nullptr));
 }
 
-void Map::addConsumable(const std::shared_ptr<Consumable> &consumable) {
+void Map::addConsumable(std::shared_ptr<Consumable> consumable) {
     consumableCount++;
     Pos pos = consumable->getPos();
-    consumables[(int)std::roundf(pos.getY())][(int)std::roundf(pos.getX())] = consumable;
+    consumables[(int)std::roundf(pos.getY())][(int)std::roundf(pos.getX())] = std::move(consumable);
 }
 
-void Map::addPathNode(const std::shared_ptr<PathNode> &pathNode) {
+void Map::addPathNode(std::shared_ptr<PathNode> pathNode) {
     Pos pos = pathNode->getPos();
-    pathNodes[(int)std::roundf(pos.getY())][(int)std::roundf(pos.getX())] = pathNode;
+    pathNodes[(int)std::roundf(pos.getY())][(int)std::roundf(pos.getX())] = std::move(pathNode);
 }
 
-void Map::removeConsumable(const std::shared_ptr<Consumable> &consumable) {
+void Map::removeConsumable(const std::shared_ptr<Consumable>& consumable) {
+    if (consumable == nullptr) return;
     Pos pos = consumable->getPos();
     if (consumables[(int)std::roundf(pos.getY())][(int)std::roundf(pos.getX())] != nullptr) {
         consumableCount--;
@@ -36,8 +38,8 @@ std::shared_ptr<PathNode> Map::getGhostRespawn() const {
     return ghostRespawn;
 }
 
-void Map::setGhostRespawn(const std::shared_ptr<PathNode> &newGhostRespawn) {
-    Map::ghostRespawn = newGhostRespawn;
+void Map::setGhostRespawn(std::shared_ptr<PathNode> newGhostRespawn) {
+    ghostRespawn = std::move(newGhostRespawn);
 }
 
 bool Map::hasConsumables() const {

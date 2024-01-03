@@ -12,7 +12,7 @@ protected:
     float speed;
     Direction direction;
 public:
-    Entity(const std::shared_ptr<PathNode> &startNode, float speed);
+    Entity(std::shared_ptr<PathNode> startNode, float speed);
 public:
     /**
      * Return the current direction of the entity.
@@ -22,11 +22,11 @@ public:
     /**
      * Get the last node
      */
-    std::shared_ptr<PathNode> getLastNode() const;
+    [[nodiscard]] std::shared_ptr<PathNode> getLastNode() const;
     /**
      * Get the target node
      */
-    std::shared_ptr<PathNode> getTargetNode() const;
+    [[nodiscard]] std::shared_ptr<PathNode> getTargetNode() const;
 public:
     /**
      * Update the position of the entity.

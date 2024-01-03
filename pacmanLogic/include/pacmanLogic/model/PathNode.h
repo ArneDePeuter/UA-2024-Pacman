@@ -16,7 +16,7 @@ public:
      * @param direction
      * @param pathNode
      */
-    void setNeighbour(Direction direction, const std::shared_ptr<PathNode> &pathNode);
+    void setNeighbour(Direction direction, std::shared_ptr<PathNode> pathNode);
 public:
     /**
      * Return the neighbour node of the given direction. (nullptr if no neighbour)
