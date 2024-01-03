@@ -87,7 +87,7 @@ std::forward_list<std::shared_ptr<PathNode>> PathGenerator::RandomPath(const std
         int index = random.getRandomInt(0, 3);
         std::shared_ptr<PathNode> nextNode = currNode->getNeighbour(dirVec[index]);
         if (nextNode == nullptr) continue;
-
+        if (!nextNode->isWalkableByPacman()) continue; //generate a random path that is walkable by pacman
         pathVec.push_back(currNode);
         currNode = nextNode;
         counter++;
