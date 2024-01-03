@@ -7,7 +7,9 @@ Ghost::Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<P
 
 void Ghost::updateDirection() {
     if (path.empty()) {
+        if (direction != Direction::none) notify(SubjectEvent::changedDirection);
         direction = Direction::none;
+        return;
     }
 
     std::shared_ptr<PathNode> nextTargetNode = path.front();
@@ -15,10 +17,12 @@ void Ghost::updateDirection() {
 
     for (Direction d: allDirections(true)) {
         if (lastNode->getNeighbour(d) == nextTargetNode) {
+            if (direction != d) notify(SubjectEvent::changedDirection);
             direction = d;
             return;
         }
     }
+    if (direction != Direction::none) notify(SubjectEvent::changedDirection);
     direction = Direction::none;
 }
 
