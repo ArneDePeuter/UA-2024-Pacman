@@ -5,15 +5,21 @@
 Ghost::Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<PathNode> respawn, GhostState state, float durationSeconds, bool forceFinish)
 : Entity(std::move(startNode), speed), spawnNode(startNode), respawn(std::move(respawn)), state(state), durationSeconds(durationSeconds), forceFinish(forceFinish), counterSeconds(0) {}
 
-std::shared_ptr<PathNode> Ghost::getNextTargetNode() {
+void Ghost::updateDirection() {
     if (path.empty()) {
-        return nullptr;
+        direction = Direction::none;
     }
 
     std::shared_ptr<PathNode> nextTargetNode = path.front();
     path.pop_front();
 
-    return nextTargetNode;
+    for (Direction d: allDirections(true)) {
+        if (lastNode->getNeighbour(d) == nextTargetNode) {
+            direction = d;
+            return;
+        }
+    }
+    direction = Direction::none;
 }
 
 void Ghost::updatePath() {

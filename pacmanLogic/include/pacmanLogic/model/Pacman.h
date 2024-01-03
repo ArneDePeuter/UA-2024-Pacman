@@ -16,9 +16,9 @@ public:
      */
     void requestDirection(Direction newDirection);
     /**
-     * Get the next target node.
+     * update the direction of the entity
      */
-    [[nodiscard]] std::shared_ptr<PathNode> getNextTargetNode() override;
+    void updateDirection() override;
 };
 
 

@@ -19,9 +19,9 @@ public:
     Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<PathNode> respawn, GhostState state, float durationSeconds, bool forceFinish);
 public:
     /**
-     * Get the next target node.
+     * update the direction of the entity
      */
-    std::shared_ptr<PathNode> getNextTargetNode() override;
+    void updateDirection() override;
     /**
      * Update the current path depending on the current state
      */

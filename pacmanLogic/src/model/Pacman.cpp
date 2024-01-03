@@ -6,19 +6,21 @@ Pacman::Pacman(std::shared_ptr<PathNode> startNode, float speed)
 
 void Pacman::requestDirection(Direction newDirection) {
     if (newDirection == getOpposite(direction)) {
-        targetNode = targetNode->getNeighbour(newDirection);
+        direction = newDirection;
     } else {
         requestedDirection = newDirection;
     }
 }
 
-std::shared_ptr<PathNode> Pacman::getNextTargetNode() {
+void Pacman::updateDirection() {
     if (requestedDirection != Direction::none) {
         std::shared_ptr<PathNode> nextTargetNode = lastNode->getNeighbour(requestedDirection);
         if (nextTargetNode != nullptr) {
+            direction = requestedDirection;
             requestedDirection = Direction::none;
-            return nextTargetNode;
         }
     }
-    return lastNode->getNeighbour(direction);
+    if (lastNode->getNeighbour(direction) == nullptr) {
+        direction = Direction::none;
+    }
 }

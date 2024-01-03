@@ -1,28 +1,27 @@
 #include "../../include/pacmanLogic/model/Entity.h"
 
 Entity::Entity(std::shared_ptr<PathNode> startNode, float speed)
-: Model(Pos(startNode->getPos().getX(), startNode->getPos().getY())), speed(speed), targetNode(nullptr), lastNode(std::move(startNode)), direction(Direction::none) {}
+: Model(Pos(startNode->getPos().getX(), startNode->getPos().getY())), speed(speed), lastNode(std::move(startNode)), direction(Direction::none) {}
 
 void Entity::updatePosition(float deltaTimeSeconds) {
     float distance = speed * deltaTimeSeconds;
     float distanceToTarget, smallestDistance;
 
-    if (targetNode == nullptr) {
-        setTargetNode(getNextTargetNode());
-        if (targetNode == nullptr) return;
+    if (direction == Direction::none) {
+        updateDirection();
     }
 
-    Direction prevDir = getDirection();
-    while (distance > 0 && targetNode != nullptr) {
-        distanceToTarget = getDist(*targetNode);
+    while (distance > 0 && direction != Direction::none) {
+        std::shared_ptr<PathNode> target = getTargetNode();
+        distanceToTarget = getDist(*target);
         smallestDistance = std::min(distance, distanceToTarget);
 
         move(smallestDistance);
         distance -= smallestDistance;
 
         if (smallestDistance == distanceToTarget) {
-            lastNode = targetNode;
-            setTargetNode(getNextTargetNode());
+            lastNode = target;
+            updateDirection();
         }
     }
 }
@@ -47,42 +46,11 @@ Direction Entity::getDirection() const {
     return direction;
 }
 
-void Entity::setTargetNode(const std::shared_ptr<PathNode> &newTargetNode) {
-    targetNode = newTargetNode;
-    updateDirection();
-}
-
-void Entity::updateDirection() {
-    Direction b4 = direction;
-    if (targetNode == nullptr) {
-        direction = Direction::none;
-    } else {
-        Pos targetPos = targetNode->getPos();
-        bool verticalMovement = targetPos.getX() == pos.getX();
-        if (verticalMovement) {
-            if (targetPos.getX() < pos.getX()) {
-                direction = Direction::left;
-            } else {
-                direction = Direction::right;
-            }
-        } else {
-            if (targetPos.getY() < pos.getY()) {
-                direction = Direction::up;
-            } else {
-                direction = Direction::right;
-            }
-        }
-    }
-    if (b4 != direction) {
-        notify(SubjectEvent::changedDirection);
-    }
-}
-
 std::shared_ptr<PathNode> Entity::getLastNode() const {
     return lastNode;
 }
 
 std::shared_ptr<PathNode> Entity::getTargetNode() const {
-    return targetNode;
+    return lastNode->getNeighbour(direction);
 }
 
