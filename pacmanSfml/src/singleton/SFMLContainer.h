@@ -2,21 +2,16 @@
 #define PACMANSFML_SFMLCONTAINER_H
 
 #include <SFML/Graphics.hpp>
-
-struct SFMLData {
-    sf::Font font;
-    sf::Texture pacmanTexture;
-    sf::Texture blinkyTexture;
-    sf::Texture dotTexture;
-    sf::Texture powerDotTexture;
-    explicit SFMLData(const std::string &sfmlFolder);
-    SFMLData() = default;
-};
+#include "../draw/PacmanView.h"
 
 class SFMLContainer {
 private:
+    sf::Image spriteSheetImage;
+    std::unordered_map<int, std::vector<sf::Texture>> pacmanAnimations;
+    sf::Texture powerDotTexture;
+    sf::Texture dotTexture;
+    sf::Texture blinkyTexture;
     std::string targetFolder;
-    std::unordered_map<std::string, SFMLData> data;
 private:
     explicit SFMLContainer() = default;
     virtual ~SFMLContainer() = default;
@@ -26,13 +21,14 @@ public:
 public:
     static SFMLContainer &getInstance();
 public:
-    void setTargetFolder(const std::string &targetFolder);
+    void load(const std::string &spriteSheet);
 public:
-    [[nodiscard]] const sf::Font &getFont();
-    [[nodiscard]] const sf::Texture &getPacmanTexture();
-    [[nodiscard]] const sf::Texture &getBlinkyTexture();
-    [[nodiscard]] const sf::Texture &getDotTexture();
-    [[nodiscard]] const sf::Texture &getPowerDotTexture();
+    [[nodiscard]] const std::unordered_map<int, std::vector<sf::Texture>> &getPacmanAnimations() const;
+    [[nodiscard]] const sf::Texture &getBlinkyTexture() const;
+    [[nodiscard]] const sf::Texture &getDotTexture() const;
+    [[nodiscard]] const sf::Texture &getPowerDotTexture() const;
+private:
+    sf::Texture loadTexture(int row, int col);
 };
 
 

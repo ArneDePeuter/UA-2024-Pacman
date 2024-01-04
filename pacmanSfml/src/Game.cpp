@@ -1,7 +1,6 @@
 #include "Game.h"
 #include <pacmanLogic/factory/LevelFactory.h>
 #include <thread>
-#include "./singleton/SFMLContainer.h"
 
 Game::Game(int screenWidth, int screenHeight, int fps, int ups, const std::string &leaderBoardFile)
 : screenWidth(screenWidth), screenHeight(screenHeight), leaderBoard(leaderBoardFile), running(true), levelPaused(false) {
@@ -27,8 +26,7 @@ void Game::start() {
     window.close();
 }
 
-void Game::loadLevel(const std::string &levelFile, const std::string &sfmlFolder, int mapWidth, int mapHeight) {
-    SFMLContainer::getInstance().setTargetFolder(sfmlFolder);
+void Game::loadLevel(const std::string &levelFile, int mapWidth, int mapHeight) {
     levelViewManager = std::make_shared<LevelViewManager>(screenWidth, screenHeight, mapWidth, mapHeight);
     level = std::make_shared<Level>(LevelFactory::fromJson(levelFile, levelViewManager));
 }
@@ -69,6 +67,7 @@ void Game::renderLoop() {
     while (running) {
         window.clear();
         if (levelViewManager != nullptr) {
+            levelViewManager->update(renderStopwatch.getDeltaTimeSeconds());
             levelViewManager->draw(window);
         }
         window.display();

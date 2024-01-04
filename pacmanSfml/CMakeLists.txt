@@ -21,7 +21,7 @@ set(SRC
     src/Game.cpp
         src/Stopwatch.cpp
     src/exc/PacmanSfmlException.h
-    src/exc/FactoryException.h
+        src/exc/SpriteFactoryException.h
         src/draw/PacmanView.cpp
     src/singleton/Mp3.cpp
         src/draw/Camera.cpp
@@ -33,6 +33,8 @@ set(SRC
         src/draw/PathNodeView.cpp
         src/draw/GhostView.cpp
         src/draw/ConsumableView.cpp
+        src/exc/SpriteSheetOpenError.h
+        src/draw/Animator.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

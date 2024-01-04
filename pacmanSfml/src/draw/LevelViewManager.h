@@ -25,6 +25,7 @@ public:
     LevelViewManager(int screenWidth, int screenHeight, int mapWidth, int mapHeight);
 public:
     void draw(sf::RenderTarget &target) override;
+    void update(float deltaTimeSeconds);
 public:
     void createPacmanView(std::shared_ptr<Pacman> pacman) override;
     void createBlinkyView(std::shared_ptr<Blinky> blinky) override;

@@ -1,35 +1,36 @@
 #include "SFMLContainer.h"
-#include "../exc/FactoryException.h"
+#include "../exc/SpriteFactoryException.h"
+#include "../exc/SpriteSheetOpenError.h"
 
 #include <iostream>
 
-SFMLData::SFMLData(const std::string &sfmlFolder) {
-    if (!font.loadFromFile(sfmlFolder + "/font.ttf")) {
-        throw FactoryException(sfmlFolder + "/font.ttf");
+void SFMLContainer::load(const std::string &spriteSheet) {
+    if (!spriteSheetImage.loadFromFile(spriteSheet)) {
+        throw SpriteSheetOpenError(spriteSheet);
     }
 
-    if (!pacmanTexture.loadFromFile(sfmlFolder + "/sprites/pacman.png")) {
-        throw FactoryException(sfmlFolder + "/sprites/pacman.png");
-    }
-
-    if (!blinkyTexture.loadFromFile(sfmlFolder + "/sprites/blinky.png")) {
-        throw FactoryException(sfmlFolder + "/sprites/blinky.png");
-    }
-
-    if (!dotTexture.loadFromFile(sfmlFolder + "/sprites/dot.png")) {
-        throw FactoryException(sfmlFolder + "/sprites/dot.png");
-    }
-
-    if (!powerDotTexture.loadFromFile(sfmlFolder + "/sprites/powerdot.png")) {
-        throw FactoryException(sfmlFolder + "/sprites/powerdot.png");
-    }
-}
-
-void SFMLContainer::setTargetFolder(const std::string &newTargetFolder) {
-    targetFolder = newTargetFolder;
-    if (data.find(targetFolder) == data.end()) {
-        data[targetFolder] = SFMLData(newTargetFolder);
-    }
+    pacmanAnimations[PacmanView::AnimationName::up] = {
+         loadTexture(0, 0)
+    };
+    pacmanAnimations[PacmanView::AnimationName::down] = {
+            loadTexture(1, 0)
+    };
+    pacmanAnimations[PacmanView::AnimationName::left] = {
+            loadTexture(2, 0)
+    };
+    pacmanAnimations[PacmanView::AnimationName::right] = {
+            loadTexture(3, 0)
+    };
+    pacmanAnimations[PacmanView::AnimationName::none] = {
+            loadTexture(1, 0),
+            loadTexture(2, 0),
+            loadTexture(3, 0),
+            loadTexture(4, 0),
+            loadTexture(5, 0)
+    };
+    blinkyTexture = loadTexture(13,0);
+    dotTexture = loadTexture(8, 5);
+    powerDotTexture = loadTexture(8, 6);
 }
 
 SFMLContainer &SFMLContainer::getInstance() {
@@ -37,22 +38,27 @@ SFMLContainer &SFMLContainer::getInstance() {
     return instance;
 }
 
-const sf::Font &SFMLContainer::getFont() {
-    return data.at(targetFolder).font;
+const sf::Texture &SFMLContainer::getBlinkyTexture() const {
+    return blinkyTexture;
 }
 
-const sf::Texture &SFMLContainer::getPacmanTexture() {
-    return data.at(targetFolder).pacmanTexture;
+const sf::Texture &SFMLContainer::getDotTexture() const {
+    return dotTexture;
 }
 
-const sf::Texture &SFMLContainer::getBlinkyTexture() {
-    return data.at(targetFolder).blinkyTexture;
+const sf::Texture &SFMLContainer::getPowerDotTexture() const {
+    return powerDotTexture;
 }
 
-const sf::Texture &SFMLContainer::getDotTexture() {
-    return data.at(targetFolder).dotTexture;
+sf::Texture SFMLContainer::loadTexture(int row, int col) {
+    int cellSize = 50;
+    sf::Texture t;
+    if (!t.loadFromImage(spriteSheetImage, sf::IntRect(row * cellSize + 1, col * cellSize + 2, 36, 36))) {
+        throw SpriteFactoryException(row, col);
+    }
+    return t;
 }
 
-const sf::Texture &SFMLContainer::getPowerDotTexture() {
-    return data.at(targetFolder).powerDotTexture;
+const std::unordered_map<int, std::vector<sf::Texture>> &SFMLContainer::getPacmanAnimations() const {
+    return pacmanAnimations;
 }

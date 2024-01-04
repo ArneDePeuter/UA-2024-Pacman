@@ -1,6 +1,5 @@
 #include "LevelViewManager.h"
 #include "../singleton/SFMLContainer.h"
-#include <utility>
 
 LevelViewManager::LevelViewManager(int screenWidth, int screenHeight, int mapWidth, int mapHeight): backGroundNeedUpdate(true) {
     camera = std::make_shared<Camera>(screenWidth, screenHeight, mapWidth, mapHeight);
@@ -28,6 +27,10 @@ void LevelViewManager::draw(sf::RenderTarget &target) {
     pacmanView->draw(target);
 }
 
+void LevelViewManager::update(float deltaTimeSeconds) {
+    pacmanView->update(deltaTimeSeconds);
+}
+
 void LevelViewManager::updateBackground() {
     sf::RenderTexture backgroundTarget;
     backgroundTarget.create(camera->getScreenWidth(), camera->getScreenHeight());
@@ -44,7 +47,7 @@ void LevelViewManager::updateBackground() {
 }
 
 void LevelViewManager::createPacmanView(std::shared_ptr<Pacman> pacman) {
-    pacmanView = std::make_shared<PacmanView>(camera, SFMLContainer::getInstance().getPacmanTexture(), pacman);
+    pacmanView = std::make_shared<PacmanView>(camera, Animator(SFMLContainer::getInstance().getPacmanAnimations()), pacman);
     pacman->addObserver(pacmanView);
 }
 

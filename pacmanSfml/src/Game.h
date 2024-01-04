@@ -26,7 +26,7 @@ public:
     Game(int screenWidth, int screenHeight, int fps, int ups, const std::string &leaderBoardFile);
 public:
     void start();
-    void loadLevel(const std::string &levelFile, const std::string &sfmlFolder, int mapWidth, int mapHeight);
+    void loadLevel(const std::string &levelFile, int mapWidth, int mapHeight);
 private:
     void updateLoop();
     void renderLoop();
