@@ -7,14 +7,14 @@
 
 class Animator {
 private:
-    std::unordered_map<int, std::vector<sf::Texture>> animations;
+    std::shared_ptr<std::unordered_map<int, std::vector<sf::Texture>>> animations;
     int currentAnimation;
-    int frame = 0;
-    float counter = 0;
-    float frameDurationSeconds = 0.2f;
-    bool expiredTexture = true;
+    int frame;
+    float counter;
+    float frameDurationSeconds;
+    bool expiredTexture;
 public:
-    Animator(const std::unordered_map<int, std::vector<sf::Texture>> &animations);
+    explicit Animator(std::shared_ptr<std::unordered_map<int, std::vector<sf::Texture>>> animations);
 public:
     /**
      * Update the animator by a given deltaTime in seconds.

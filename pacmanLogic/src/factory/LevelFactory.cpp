@@ -5,6 +5,7 @@
 
 using namespace nlohmann;
 
+#include <iostream>
 Level LevelFactory::fromJson(const std::string &filename, std::shared_ptr<ViewFactory> viewFactory) {
     std::ifstream file(filename);
     if (!file.is_open()) {
@@ -17,7 +18,8 @@ Level LevelFactory::fromJson(const std::string &filename, std::shared_ptr<ViewFa
 
     std::vector<float> pacPos = jsonContent["pacman"]["pos"];
     float pacSpeed = jsonContent["pacman"]["speed"];
-    const std::shared_ptr<PathNode> &pacStartNode = map.getPathNode(Pos(pacPos[0], pacPos[1]));
+    std::shared_ptr<PathNode> pacStartNode = map.getPathNode(Pos(pacPos[0], pacPos[1]));
+    if (pacStartNode==nullptr) std::cout << "PACMAN START NODE NOT FOUND\n";
     std::shared_ptr<Pacman> pacman = std::make_shared<Pacman>(pacStartNode, pacSpeed);
     viewFactory->createPacmanView(pacman);
 
@@ -27,7 +29,8 @@ Level LevelFactory::fromJson(const std::string &filename, std::shared_ptr<ViewFa
         std::string type = ghost["type"];
         std::vector<float> ghostPos = ghost["pos"];
         float ghostSpeed = ghost["speed"];
-        const std::shared_ptr<PathNode> &ghostStartNode = map.getPathNode(Pos(ghostPos[0], ghostPos[1]));
+        std::shared_ptr<PathNode> ghostStartNode = map.getPathNode(Pos(ghostPos[0], ghostPos[1]));
+        if (ghostStartNode==nullptr) std::cout << "GHOST START NODE NOT FOUND\n";
 
         if (type == "blinky") {
             std::shared_ptr<Blinky> blinky = std::make_shared<Blinky>(ghostStartNode, ghostSpeed, respawn, GhostState::frozen, 10, pacman);

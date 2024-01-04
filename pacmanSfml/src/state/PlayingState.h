@@ -13,9 +13,9 @@ private:
 public:
     PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, int screenWidth, int screenHeight, int mapWidth, int mapHeight);
 public:
-    virtual void handleKey(sf::Keyboard::Key key);
-    virtual void draw(sf::RenderTarget &target);
-    virtual void update(float deltaTimeSeconds);
+    virtual void handleKey(sf::Keyboard::Key key) override;
+    virtual void draw(sf::RenderTarget &target) override;
+    virtual void update(float deltaTimeSeconds) override;
 };
 
 

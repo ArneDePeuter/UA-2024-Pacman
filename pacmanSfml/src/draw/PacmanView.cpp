@@ -1,6 +1,7 @@
 #include "PacmanView.h"
 #include "Camera.h"
 #include <utility>
+#include <iostream>
 
 PacmanView::PacmanView(std::shared_ptr<Camera> camera, Animator animator, std::shared_ptr<Pacman> pacman)
 : View(std::move(camera)), animator(std::move(animator)), sprite(), pacman(std::move(pacman)), updatePosition(true), updateAnimation(true) {}

@@ -1,11 +1,12 @@
 #include "PlayingState.h"
 #include <utility>
+#include <iostream>
 
 PlayingState::PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, int screenWidth, int screenHeight, int mapWidth, int mapHeight)
 : State(std::move(stateManager)) {
     float playSize = (float)screenHeight * .8f;
     float x = ((float)screenWidth - playSize)/2;
-    float y = ((float)screenHeight- playSize)/2;
+    float y = ((float)screenHeight - playSize)/2;
 
     std::shared_ptr<Camera> cam = std::make_shared<Camera>(
             x,y,
