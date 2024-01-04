@@ -7,9 +7,6 @@
 MainMenu::MainMenu(std::shared_ptr<StateManager> stateManager, int screenWidth, int screenHeight)
 : MenuState(std::move(stateManager)) {
     functionVec = {
-        [](){
-            std::cout << "test\n";
-        },
         [this, screenWidth, screenHeight](){
             this->stateManager->push(std::make_unique<PlayingState>(
                     this->stateManager,
@@ -19,7 +16,13 @@ MainMenu::MainMenu(std::shared_ptr<StateManager> stateManager, int screenWidth, 
                     27,
                     30
             ));
-        }
+        },
+        [](){
+            std::cout << "leaderboard\n";
+        },
+        [](){
+            std::cout << "options\n";
+        },
     };
 
     textureVec = SFMLContainer::getInstance().getMainTextures();
