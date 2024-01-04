@@ -139,7 +139,6 @@ std::vector<sf::Texture> SFMLContainer::loadFolder(const std::string &folder) {
 
     std::sort(filenames.begin(), filenames.end());
     for (const auto &file: filenames) {
-        std::cout << file << std::endl;
         sf::Texture newTexture;
         newTexture.loadFromFile(file);
         textures.push_back(newTexture);
