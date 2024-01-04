@@ -6,12 +6,12 @@
 class SFMLContainer {
 private:
     sf::Image spriteSheetImage;
-    std::unordered_map<int, std::vector<sf::Texture>> pacmanAnimations;
-    sf::Texture powerDotTexture;
-    sf::Texture dotTexture;
-    std::unordered_map<int, std::vector<sf::Texture>> blinkyAnimations;
+    std::shared_ptr<std::unordered_map<int, std::vector<sf::Texture>>> pacmanAnimations;
+    std::shared_ptr<sf::Texture> powerDotTexture;
+    std::shared_ptr<sf::Texture> dotTexture;
+    std::shared_ptr<std::unordered_map<int, std::vector<sf::Texture>>> blinkyAnimations;
     ///////////////
-    std::vector<sf::Texture> mainTextures;
+    std::shared_ptr<std::vector<sf::Texture>> mainTextures;
 private:
     explicit SFMLContainer() = default;
     virtual ~SFMLContainer() = default;
@@ -23,11 +23,11 @@ public:
 public:
     void load(const std::string &spriteSheet);
 public:
-    [[nodiscard]] const std::unordered_map<int, std::vector<sf::Texture>> &getPacmanAnimations() const;
-    [[nodiscard]] const std::unordered_map<int, std::vector<sf::Texture>> &getBlinkyAnimations() const;
-    [[nodiscard]] const sf::Texture &getDotTexture() const;
-    [[nodiscard]] const sf::Texture &getPowerDotTexture() const;
-    [[nodiscard]] const std::vector<sf::Texture> &getMainTextures() const;
+    [[nodiscard]] std::shared_ptr<std::unordered_map<int, std::vector<sf::Texture>>> getPacmanAnimations() const;
+    [[nodiscard]] std::shared_ptr<std::unordered_map<int, std::vector<sf::Texture>>> getBlinkyAnimations() const;
+    [[nodiscard]] std::shared_ptr<sf::Texture> getDotTexture() const;
+    [[nodiscard]] std::shared_ptr<sf::Texture> getPowerDotTexture() const;
+    [[nodiscard]] std::shared_ptr<std::vector<sf::Texture>> getMainTextures() const;
 public:
     static std::vector<sf::Texture> loadFolder(const std::string &folder);
 private:

@@ -9,7 +9,7 @@
 class MenuState: public State {
 protected:
     std::vector<std::function<void()>> functionVec;
-    std::vector<sf::Texture> textureVec;
+    std::shared_ptr<std::vector<sf::Texture>> textureVec;
     sf::Sprite sprite;
     int counter;
 public:

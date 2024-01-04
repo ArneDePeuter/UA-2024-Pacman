@@ -15,18 +15,18 @@ void MenuState::handleKey(sf::Keyboard::Key key) {
         case sf::Keyboard::W:
         case sf::Keyboard::Up:
             counter ++;
-            if (counter > textureVec.size() - 1) {
+            if (counter > textureVec->size() - 1) {
                 counter = 0;
             }
-            sprite.setTexture(textureVec[counter]);
+            sprite.setTexture((*textureVec)[counter]);
             break;
         case sf::Keyboard::S:
         case sf::Keyboard::Down:
             counter--;
             if (counter < 0) {
-                counter = (int)textureVec.size() - 1;
+                counter = (int)textureVec->size() - 1;
             }
-            sprite.setTexture(textureVec[counter]);
+            sprite.setTexture((*textureVec)[counter]);
             break;
         case sf::Keyboard::Enter:
         case sf::Keyboard::Space:

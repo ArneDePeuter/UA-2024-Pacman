@@ -25,6 +25,6 @@ MainMenu::MainMenu(std::shared_ptr<StateManager> stateManager, int screenWidth, 
 
     textureVec = SFMLContainer::getInstance().getMainTextures();
     sprite.setTextureRect(sf::IntRect(0,0,screenWidth,screenHeight));
-    sprite.setTexture(textureVec[counter]);
+    sprite.setTexture((*textureVec)[counter]);
 }
 
