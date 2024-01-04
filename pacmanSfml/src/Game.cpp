@@ -1,9 +1,13 @@
 #include "Game.h"
-#include <pacmanLogic/factory/LevelFactory.h>
 #include <thread>
+#include "./state/State.h"
+#include "./state/MainMenu.h"
 
-Game::Game(int screenWidth, int screenHeight, int fps, int ups, const std::string &leaderBoardFile)
-: screenWidth(screenWidth), screenHeight(screenHeight), leaderBoard(leaderBoardFile), running(true), levelPaused(false) {
+Game::Game(int screenHeight, int fps, int ups, const std::string &leaderBoardFile)
+: screenWidth(screenHeight/1080 * 1920), screenHeight(screenHeight), leaderBoard(leaderBoardFile), running(true) {
+    stateManager = std::make_shared<StateManager>();
+    stateManager->push(std::make_unique<MainMenu>(stateManager, screenWidth, screenHeight));
+
     if (fps > 0) {
         renderStopwatch = Stopwatch(std::chrono::seconds(1/fps));
     } // else use default constructor
@@ -26,15 +30,6 @@ void Game::start() {
     window.close();
 }
 
-void Game::loadLevel(const std::string &levelFile, int mapWidth, int mapHeight) {
-    std::shared_ptr<Camera> cam = std::make_shared<Camera>(
-            100,100,
-            screenWidth*0.5,screenHeight*0.8,
-            mapWidth,mapHeight);
-    levelViewManager = std::make_shared<LevelViewManager>(cam);
-    level = std::make_shared<Level>(LevelFactory::fromJson(levelFile, levelViewManager));
-}
-
 void Game::updateLoop() {
     updateStopwatch.prepare();
     while (running) {
@@ -43,26 +38,11 @@ void Game::updateLoop() {
             if (event.type == sf::Event::Closed) {
                 running = false;
                 break;
-            } else if (event.type == sf::Event::KeyPressed && level != nullptr) {
-                switch (event.key.code)
-                {
-                    case sf::Keyboard::Up:
-                        level->requestDirection(Direction::up); break;
-                    case sf::Keyboard::Down:
-                        level->requestDirection(Direction::down); break;
-                    case sf::Keyboard::Left:
-                        level->requestDirection(Direction::left); break;
-                    case sf::Keyboard::Right:
-                        level->requestDirection(Direction::right); break;
-                    default:
-                        return;
-                }
+            } else if (event.type == sf::Event::KeyPressed) {
+                stateManager->top().handleKey(event.key.code);
             }
         }
-        if (!levelPaused && level != nullptr) {
-            level->tick(updateStopwatch.getDeltaTimeSeconds());
-        }
-        updateStopwatch.tick();
+        stateManager->top().update(updateStopwatch.getDeltaTimeSeconds());
     }
 }
 
@@ -70,10 +50,7 @@ void Game::renderLoop() {
     renderStopwatch.prepare();
     while (running) {
         window.clear();
-        if (levelViewManager != nullptr) {
-            levelViewManager->update(renderStopwatch.getDeltaTimeSeconds());
-            levelViewManager->draw(window);
-        }
+        stateManager->top().draw(window);
         window.display();
         renderStopwatch.tick();
     }

@@ -35,6 +35,10 @@ set(SRC
         src/draw/ConsumableView.cpp
         src/exc/SpriteSheetOpenError.h
         src/draw/Animator.cpp
+        src/state/State.cpp
+        src/state/MenuState.cpp
+        src/state/MainMenu.cpp
+        src/state/StateManager.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

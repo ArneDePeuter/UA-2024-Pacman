@@ -86,6 +86,8 @@ void SFMLContainer::load(const std::string &spriteSheet) {
 
     dotTexture = loadTexture(8, 5);
     powerDotTexture = loadTexture(8, 6);
+
+    mainTextures = loadFolder("./assets/mainMenu");
 }
 
 SFMLContainer &SFMLContainer::getInstance() {
@@ -116,4 +118,22 @@ sf::Texture SFMLContainer::loadTexture(int row, int col) {
 
 const std::unordered_map<int, std::vector<sf::Texture>> &SFMLContainer::getPacmanAnimations() const {
     return pacmanAnimations;
+}
+
+const std::vector<sf::Texture> &SFMLContainer::getMainTextures() const {
+    return mainTextures;
+}
+
+#include <filesystem>
+std::vector<sf::Texture> SFMLContainer::loadFolder(const std::string &folder) {
+    std::vector<sf::Texture> textures;
+    for (const auto &texturePath: std::filesystem::directory_iterator(folder)) {
+        const std::string extension = texturePath.path().extension().string();
+        if (extension == ".png" || extension == ".jpg" || extension == ".jpeg" || extension == ".bmp") {
+            sf::Texture newTexture;
+            newTexture.loadFromFile(texturePath.path().string());
+            textures.push_back(newTexture);
+        }
+    }
+    return textures;
 }
