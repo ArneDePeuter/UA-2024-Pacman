@@ -31,7 +31,7 @@ void Animator::update(float deltaTimeSeconds) {
 
 void Animator::setAnimation(int animation) {
     currentAnimation = animation;
-    if (frame > animations[currentAnimation].size()) {
+    if (frame > animations[currentAnimation].size() - 1) {
         frame = 0;
     }
     expiredTexture = true;

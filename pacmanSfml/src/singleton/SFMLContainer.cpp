@@ -9,25 +9,35 @@ void SFMLContainer::load(const std::string &spriteSheet) {
         throw SpriteSheetOpenError(spriteSheet);
     }
 
+    int pacRow = 17;
     pacmanAnimations[PacmanView::AnimationName::up] = {
-         loadTexture(0, 0)
+             loadTexture(pacRow, 9),
+             loadTexture(pacRow, 10),
+             loadTexture(pacRow, 11),
+             loadTexture(pacRow, 10)
     };
     pacmanAnimations[PacmanView::AnimationName::down] = {
-            loadTexture(1, 0)
+            loadTexture(pacRow, 3),
+            loadTexture(pacRow, 4),
+            loadTexture(pacRow, 5),
+            loadTexture(pacRow, 4)
     };
     pacmanAnimations[PacmanView::AnimationName::left] = {
-            loadTexture(2, 0)
+            loadTexture(pacRow, 6),
+            loadTexture(pacRow, 7),
+            loadTexture(pacRow, 8),
+            loadTexture(pacRow, 7)
     };
     pacmanAnimations[PacmanView::AnimationName::right] = {
-            loadTexture(3, 0)
+            loadTexture(pacRow, 0),
+            loadTexture(pacRow, 1),
+            loadTexture(pacRow, 2),
+            loadTexture(pacRow, 1)
     };
     pacmanAnimations[PacmanView::AnimationName::none] = {
-            loadTexture(1, 0),
-            loadTexture(2, 0),
-            loadTexture(3, 0),
-            loadTexture(4, 0),
-            loadTexture(5, 0)
+            loadTexture(pacRow, 0),
     };
+
     blinkyTexture = loadTexture(13,0);
     dotTexture = loadTexture(8, 5);
     powerDotTexture = loadTexture(8, 6);
