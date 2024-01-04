@@ -27,7 +27,11 @@ void Game::start() {
 }
 
 void Game::loadLevel(const std::string &levelFile, int mapWidth, int mapHeight) {
-    levelViewManager = std::make_shared<LevelViewManager>(screenWidth, screenHeight, mapWidth, mapHeight);
+    std::shared_ptr<Camera> cam = std::make_shared<Camera>(
+            100,100,
+            screenWidth*0.5,screenHeight*0.8,
+            mapWidth,mapHeight);
+    levelViewManager = std::make_shared<LevelViewManager>(cam);
     level = std::make_shared<Level>(LevelFactory::fromJson(levelFile, levelViewManager));
 }
 

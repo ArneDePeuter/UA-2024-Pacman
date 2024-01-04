@@ -22,7 +22,7 @@ private:
     sf::Texture backgroundTexture;
     bool backGroundNeedUpdate;
 public:
-    LevelViewManager(int screenWidth, int screenHeight, int mapWidth, int mapHeight);
+    LevelViewManager(std::shared_ptr<Camera> camera);
 public:
     void draw(sf::RenderTarget &target) override;
     void update(float deltaTimeSeconds);
@@ -33,7 +33,7 @@ public:
     void createPowerDotView(std::shared_ptr<PowerDot> powerDot) override;
     void createPathNodeView(std::shared_ptr<PathNode> pathNode) override;
 private:
-    void updateBackground();
+    void updateBackground(const sf::RenderTarget &windowTarget);
 };
 
 

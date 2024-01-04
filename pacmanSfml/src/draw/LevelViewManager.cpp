@@ -1,13 +1,12 @@
 #include "LevelViewManager.h"
 #include "../singleton/SFMLContainer.h"
+#include <utility>
 
-LevelViewManager::LevelViewManager(int screenWidth, int screenHeight, int mapWidth, int mapHeight): backGroundNeedUpdate(true) {
-    camera = std::make_shared<Camera>(screenWidth, screenHeight, mapWidth, mapHeight);
-}
+LevelViewManager::LevelViewManager(std::shared_ptr<Camera> camera): camera(std::move(camera)), backGroundNeedUpdate(true) {}
 
 void LevelViewManager::draw(sf::RenderTarget &target) {
     if (backGroundNeedUpdate) {
-        updateBackground();
+        updateBackground(target);
         backGroundNeedUpdate = false;
     }
     target.draw(background);
@@ -34,9 +33,10 @@ void LevelViewManager::update(float deltaTimeSeconds) {
     }
 }
 
-void LevelViewManager::updateBackground() {
+void LevelViewManager::updateBackground(const sf::RenderTarget &windowTarget) {
     sf::RenderTexture backgroundTarget;
-    backgroundTarget.create(camera->getScreenWidth(), camera->getScreenHeight());
+    sf::Vector2 size = windowTarget.getSize();
+    backgroundTarget.create(size.x, size.y);
     backgroundTarget.clear(sf::Color::Black);
 
     for (const auto &pathNodeView: pathNodeViews) {
@@ -46,7 +46,7 @@ void LevelViewManager::updateBackground() {
     backgroundTexture = backgroundTarget.getTexture();
     background.setTexture(backgroundTexture);
     background.setScale(1, -1);
-    background.setPosition(0,(float)camera->getScreenHeight());
+    background.setPosition(0, (int)size.y);
 }
 
 void LevelViewManager::createPacmanView(std::shared_ptr<Pacman> pacman) {
