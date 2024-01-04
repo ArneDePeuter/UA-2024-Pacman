@@ -9,7 +9,7 @@ class Game;
 
 class StateManager {
 private:
-    std::stack<std::unique_ptr<State>> stateStack;
+    std::stack<std::shared_ptr<State>> stateStack;
 public:
     StateManager() = default;
 public:
@@ -17,16 +17,20 @@ public:
      * Push a new state to the stack
      * @param state
      */
-    void push(std::unique_ptr<State> state);
+    void push(std::shared_ptr<State> state);
     /**
      * Pop a state from the stack
      */
     void pop();
     /**
+     * Pop n times from the stack
+     */
+    void nPop(int n);
+    /**
      * Get the top state of the stack
      * @return
      */
-    State &top();
+    std::shared_ptr<State> top();
 };
 
 

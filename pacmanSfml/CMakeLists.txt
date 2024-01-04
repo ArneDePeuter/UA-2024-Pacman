@@ -33,13 +33,14 @@ set(SRC
         src/draw/PathNodeView.cpp
         src/draw/GhostView.cpp
         src/draw/ConsumableView.cpp
-        src/exc/SpriteSheetOpenError.h
+        src/exc/SFMLOpenError.h
         src/draw/Animator.cpp
         src/state/State.cpp
         src/state/MenuState.cpp
         src/state/MainMenu.cpp
         src/state/StateManager.cpp
         src/state/PlayingState.cpp
+        src/state/GameEnd.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

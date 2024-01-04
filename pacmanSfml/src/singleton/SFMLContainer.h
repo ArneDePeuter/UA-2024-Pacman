@@ -12,6 +12,10 @@ private:
     std::shared_ptr<std::unordered_map<int, std::vector<sf::Texture>>> blinkyAnimations;
     ///////////////
     std::shared_ptr<std::vector<sf::Texture>> mainTextures;
+    std::shared_ptr<sf::Texture> victoryTexture;
+    std::shared_ptr<sf::Texture> lossTexture;
+    ///////////////
+    sf::Font arial;
 private:
     explicit SFMLContainer() = default;
     virtual ~SFMLContainer() = default;
@@ -21,13 +25,16 @@ public:
 public:
     static SFMLContainer &getInstance();
 public:
-    void load(const std::string &spriteSheet);
+    void load(const std::string &assets);
 public:
     [[nodiscard]] std::shared_ptr<std::unordered_map<int, std::vector<sf::Texture>>> getPacmanAnimations() const;
     [[nodiscard]] std::shared_ptr<std::unordered_map<int, std::vector<sf::Texture>>> getBlinkyAnimations() const;
     [[nodiscard]] std::shared_ptr<sf::Texture> getDotTexture() const;
     [[nodiscard]] std::shared_ptr<sf::Texture> getPowerDotTexture() const;
     [[nodiscard]] std::shared_ptr<std::vector<sf::Texture>> getMainTextures() const;
+    [[nodiscard]] sf::Text createText(const std::string &text, int size) const;
+    [[nodiscard]] std::shared_ptr<sf::Texture> getVictoryTexture() const;
+    [[nodiscard]] std::shared_ptr<sf::Texture> getLossTexture() const;
 public:
     static std::vector<sf::Texture> loadFolder(const std::string &folder);
 private:

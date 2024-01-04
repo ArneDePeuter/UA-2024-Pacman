@@ -8,7 +8,7 @@ MainMenu::MainMenu(std::shared_ptr<StateManager> stateManager, int screenWidth, 
 : MenuState(std::move(stateManager)) {
     functionVec = {
         [this, screenWidth, screenHeight](){
-            this->stateManager->push(std::make_unique<PlayingState>(
+            this->stateManager->push(std::make_shared<PlayingState>(
                     this->stateManager,
                     "./assets/levels/default.json",
                     screenWidth,

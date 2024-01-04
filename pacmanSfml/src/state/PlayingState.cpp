@@ -1,10 +1,11 @@
 #include "PlayingState.h"
 #include <utility>
 #include <iostream>
+#include "GameEnd.h"
 
 PlayingState::PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, int screenWidth, int screenHeight, int mapWidth, int mapHeight)
 : State(std::move(stateManager)) {
-    float playSize = (float)screenHeight * .8f;
+    float playSize = (float)screenHeight * .9f;
     float x = ((float)screenWidth - playSize)/2;
     float y = ((float)screenHeight - playSize)/2;
 
@@ -39,6 +40,15 @@ void PlayingState::handleKey(sf::Keyboard::Key key) {
 
 void PlayingState::update(float deltaTimeSeconds) {
     level->tick(deltaTimeSeconds);
+    if (level->isGameOver() || level->isGameWon()) {
+        stateManager->push(std::make_shared<GameEnd>(
+                stateManager,
+                level->isGameWon(),
+                level->getScore(),
+                600,
+                600
+        ));
+    }
     levelViewManager->update(deltaTimeSeconds);
 }
 

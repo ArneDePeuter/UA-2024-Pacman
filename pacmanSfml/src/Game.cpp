@@ -3,11 +3,11 @@
 #include "./state/State.h"
 #include "./state/MainMenu.h"
 
+#include <iostream>
 Game::Game(int screenHeight, int fps, int ups, const std::string &leaderBoardFile)
 : screenWidth(int(((float)screenHeight/1080.f) * 1920.f)), screenHeight(screenHeight), leaderBoard(leaderBoardFile), running(true) {
     stateManager = std::make_shared<StateManager>();
 
-    stateManager->push(std::make_unique<MainMenu>(stateManager, screenWidth, screenHeight));
     stateManager->push(std::make_unique<MainMenu>(stateManager, screenWidth, screenHeight));
 
     if (fps > 0) {
@@ -41,10 +41,10 @@ void Game::updateLoop() {
                 running = false;
                 break;
             } else if (event.type == sf::Event::KeyPressed) {
-                stateManager->top().handleKey(event.key.code);
+                stateManager->top()->handleKey(event.key.code);
             }
         }
-        stateManager->top().update(updateStopwatch.getDeltaTimeSeconds());
+        stateManager->top()->update(updateStopwatch.getDeltaTimeSeconds());
         updateStopwatch.tick();
     }
 }
@@ -53,7 +53,7 @@ void Game::renderLoop() {
     renderStopwatch.prepare();
     while (running) {
         window.clear();
-        stateManager->top().draw(window);
+        stateManager->top()->draw(window);
         window.display();
         renderStopwatch.tick();
     }

@@ -1,14 +1,28 @@
 #include "SFMLContainer.h"
 #include "../exc/SpriteFactoryException.h"
-#include "../exc/SpriteSheetOpenError.h"
+#include "../exc/SFMLOpenError.h"
 #include <iostream>
 #include <pacmanLogic/enum/Direction.h>
 #include <pacmanLogic/enum/GhostState.h>
 #include "../draw/GhostView.h"
 
-void SFMLContainer::load(const std::string &spriteSheet) {
-    if (!spriteSheetImage.loadFromFile(spriteSheet)) {
-        throw SpriteSheetOpenError(spriteSheet);
+void SFMLContainer::load(const std::string &assets) {
+    if (!spriteSheetImage.loadFromFile(assets + "/sprites.png")) {
+        throw SFMLOpenError(assets + "/sprites.png");
+    }
+
+    if (!arial.loadFromFile(assets + "/arial.ttf")) {
+        throw SFMLOpenError(assets + "/arial.ttf");
+    }
+
+    victoryTexture = std::make_shared<sf::Texture>();
+    if (!victoryTexture->loadFromFile(assets + "/victory.png")) {
+        throw SFMLOpenError(assets + "/victory.png");
+    }
+
+    lossTexture = std::make_shared<sf::Texture>();
+    if (!lossTexture->loadFromFile(assets + "/loss.png")) {
+        throw SFMLOpenError(assets + "/loss.png");
     }
 
     int pacRow = 17;
@@ -89,7 +103,7 @@ void SFMLContainer::load(const std::string &spriteSheet) {
     dotTexture = std::make_shared<sf::Texture>(loadTexture(8, 5));
     powerDotTexture = std::make_shared<sf::Texture>(loadTexture(8, 6));
 
-    mainTextures = std::make_shared<std::vector<sf::Texture>>(loadFolder("./assets/mainMenu"));
+    mainTextures = std::make_shared<std::vector<sf::Texture>>(loadFolder(assets + "/mainMenu"));
 }
 
 SFMLContainer &SFMLContainer::getInstance() {
@@ -140,8 +154,22 @@ std::vector<sf::Texture> SFMLContainer::loadFolder(const std::string &folder) {
     std::sort(filenames.begin(), filenames.end());
     for (const auto &file: filenames) {
         sf::Texture newTexture;
-        newTexture.loadFromFile(file);
+        if (!newTexture.loadFromFile(file)) {
+            throw SFMLOpenError(file);
+        }
         textures.push_back(newTexture);
     }
     return textures;
+}
+
+sf::Text SFMLContainer::createText(const std::string &text, int size) const {
+    return {text, arial, (unsigned int)size};
+}
+
+std::shared_ptr<sf::Texture> SFMLContainer::getVictoryTexture() const {
+    return victoryTexture;
+}
+
+std::shared_ptr<sf::Texture> SFMLContainer::getLossTexture() const {
+    return lossTexture;
 }
