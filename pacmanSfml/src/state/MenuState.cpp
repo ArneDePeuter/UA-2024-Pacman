@@ -3,11 +3,8 @@
 #include <iostream>
 #include "../singleton/SFMLContainer.h"
 
-MenuState::MenuState(std::shared_ptr<StateManager> stateManager, const std::vector<std::function<void()>> &functionVec, const std::vector<sf::Texture> &textureVec, int screenWidth, int screenHeight)
-: State(std::move(stateManager)), functionVec(functionVec), textureVec(textureVec), counter(0) {
-    sprite.setTextureRect(sf::IntRect(0,0,screenWidth,screenHeight));
-    sprite.setTexture(textureVec[counter]);
-}
+MenuState::MenuState(std::shared_ptr<StateManager> stateManager)
+: State(std::move(stateManager)), functionVec(), textureVec(), counter(0) {}
 
 void MenuState::draw(sf::RenderTarget &target) {
     target.draw(sprite);

@@ -39,6 +39,7 @@ set(SRC
         src/state/MenuState.cpp
         src/state/MainMenu.cpp
         src/state/StateManager.cpp
+        src/state/PlayingState.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)
