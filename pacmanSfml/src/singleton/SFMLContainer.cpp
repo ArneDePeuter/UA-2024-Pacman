@@ -129,13 +129,20 @@ std::shared_ptr<std::vector<sf::Texture>> SFMLContainer::getMainTextures() const
 #include <filesystem>
 std::vector<sf::Texture> SFMLContainer::loadFolder(const std::string &folder) {
     std::vector<sf::Texture> textures;
-    for (const auto &texturePath: std::filesystem::directory_iterator(folder)) {
-        const std::string extension = texturePath.path().extension().string();
+    std::vector<std::string> filenames;
+    for (const auto &file: std::filesystem::directory_iterator(folder)) {
+        const std::string extension = file.path().extension().string();
         if (extension == ".png" || extension == ".jpg" || extension == ".jpeg" || extension == ".bmp") {
-            sf::Texture newTexture;
-            newTexture.loadFromFile(texturePath.path().string());
-            textures.push_back(newTexture);
+            filenames.push_back(file.path().string());
         }
+    }
+
+    std::sort(filenames.begin(), filenames.end());
+    for (const auto &file: filenames) {
+        std::cout << file << std::endl;
+        sf::Texture newTexture;
+        newTexture.loadFromFile(file);
+        textures.push_back(newTexture);
     }
     return textures;
 }
