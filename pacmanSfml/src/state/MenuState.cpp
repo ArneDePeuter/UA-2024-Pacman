@@ -32,6 +32,7 @@ void MenuState::handleKey(sf::Keyboard::Key key) {
             sprite.setTexture(textureVec[counter]);
             break;
         case sf::Keyboard::Enter:
+        case sf::Keyboard::Space:
             if (counter < functionVec.size()) {
                 functionVec[counter]();
             }
