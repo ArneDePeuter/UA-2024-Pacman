@@ -11,15 +11,14 @@ MainMenu::MainMenu(std::shared_ptr<StateManager> stateManager, int screenWidth, 
             std::cout << "test\n";
         },
         [this, screenWidth, screenHeight](){
-            std::unique_ptr<PlayingState> playing = std::make_unique<PlayingState>(
-                    std::move(this->stateManager),
+            this->stateManager->push(std::make_unique<PlayingState>(
+                    this->stateManager,
                     "./assets/levels/default.json",
                     screenWidth,
                     screenHeight,
                     27,
                     30
-            );
-            this->stateManager->push(std::move(playing));
+            ));
         }
     };
 

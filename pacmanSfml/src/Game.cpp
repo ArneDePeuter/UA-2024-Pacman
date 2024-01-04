@@ -6,6 +6,8 @@
 Game::Game(int screenHeight, int fps, int ups, const std::string &leaderBoardFile)
 : screenWidth(screenHeight/1080 * 1920), screenHeight(screenHeight), leaderBoard(leaderBoardFile), running(true) {
     stateManager = std::make_shared<StateManager>();
+
+    stateManager->push(std::make_unique<MainMenu>(stateManager, screenWidth, screenHeight));
     stateManager->push(std::make_unique<MainMenu>(stateManager, screenWidth, screenHeight));
 
     if (fps > 0) {
