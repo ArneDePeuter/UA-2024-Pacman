@@ -23,7 +23,10 @@ MainMenu::MainMenu(std::shared_ptr<StateManager> stateManager, int screenWidth, 
     };
 
     textureVec = SFMLContainer::getInstance().getMainTextures();
-    sprite.setTextureRect(sf::IntRect(0,0,screenWidth,screenHeight));
     sprite.setTexture((*textureVec)[counter]);
+    sf::Vector2u textureSize = (*textureVec)[counter].getSize();
+    float scaleX = static_cast<float>(screenWidth) / textureSize.x;
+    float scaleY = static_cast<float>(screenHeight) / textureSize.y;
+    sprite.setScale(scaleX, scaleY);
 }
 

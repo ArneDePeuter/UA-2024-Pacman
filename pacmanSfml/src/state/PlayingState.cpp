@@ -10,7 +10,7 @@ PlayingState::PlayingState(std::shared_ptr<StateManager> stateManager, const std
 
     std::shared_ptr<Camera> cam = std::make_shared<Camera>(
             x,y,
-            screenWidth,screenHeight,
+            playSize,playSize,
             mapWidth,mapHeight
     );
     levelViewManager = std::make_shared<LevelViewManager>(cam);
@@ -21,12 +21,16 @@ void PlayingState::handleKey(sf::Keyboard::Key key) {
     switch (key)
     {
         case sf::Keyboard::Up:
+        case sf::Keyboard::W:
             level->requestDirection(Direction::up); break;
         case sf::Keyboard::Down:
+        case sf::Keyboard::S:
             level->requestDirection(Direction::down); break;
         case sf::Keyboard::Left:
+        case sf::Keyboard::A:
             level->requestDirection(Direction::left); break;
         case sf::Keyboard::Right:
+        case sf::Keyboard::D:
             level->requestDirection(Direction::right); break;
         default:
             return;

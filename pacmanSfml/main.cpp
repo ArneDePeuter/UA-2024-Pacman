@@ -2,7 +2,7 @@
 #include "./src/singleton/SFMLContainer.h"
 
 int main () {
-    int screenHeight = 1080;
+    int screenHeight = 600;
     int fps = 60;
     int ups = 60;
     std::string leaderBoardFile = "./assets/leaderboard.txt";

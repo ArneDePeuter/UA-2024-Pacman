@@ -4,7 +4,7 @@
 #include "./state/MainMenu.h"
 
 Game::Game(int screenHeight, int fps, int ups, const std::string &leaderBoardFile)
-: screenWidth(screenHeight/1080 * 1920), screenHeight(screenHeight), leaderBoard(leaderBoardFile), running(true) {
+: screenWidth(int(((float)screenHeight/1080.f) * 1920.f)), screenHeight(screenHeight), leaderBoard(leaderBoardFile), running(true) {
     stateManager = std::make_shared<StateManager>();
 
     stateManager->push(std::make_unique<MainMenu>(stateManager, screenWidth, screenHeight));
@@ -45,6 +45,7 @@ void Game::updateLoop() {
             }
         }
         stateManager->top().update(updateStopwatch.getDeltaTimeSeconds());
+        updateStopwatch.tick();
     }
 }
 
