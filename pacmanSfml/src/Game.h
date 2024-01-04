@@ -16,6 +16,8 @@ class Game {
     std::shared_ptr<StateManager> stateManager;
     Leaderboard leaderBoard;
 
+    std::mutex mt;
+
     sf::RenderWindow window;
     bool running;
 public:
