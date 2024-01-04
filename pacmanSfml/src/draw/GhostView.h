@@ -3,15 +3,21 @@
 
 #include "View.h"
 #include <pacmanLogic/model/Ghost.h>
+#include "Animator.h"
 
 class GhostView: public View {
-public:
-    bool moved;
+private:
+    bool updatePosition;
+    bool updateAnimation;
     sf::Sprite sprite;
+    Animator animator;
     std::shared_ptr<Ghost> ghost;
 public:
-    GhostView(std::shared_ptr<Camera> camera, const sf::Texture &texture, std::shared_ptr<Ghost> ghost);
+    GhostView(std::shared_ptr<Camera> camera, Animator animator, std::shared_ptr<Ghost> ghost);
 public:
+    static int hash(GhostState state, Direction dir);
+public:
+    void update(float deltaTimeSeconds);
     void handleEvent(SubjectEvent event) override;
     void draw(sf::RenderTarget &target) override;
 };
