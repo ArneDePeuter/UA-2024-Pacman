@@ -29,6 +29,9 @@ void LevelViewManager::draw(sf::RenderTarget &target) {
 
 void LevelViewManager::update(float deltaTimeSeconds) {
     pacmanView->update(deltaTimeSeconds);
+    for (const auto &ghostView: ghostViews) {
+        ghostView->update(deltaTimeSeconds);
+    }
 }
 
 void LevelViewManager::updateBackground() {
@@ -52,7 +55,7 @@ void LevelViewManager::createPacmanView(std::shared_ptr<Pacman> pacman) {
 }
 
 void LevelViewManager::createBlinkyView(std::shared_ptr<Blinky> blinky) {
-    std::shared_ptr<GhostView> ghostView = std::make_shared<GhostView>(camera, SFMLContainer::getInstance().getBlinkyTexture(), blinky);
+    std::shared_ptr<GhostView> ghostView = std::make_shared<GhostView>(camera, Animator(SFMLContainer::getInstance().getBlinkyAnimations()), blinky);
     blinky->addObserver(ghostView);
     ghostViews.push_front(ghostView);
 }

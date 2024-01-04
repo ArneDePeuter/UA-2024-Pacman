@@ -2,7 +2,6 @@
 #define PACMANSFML_SFMLCONTAINER_H
 
 #include <SFML/Graphics.hpp>
-#include "../draw/PacmanView.h"
 
 class SFMLContainer {
 private:
@@ -10,8 +9,7 @@ private:
     std::unordered_map<int, std::vector<sf::Texture>> pacmanAnimations;
     sf::Texture powerDotTexture;
     sf::Texture dotTexture;
-    sf::Texture blinkyTexture;
-    std::string targetFolder;
+    std::unordered_map<int, std::vector<sf::Texture>> blinkyAnimations;
 private:
     explicit SFMLContainer() = default;
     virtual ~SFMLContainer() = default;
@@ -24,7 +22,7 @@ public:
     void load(const std::string &spriteSheet);
 public:
     [[nodiscard]] const std::unordered_map<int, std::vector<sf::Texture>> &getPacmanAnimations() const;
-    [[nodiscard]] const sf::Texture &getBlinkyTexture() const;
+    [[nodiscard]] const std::unordered_map<int, std::vector<sf::Texture>> &getBlinkyAnimations() const;
     [[nodiscard]] const sf::Texture &getDotTexture() const;
     [[nodiscard]] const sf::Texture &getPowerDotTexture() const;
 private:

@@ -1,8 +1,10 @@
 #include "SFMLContainer.h"
 #include "../exc/SpriteFactoryException.h"
 #include "../exc/SpriteSheetOpenError.h"
-
 #include <iostream>
+#include <pacmanLogic/enum/Direction.h>
+#include <pacmanLogic/enum/GhostState.h>
+#include "../draw/GhostView.h"
 
 void SFMLContainer::load(const std::string &spriteSheet) {
     if (!spriteSheetImage.loadFromFile(spriteSheet)) {
@@ -10,35 +12,78 @@ void SFMLContainer::load(const std::string &spriteSheet) {
     }
 
     int pacRow = 17;
-    pacmanAnimations[PacmanView::AnimationName::up] = {
+    pacmanAnimations[(int)Direction::up] = {
              loadTexture(pacRow, 9),
              loadTexture(pacRow, 10),
              loadTexture(pacRow, 11),
              loadTexture(pacRow, 10)
     };
-    pacmanAnimations[PacmanView::AnimationName::down] = {
+    pacmanAnimations[(int)Direction::down] = {
             loadTexture(pacRow, 3),
             loadTexture(pacRow, 4),
             loadTexture(pacRow, 5),
             loadTexture(pacRow, 4)
     };
-    pacmanAnimations[PacmanView::AnimationName::left] = {
+    pacmanAnimations[(int)Direction::left] = {
             loadTexture(pacRow, 6),
             loadTexture(pacRow, 7),
             loadTexture(pacRow, 8),
             loadTexture(pacRow, 7)
     };
-    pacmanAnimations[PacmanView::AnimationName::right] = {
+    pacmanAnimations[(int)Direction::right] = {
             loadTexture(pacRow, 0),
             loadTexture(pacRow, 1),
             loadTexture(pacRow, 2),
             loadTexture(pacRow, 1)
     };
-    pacmanAnimations[PacmanView::AnimationName::none] = {
+    pacmanAnimations[(int)Direction::none] = {
             loadTexture(pacRow, 0),
     };
 
-    blinkyTexture = loadTexture(13,0);
+    blinkyAnimations[GhostView::hash(GhostState::feared, Direction::none)] = {
+            loadTexture(0, 11),
+            loadTexture(0, 12)
+    };
+    blinkyAnimations[GhostView::hash(GhostState::frozen, Direction::none)] = {
+            loadTexture(1, 11),
+            loadTexture(1, 12)
+    };
+    blinkyAnimations[GhostView::hash(GhostState::chase, Direction::up)] = {
+            loadTexture(0, 6),
+            loadTexture(0, 7)
+    };
+    blinkyAnimations[GhostView::hash(GhostState::chase, Direction::down)] = {
+            loadTexture(0, 2),
+            loadTexture(0, 3)
+    };
+    blinkyAnimations[GhostView::hash(GhostState::chase, Direction::left)] = {
+            loadTexture(0, 4),
+            loadTexture(0, 5)
+    };
+    blinkyAnimations[GhostView::hash(GhostState::chase, Direction::right)] = {
+            loadTexture(0, 0),
+            loadTexture(0, 1)
+    };
+    blinkyAnimations[GhostView::hash(GhostState::chase, Direction::none)] = {
+            loadTexture(0, 6),
+            loadTexture(0, 7)
+    };
+    blinkyAnimations[GhostView::hash(GhostState::killed, Direction::up)] = {
+            loadTexture(6, 8)
+    };
+    blinkyAnimations[GhostView::hash(GhostState::killed, Direction::down)] = {
+            loadTexture(6, 6)
+    };
+    blinkyAnimations[GhostView::hash(GhostState::killed, Direction::left)] = {
+            loadTexture(6, 7)
+    };
+    blinkyAnimations[GhostView::hash(GhostState::killed, Direction::right)] = {
+            loadTexture(6, 5)
+    };
+    blinkyAnimations[GhostView::hash(GhostState::killed, Direction::none)] = {
+            loadTexture(6, 6)
+    };
+
     dotTexture = loadTexture(8, 5);
     powerDotTexture = loadTexture(8, 6);
 }
@@ -48,8 +93,8 @@ SFMLContainer &SFMLContainer::getInstance() {
     return instance;
 }
 
-const sf::Texture &SFMLContainer::getBlinkyTexture() const {
-    return blinkyTexture;
+const std::unordered_map<int, std::vector<sf::Texture>> &SFMLContainer::getBlinkyAnimations() const {
+    return blinkyAnimations;
 }
 
 const sf::Texture &SFMLContainer::getDotTexture() const {

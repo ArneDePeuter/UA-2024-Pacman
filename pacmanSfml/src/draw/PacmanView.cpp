@@ -28,18 +28,7 @@ void PacmanView::draw(sf::RenderTarget &target) {
         updatePosition = false;
     }
     if (updateAnimation) {
-        switch (pacman->getDirection()) {
-            case Direction::up:
-                animator.setAnimation(AnimationName::up); break;
-            case Direction::down:
-                animator.setAnimation(AnimationName::down); break;
-            case Direction::left:
-                animator.setAnimation(AnimationName::left); break;
-            case Direction::right:
-                animator.setAnimation(AnimationName::right); break;
-            case Direction::none:
-                animator.setAnimation(AnimationName::none); break;
-        }
+        animator.setAnimation((int)pacman->getDirection());
         updateAnimation = false;
     }
     if (animator.isExpiredTexture()) {

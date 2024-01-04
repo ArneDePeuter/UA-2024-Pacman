@@ -7,14 +7,6 @@
 #include "Animator.h"
 
 class PacmanView: public View {
-public:
-    enum AnimationName {
-        up,
-        down,
-        left,
-        right,
-        none
-    };
 private:
     bool updatePosition;
     bool updateAnimation;
