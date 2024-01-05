@@ -1,4 +1,6 @@
 #include "Camera.h"
+#include "../draw2/Camera.h"
+
 
 Camera::Camera(float x, float y, float screenWidth, float screenHeight, int mapWidth, int mapHeight)
 : x(x), y(y), screenWidth(screenWidth), screenHeight(screenHeight) {

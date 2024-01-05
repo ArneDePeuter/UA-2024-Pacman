@@ -41,6 +41,12 @@ set(SRC
         src/state/StateManager.cpp
         src/state/PlayingState.cpp
         src/state/GameEnd.cpp
+        src/draw2/ModelView.cpp
+        src/draw2/PacmanView.cpp
+        src/draw2/EntityView.cpp
+        src/draw2/Camera.cpp
+        src/draw2/Animator.cpp
+        src/draw2/GhostView.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)
