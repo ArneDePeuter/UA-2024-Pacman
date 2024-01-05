@@ -736,9 +736,12 @@ CMakeFiles/pacmanLogic.dir/src/Map.cpp.o: \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/Consumable.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/Model.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../datastruct/Pos.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../Subject.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/Observer.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/enum/SubjectEvent.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/forward_list \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../event/Event.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../event/EventHandlerBase.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../event/EventHandler.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/map \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__tree \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../listener/PointsListener.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../listener/ConsumedListener.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/PathNode.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../enum/Direction.h

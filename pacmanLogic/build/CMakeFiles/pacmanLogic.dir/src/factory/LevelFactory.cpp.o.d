@@ -740,21 +740,36 @@ CMakeFiles/pacmanLogic.dir/src/factory/LevelFactory.cpp.o: \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/Entity.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/Model.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../datastruct/Pos.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../Subject.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../Observer.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../enum/SubjectEvent.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/forward_list \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../enum/Direction.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/PathNode.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../event/Event.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../event/EventHandlerBase.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../event/EventHandler.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/map \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__tree \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../listener/MoveListener.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../listener/ChangedDirectionListener.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../listener/../enum/Direction.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/Ghost.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/forward_list \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../enum/GhostState.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../listener/ChangedGhostStateListener.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../listener/../enum/GhostState.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../listener/PointsListener.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/.././Map.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/Consumable.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/../listener/ConsumedListener.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../factory/ViewFactory.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/Blinky.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/Dot.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/PowerDot.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/PowerUp.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/GhostStateManipulator.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../model/EffectConsumable.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../Score.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/.././listener/PointsListener.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/string \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__ios/fpos.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__string/extern_template_lists.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/../Map.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/factory/../../include/pacmanLogic/factory/ViewFactory.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/fstream \
@@ -767,9 +782,6 @@ CMakeFiles/pacmanLogic.dir/src/factory/LevelFactory.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/system_error \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__errc \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/cerrno \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/string \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__ios/fpos.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__string/extern_template_lists.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/xlocale.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/_xlocale.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/xlocale/_ctype.h \
@@ -854,7 +866,5 @@ CMakeFiles/pacmanLogic.dir/src/factory/LevelFactory.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__numeric/transform_exclusive_scan.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__numeric/transform_inclusive_scan.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__numeric/transform_reduce.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/map \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__tree \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/valarray \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/clocale

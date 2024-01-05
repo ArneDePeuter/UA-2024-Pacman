@@ -1,13 +1,11 @@
 #ifndef PACMANLOGICLIBRARY_FRUIT_H
 #define PACMANLOGICLIBRARY_FRUIT_H
 
-#include "PowerUp.h"
+#include "GhostStateManipulator.h"
 
-class PowerDot: public PowerUp {
+class PowerDot: public GhostStateManipulator {
 public:
-    PowerDot(const Pos &pos, float value, float duration);
-public:
-    void consume(Level &level) override;
+    PowerDot(const Pos &pos);
 };
 
 

@@ -1,7 +1,4 @@
 #include "../../include/pacmanLogic/model/Dot.h"
 
-Dot::Dot(const Pos &pos, float value) : Consumable(pos, value) {}
+Dot::Dot(const Pos &pos) : Consumable(pos, 50) {}
 
-void Dot::consume(Level &level) {
-    notify(SubjectEvent::consumed);
-}

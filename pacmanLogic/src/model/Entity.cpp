@@ -1,4 +1,5 @@
 #include "../../include/pacmanLogic/model/Entity.h"
+#include <utility>
 
 Entity::Entity(std::shared_ptr<PathNode> startNode, float speed)
 : Model(Pos(startNode->getPos().getX(), startNode->getPos().getY())), speed(speed), lastNode(std::move(startNode)), direction(Direction::none) {}
@@ -39,7 +40,7 @@ void Entity::move(float distance) {
         case Direction::none:
             return;
     }
-    notify(SubjectEvent::moved);
+    notifyMove();
 }
 
 Direction Entity::getDirection() const {
@@ -54,3 +55,25 @@ std::shared_ptr<PathNode> Entity::getTargetNode() const {
     return lastNode->getNeighbour(direction);
 }
 
+void Entity::notifyChangedDirection() {
+    changedDirectionEvent.notify(direction);
+}
+
+void Entity::notifyMove() {
+    moveEvent.notify(pos.getX(), pos.getY());
+}
+
+void Entity::subscribeChangedDirectionEvent(std::shared_ptr<ChangedDirectionListener> listener) {
+    changedDirectionEvent.attach(std::move(listener), &ChangedDirectionListener::onChangedDirection);
+}
+
+void Entity::subscribeMoveEvent(std::shared_ptr<MoveListener> listener) {
+    moveEvent.attach(std::move(listener), &MoveListener::onMove);
+}
+
+void Entity::setDirection(Direction newDirection) {
+    if (direction != newDirection) {
+        direction = newDirection;
+        notifyChangedDirection();
+    }
+}

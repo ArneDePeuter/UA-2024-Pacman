@@ -13,7 +13,7 @@ void PathNode::setNeighbour(Direction direction, std::shared_ptr<PathNode> pathN
 }
 
 std::shared_ptr<PathNode> PathNode::getNeighbour(Direction direction) const {
-    return neighbours.at(direction);
+    return neighbours.at(direction).lock();
 }
 
 bool PathNode::isWalkableByPacman() const {

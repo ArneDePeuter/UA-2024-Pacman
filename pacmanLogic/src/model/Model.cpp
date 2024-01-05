@@ -1,6 +1,6 @@
 #include "../../include/pacmanLogic/model/Model.h"
 
-Model::Model(const Pos &pos): Subject(), pos(pos) {}
+Model::Model(const Pos &pos): pos(pos) {}
 
 const Pos &Model::getPos() const {
     return pos;

@@ -4,6 +4,8 @@
 #include <forward_list>
 #include "Entity.h"
 #include "../enum/GhostState.h"
+#include "../listener/ChangedGhostStateListener.h"
+#include "../listener/PointsListener.h"
 
 class Ghost: public Entity {
 private:
@@ -14,8 +16,29 @@ private:
     std::shared_ptr<PathNode> spawnNode;
     std::shared_ptr<PathNode> respawn;
     std::forward_list<std::shared_ptr<PathNode>> path;
+private:
+    Event<bool,GhostState> changedGhostStateEvent;
+    Event<bool,float> killedEvent;
 public:
     Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<PathNode> respawn, GhostState state, float durationSeconds);
+    /**
+     * Notify all the event listener of a change in ghost state
+     */
+    void notifyChangedGhostState();
+    /**
+     * Notify all the event listeners that the ghost was killed
+     */
+    void notifyKilled();
+    /**
+     * Subscribe a listener to the changed ghost state event
+     * @param listener
+     */
+    void subscribeChangedGhostStateEvent(std::shared_ptr<ChangedGhostStateListener> listener);
+    /**
+     * Subscribe a listener to the killed ghost event
+     * @param listener
+     */
+    void subscribeKilledEvent(std::shared_ptr<PointsListener> listener);
 public:
     /**
      * update the direction of the entity
@@ -56,6 +79,12 @@ public:
      * Get the target for the case state
      */
      [[nodiscard]] virtual std::shared_ptr<PathNode> getChaseTarget() const=0;
+private:
+    /**
+     * Set the state
+     * @param newState
+     */
+    void setState(GhostState newState);
 };
 
 

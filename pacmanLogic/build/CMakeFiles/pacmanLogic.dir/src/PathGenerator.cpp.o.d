@@ -737,9 +737,6 @@ CMakeFiles/pacmanLogic.dir/src/PathGenerator.cpp.o: \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/PathNode.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/Model.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../datastruct/Pos.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../Subject.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/Observer.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/enum/SubjectEvent.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../enum/Direction.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/singleton/Random.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/random \

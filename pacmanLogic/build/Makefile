@@ -174,30 +174,6 @@ pacmanLogic/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/build
 .PHONY : pacmanLogic/fast
 
-src/Leaderboard.o: src/Leaderboard.cpp.o
-.PHONY : src/Leaderboard.o
-
-# target to build an object file
-src/Leaderboard.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.o
-.PHONY : src/Leaderboard.cpp.o
-
-src/Leaderboard.i: src/Leaderboard.cpp.i
-.PHONY : src/Leaderboard.i
-
-# target to preprocess a source file
-src/Leaderboard.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.i
-.PHONY : src/Leaderboard.cpp.i
-
-src/Leaderboard.s: src/Leaderboard.cpp.s
-.PHONY : src/Leaderboard.s
-
-# target to generate assembly for a file
-src/Leaderboard.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.s
-.PHONY : src/Leaderboard.cpp.s
-
 src/Level.o: src/Level.cpp.o
 .PHONY : src/Level.o
 
@@ -270,29 +246,53 @@ src/PathGenerator.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/PathGenerator.cpp.s
 .PHONY : src/PathGenerator.cpp.s
 
-src/Subject.o: src/Subject.cpp.o
-.PHONY : src/Subject.o
+src/Score.o: src/Score.cpp.o
+.PHONY : src/Score.o
 
 # target to build an object file
-src/Subject.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/Subject.cpp.o
-.PHONY : src/Subject.cpp.o
+src/Score.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/Score.cpp.o
+.PHONY : src/Score.cpp.o
 
-src/Subject.i: src/Subject.cpp.i
-.PHONY : src/Subject.i
+src/Score.i: src/Score.cpp.i
+.PHONY : src/Score.i
 
 # target to preprocess a source file
-src/Subject.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/Subject.cpp.i
-.PHONY : src/Subject.cpp.i
+src/Score.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/Score.cpp.i
+.PHONY : src/Score.cpp.i
 
-src/Subject.s: src/Subject.cpp.s
-.PHONY : src/Subject.s
+src/Score.s: src/Score.cpp.s
+.PHONY : src/Score.s
 
 # target to generate assembly for a file
-src/Subject.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/Subject.cpp.s
-.PHONY : src/Subject.cpp.s
+src/Score.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/Score.cpp.s
+.PHONY : src/Score.cpp.s
+
+src/datastruct/LeaderBoardDataPoint.o: src/datastruct/LeaderBoardDataPoint.cpp.o
+.PHONY : src/datastruct/LeaderBoardDataPoint.o
+
+# target to build an object file
+src/datastruct/LeaderBoardDataPoint.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o
+.PHONY : src/datastruct/LeaderBoardDataPoint.cpp.o
+
+src/datastruct/LeaderBoardDataPoint.i: src/datastruct/LeaderBoardDataPoint.cpp.i
+.PHONY : src/datastruct/LeaderBoardDataPoint.i
+
+# target to preprocess a source file
+src/datastruct/LeaderBoardDataPoint.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.i
+.PHONY : src/datastruct/LeaderBoardDataPoint.cpp.i
+
+src/datastruct/LeaderBoardDataPoint.s: src/datastruct/LeaderBoardDataPoint.cpp.s
+.PHONY : src/datastruct/LeaderBoardDataPoint.s
+
+# target to generate assembly for a file
+src/datastruct/LeaderBoardDataPoint.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.s
+.PHONY : src/datastruct/LeaderBoardDataPoint.cpp.s
 
 src/datastruct/Pos.o: src/datastruct/Pos.cpp.o
 .PHONY : src/datastruct/Pos.o
@@ -438,6 +438,30 @@ src/model/Dot.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/model/Dot.cpp.s
 .PHONY : src/model/Dot.cpp.s
 
+src/model/EffectConsumable.o: src/model/EffectConsumable.cpp.o
+.PHONY : src/model/EffectConsumable.o
+
+# target to build an object file
+src/model/EffectConsumable.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o
+.PHONY : src/model/EffectConsumable.cpp.o
+
+src/model/EffectConsumable.i: src/model/EffectConsumable.cpp.i
+.PHONY : src/model/EffectConsumable.i
+
+# target to preprocess a source file
+src/model/EffectConsumable.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.i
+.PHONY : src/model/EffectConsumable.cpp.i
+
+src/model/EffectConsumable.s: src/model/EffectConsumable.cpp.s
+.PHONY : src/model/EffectConsumable.s
+
+# target to generate assembly for a file
+src/model/EffectConsumable.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.s
+.PHONY : src/model/EffectConsumable.cpp.s
+
 src/model/Entity.o: src/model/Entity.cpp.o
 .PHONY : src/model/Entity.o
 
@@ -485,6 +509,30 @@ src/model/Ghost.s: src/model/Ghost.cpp.s
 src/model/Ghost.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/model/Ghost.cpp.s
 .PHONY : src/model/Ghost.cpp.s
+
+src/model/GhostStateManipulator.o: src/model/GhostStateManipulator.cpp.o
+.PHONY : src/model/GhostStateManipulator.o
+
+# target to build an object file
+src/model/GhostStateManipulator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o
+.PHONY : src/model/GhostStateManipulator.cpp.o
+
+src/model/GhostStateManipulator.i: src/model/GhostStateManipulator.cpp.i
+.PHONY : src/model/GhostStateManipulator.i
+
+# target to preprocess a source file
+src/model/GhostStateManipulator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.i
+.PHONY : src/model/GhostStateManipulator.cpp.i
+
+src/model/GhostStateManipulator.s: src/model/GhostStateManipulator.cpp.s
+.PHONY : src/model/GhostStateManipulator.s
+
+# target to generate assembly for a file
+src/model/GhostStateManipulator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.s
+.PHONY : src/model/GhostStateManipulator.cpp.s
 
 src/model/Model.o: src/model/Model.cpp.o
 .PHONY : src/model/Model.o
@@ -582,29 +630,29 @@ src/model/PowerDot.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/model/PowerDot.cpp.s
 .PHONY : src/model/PowerDot.cpp.s
 
-src/model/PowerUp.o: src/model/PowerUp.cpp.o
-.PHONY : src/model/PowerUp.o
+src/singleton/Leaderboard.o: src/singleton/Leaderboard.cpp.o
+.PHONY : src/singleton/Leaderboard.o
 
 # target to build an object file
-src/model/PowerUp.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o
-.PHONY : src/model/PowerUp.cpp.o
+src/singleton/Leaderboard.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.o
+.PHONY : src/singleton/Leaderboard.cpp.o
 
-src/model/PowerUp.i: src/model/PowerUp.cpp.i
-.PHONY : src/model/PowerUp.i
+src/singleton/Leaderboard.i: src/singleton/Leaderboard.cpp.i
+.PHONY : src/singleton/Leaderboard.i
 
 # target to preprocess a source file
-src/model/PowerUp.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.i
-.PHONY : src/model/PowerUp.cpp.i
+src/singleton/Leaderboard.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.i
+.PHONY : src/singleton/Leaderboard.cpp.i
 
-src/model/PowerUp.s: src/model/PowerUp.cpp.s
-.PHONY : src/model/PowerUp.s
+src/singleton/Leaderboard.s: src/singleton/Leaderboard.cpp.s
+.PHONY : src/singleton/Leaderboard.s
 
 # target to generate assembly for a file
-src/model/PowerUp.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.s
-.PHONY : src/model/PowerUp.cpp.s
+src/singleton/Leaderboard.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pacmanLogic.dir/build.make CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.s
+.PHONY : src/singleton/Leaderboard.cpp.s
 
 src/singleton/Random.o: src/singleton/Random.cpp.o
 .PHONY : src/singleton/Random.o
@@ -643,9 +691,6 @@ help:
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... pacmanLogic"
-	@echo "... src/Leaderboard.o"
-	@echo "... src/Leaderboard.i"
-	@echo "... src/Leaderboard.s"
 	@echo "... src/Level.o"
 	@echo "... src/Level.i"
 	@echo "... src/Level.s"
@@ -655,9 +700,12 @@ help:
 	@echo "... src/PathGenerator.o"
 	@echo "... src/PathGenerator.i"
 	@echo "... src/PathGenerator.s"
-	@echo "... src/Subject.o"
-	@echo "... src/Subject.i"
-	@echo "... src/Subject.s"
+	@echo "... src/Score.o"
+	@echo "... src/Score.i"
+	@echo "... src/Score.s"
+	@echo "... src/datastruct/LeaderBoardDataPoint.o"
+	@echo "... src/datastruct/LeaderBoardDataPoint.i"
+	@echo "... src/datastruct/LeaderBoardDataPoint.s"
 	@echo "... src/datastruct/Pos.o"
 	@echo "... src/datastruct/Pos.i"
 	@echo "... src/datastruct/Pos.s"
@@ -676,12 +724,18 @@ help:
 	@echo "... src/model/Dot.o"
 	@echo "... src/model/Dot.i"
 	@echo "... src/model/Dot.s"
+	@echo "... src/model/EffectConsumable.o"
+	@echo "... src/model/EffectConsumable.i"
+	@echo "... src/model/EffectConsumable.s"
 	@echo "... src/model/Entity.o"
 	@echo "... src/model/Entity.i"
 	@echo "... src/model/Entity.s"
 	@echo "... src/model/Ghost.o"
 	@echo "... src/model/Ghost.i"
 	@echo "... src/model/Ghost.s"
+	@echo "... src/model/GhostStateManipulator.o"
+	@echo "... src/model/GhostStateManipulator.i"
+	@echo "... src/model/GhostStateManipulator.s"
 	@echo "... src/model/Model.o"
 	@echo "... src/model/Model.i"
 	@echo "... src/model/Model.s"
@@ -694,9 +748,9 @@ help:
 	@echo "... src/model/PowerDot.o"
 	@echo "... src/model/PowerDot.i"
 	@echo "... src/model/PowerDot.s"
-	@echo "... src/model/PowerUp.o"
-	@echo "... src/model/PowerUp.i"
-	@echo "... src/model/PowerUp.s"
+	@echo "... src/singleton/Leaderboard.o"
+	@echo "... src/singleton/Leaderboard.i"
+	@echo "... src/singleton/Leaderboard.s"
 	@echo "... src/singleton/Random.o"
 	@echo "... src/singleton/Random.i"
 	@echo "... src/singleton/Random.s"

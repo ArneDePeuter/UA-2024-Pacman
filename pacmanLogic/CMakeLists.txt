@@ -14,6 +14,10 @@ set(SOURCES
     # exc
     ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/exc/FileError.h
     ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/exc/PacmanException.h
+    # event
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/event/EventHandlerBase.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/event/EventHandler.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/event/Event.h
     # singleton
     ${CMAKE_CURRENT_SOURCE_DIR}/src/singleton/Random.cpp
     # factory
@@ -28,15 +32,23 @@ set(SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/model/PathNode.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Consumable.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/model/Dot.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/model/PowerUp.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/model/EffectConsumable.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/model/PowerDot.cpp
     # rest
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Level.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/PathGenerator.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Map.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/Leaderboard.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/Subject.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/include/pacmanLogic/Observer.h
+        src/singleton/Leaderboard.cpp
+    # listener
+        include/pacmanLogic/listener/MoveListener.h
+        include/pacmanLogic/listener/MoveListener.h
+        include/pacmanLogic/listener/PointsListener.h
+        include/pacmanLogic/listener/ChangedDirectionListener.h
+        include/pacmanLogic/listener/ChangedGhostStateListener.h
+        src/Score.cpp
+        include/pacmanLogic/listener/ConsumedListener.h
+        src/datastruct/LeaderBoardDataPoint.cpp
+        src/model/GhostStateManipulator.cpp
 )
 
 add_library(pacmanLogic SHARED ${SOURCES})

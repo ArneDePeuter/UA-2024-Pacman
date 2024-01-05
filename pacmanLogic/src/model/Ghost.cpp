@@ -9,8 +9,7 @@ Ghost::Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<P
 
 void Ghost::updateDirection() {
     if (path.empty()) {
-        if (direction != Direction::none) notify(SubjectEvent::changedDirection);
-        direction = Direction::none;
+        setDirection(Direction::none);
         return;
     }
 
@@ -19,13 +18,12 @@ void Ghost::updateDirection() {
 
     for (Direction d: allDirections(true)) {
         if (lastNode->getNeighbour(d) == nextTargetNode) {
-            if (direction != d) notify(SubjectEvent::changedDirection);
-            direction = d;
+            setDirection(d);
             return;
         }
     }
-    if (direction != Direction::none) notify(SubjectEvent::changedDirection);
-    direction = Direction::none;
+
+    setDirection(Direction::none);
 }
 
 void Ghost::updatePath() {
@@ -45,10 +43,9 @@ void Ghost::updatePath() {
 
 void Ghost::updateState(float deltaTimeSeconds) {
     if (state == GhostState::killed && lastNode == respawn) {
-        state = GhostState::scatter;
+        setState(GhostState::scatter);
         durationSeconds = 2;
         counterSeconds = 0;
-        notify(SubjectEvent::changedState);
         return;
     }
 
@@ -60,26 +57,26 @@ void Ghost::updateState(float deltaTimeSeconds) {
         counterSeconds -= durationSeconds;
         switch (state) {
             case GhostState::chase:
-                state = GhostState::scatter;
+                setState(GhostState::scatter);
                 durationSeconds = 5;
                 break;
             default:
-                state = GhostState::chase;
+                setState(GhostState::chase);
                 durationSeconds = 5;
         }
     }
     if (changedState) {
         counterSeconds = 0;
-        notify(SubjectEvent::changedState);
     }
 }
 
 void Ghost::requestState(GhostState newState, float newDurationSeconds) {
     if (state == GhostState::killed || state == GhostState::frozen) return;
 
+    if (newState == GhostState::killed) notifyKilled();
+
     state = newState;
     durationSeconds = newDurationSeconds;
-    notify(SubjectEvent::changedState);
 }
 
 bool Ghost::isEdible() const {
@@ -92,4 +89,27 @@ bool Ghost::isDeadly() const {
 
 GhostState Ghost::getState() const {
     return state;
+}
+
+void Ghost::notifyChangedGhostState() {
+    changedGhostStateEvent.notify(state);
+}
+
+void Ghost::notifyKilled() {
+    killedEvent.notify(300);
+}
+
+void Ghost::subscribeChangedGhostStateEvent(std::shared_ptr<ChangedGhostStateListener> listener) {
+    changedGhostStateEvent.attach(std::move(listener), &ChangedGhostStateListener::onChangedGhostState);
+}
+
+void Ghost::subscribeKilledEvent(std::shared_ptr<PointsListener> listener) {
+    killedEvent.attach(std::move(listener), &PointsListener::onPoints);
+}
+
+void Ghost::setState(GhostState newState) {
+    if (state != newState) {
+        state = newState;
+        notifyChangedGhostState();
+    }
 }

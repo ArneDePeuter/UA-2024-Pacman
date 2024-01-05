@@ -8,7 +8,7 @@
 
 class PathNode: public Model {
 private:
-    std::unordered_map<Direction, std::shared_ptr<PathNode>> neighbours;
+    std::unordered_map<Direction, std::weak_ptr<PathNode>> neighbours;
     bool walkAbleByPacman;
 public:
     PathNode(const Pos &pos, bool walkAbleByPacman);

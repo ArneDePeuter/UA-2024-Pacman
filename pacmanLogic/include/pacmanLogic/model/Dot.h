@@ -5,9 +5,7 @@
 
 class Dot: public Consumable {
 public:
-    Dot(const Pos &pos, float value);
-public:
-    void consume(Level &level) override;
+    Dot(const Pos &pos);
 };
 
 

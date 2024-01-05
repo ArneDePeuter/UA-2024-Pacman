@@ -14,7 +14,8 @@ Level LevelFactory::fromJson(const std::string &filename, std::shared_ptr<ViewFa
     json jsonContent;
     file >> jsonContent;
 
-    Map map = createMap(jsonContent["map"], viewFactory);
+    std::shared_ptr<Score> score = std::make_shared<Score>();
+    Map map = createMap(jsonContent["map"], viewFactory, score);
 
     std::vector<float> pacPos = jsonContent["pacman"]["pos"];
     float pacSpeed = jsonContent["pacman"]["speed"];
@@ -34,15 +35,16 @@ Level LevelFactory::fromJson(const std::string &filename, std::shared_ptr<ViewFa
 
         if (type == "blinky") {
             std::shared_ptr<Blinky> blinky = std::make_shared<Blinky>(ghostStartNode, ghostSpeed, respawn, GhostState::frozen, 10, pacman);
+            blinky->subscribeKilledEvent(score);
             viewFactory->createBlinkyView(blinky);
             ghosts.push_front(blinky);
         }
     }
 
-    return {pacman, ghosts, map, std::move(viewFactory)};
+    return {filename, pacman, ghosts, map, score, std::move(viewFactory)};
 }
 
-Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec, const std::shared_ptr<ViewFactory>& viewFactory) {
+Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec, std::shared_ptr<ViewFactory> viewFactory, std::shared_ptr<Score> score) {
     int width = (int)mapVec.at(0).size();
     int height = (int)mapVec.size();
     Map map(width, height);
@@ -51,12 +53,14 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
         for (int x = 0; x < width; x++) {
             const std::string &s = mapVec[y][x];
             if (s == "*") {
-                std::shared_ptr<Dot> dot = std::make_shared<Dot>(Pos((float)x, (float)y), 50);
+                std::shared_ptr<Dot> dot = std::make_shared<Dot>(Pos((float)x, (float)y));
                 map.addConsumable(dot);
+                dot->subscribePointEvent(score);
                 viewFactory->createDotView(dot);
             } else if (s == "@") {
-                std::shared_ptr<PowerDot> powerDot = std::make_shared<PowerDot>(Pos((float)x, (float)y), 50, 10);
+                std::shared_ptr<PowerDot> powerDot = std::make_shared<PowerDot>(Pos((float)x, (float)y));
                 map.addConsumable(powerDot);
+                powerDot->subscribePointEvent(score);
                 viewFactory->createPowerDotView(powerDot);
             }
 

@@ -9,18 +9,21 @@
 #include <memory>
 #include <forward_list>
 #include "factory/ViewFactory.h"
+#include "Score.h"
+#include <string>
 
 class Level {
 private:
+    std::string levelName;
     std::shared_ptr<Pacman> pacman;
     std::forward_list<std::shared_ptr<Ghost>> ghosts;
     std::shared_ptr<ViewFactory> viewFactory;
     Map map;
-    float score;
+    std::shared_ptr<Score> score;
     bool gameOver;
     bool gameWon;
 public:
-    Level(std::shared_ptr<Pacman> pacman, std::forward_list<std::shared_ptr<Ghost>> ghosts, Map map, std::shared_ptr<ViewFactory> viewFactory);
+    Level(const std::string &levelName, std::shared_ptr<Pacman> pacman, std::forward_list<std::shared_ptr<Ghost>> ghosts, Map map, std::shared_ptr<Score> score, std::shared_ptr<ViewFactory> viewFactory);
 public:
     /**
      * Request a direction for the pacmanLogic
@@ -33,11 +36,6 @@ public:
      */
     void tick(float deltaTimeSeconds);
 public:
-    /**
-     * Add a certain amount to the score
-     * @param amount
-     */
-    void addScore(float amount);
     /**
      * Applies an effect to every ghost in the game
      * @param state
@@ -60,6 +58,11 @@ public:
      * @return
      */
     [[nodiscard]] bool isGameWon() const;
+    /**
+     * Get the levelName
+     * @return
+     */
+    [[nodiscard]] const std::string &getLevelName() const;
 };
 
 

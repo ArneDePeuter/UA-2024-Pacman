@@ -19,7 +19,7 @@ public:
      * @param mapVec
      * @return
      */
-    static Map createMap(const std::vector<std::vector<std::string>> &mapVec, const std::shared_ptr<ViewFactory>& viewFactory);
+    static Map createMap(const std::vector<std::vector<std::string>> &mapVec, std::shared_ptr<ViewFactory> viewFactory, std::shared_ptr<Score> score);
 };
 
 

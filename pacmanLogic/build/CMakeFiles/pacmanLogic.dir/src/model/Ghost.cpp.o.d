@@ -737,11 +737,18 @@ CMakeFiles/pacmanLogic.dir/src/model/Ghost.cpp.o: \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/Entity.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/Model.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../datastruct/Pos.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../Subject.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../Observer.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../enum/SubjectEvent.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../enum/Direction.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/PathNode.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../event/Event.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../event/EventHandlerBase.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../event/EventHandler.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/map \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__tree \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../listener/MoveListener.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../listener/ChangedDirectionListener.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../listener/../enum/Direction.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../enum/GhostState.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/PathGenerator.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../model/PathNode.h
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../listener/ChangedGhostStateListener.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../listener/../enum/GhostState.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/model/../listener/PointsListener.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/../../include/pacmanLogic/PathGenerator.h

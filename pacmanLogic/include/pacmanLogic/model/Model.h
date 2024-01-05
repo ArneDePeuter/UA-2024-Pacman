@@ -2,9 +2,9 @@
 #define PACMAN4_MODEL_H
 
 #include "../datastruct/Pos.h"
-#include "../Subject.h"
 
-class Model: public Subject {
+
+class Model {
 protected:
     Pos pos;
 public:

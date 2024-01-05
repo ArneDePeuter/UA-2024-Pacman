@@ -237,19 +237,19 @@ CMakeFiles/pacmanLogic.dir/src/model/Dot.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/pacmanLogic.dir/src/model/Dot.cpp.s"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/Dot.cpp -o CMakeFiles/pacmanLogic.dir/src/model/Dot.cpp.s
 
-CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o: CMakeFiles/pacmanLogic.dir/flags.make
-CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o: /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/PowerUp.cpp
-CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o: CMakeFiles/pacmanLogic.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o -MF CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o.d -o CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o -c /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/PowerUp.cpp
+CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o: CMakeFiles/pacmanLogic.dir/flags.make
+CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o: /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/EffectConsumable.cpp
+CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o: CMakeFiles/pacmanLogic.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o -MF CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o.d -o CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o -c /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/EffectConsumable.cpp
 
-CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.i"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/PowerUp.cpp > CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.i
+CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/EffectConsumable.cpp > CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.i
 
-CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.s"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/PowerUp.cpp -o CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.s
+CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/EffectConsumable.cpp -o CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.s
 
 CMakeFiles/pacmanLogic.dir/src/model/PowerDot.cpp.o: CMakeFiles/pacmanLogic.dir/flags.make
 CMakeFiles/pacmanLogic.dir/src/model/PowerDot.cpp.o: /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/PowerDot.cpp
@@ -307,33 +307,61 @@ CMakeFiles/pacmanLogic.dir/src/Map.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/pacmanLogic.dir/src/Map.cpp.s"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Map.cpp -o CMakeFiles/pacmanLogic.dir/src/Map.cpp.s
 
-CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.o: CMakeFiles/pacmanLogic.dir/flags.make
-CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.o: /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Leaderboard.cpp
-CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.o: CMakeFiles/pacmanLogic.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.o"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.o -MF CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.o.d -o CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.o -c /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Leaderboard.cpp
+CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.o: CMakeFiles/pacmanLogic.dir/flags.make
+CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.o: /Users/arne/CLionProjects/pacman4/pacmanLogic/src/singleton/Leaderboard.cpp
+CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.o: CMakeFiles/pacmanLogic.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.o -MF CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.o.d -o CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.o -c /Users/arne/CLionProjects/pacman4/pacmanLogic/src/singleton/Leaderboard.cpp
 
-CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.i"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Leaderboard.cpp > CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.i
+CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/arne/CLionProjects/pacman4/pacmanLogic/src/singleton/Leaderboard.cpp > CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.i
 
-CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.s"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Leaderboard.cpp -o CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.s
+CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/arne/CLionProjects/pacman4/pacmanLogic/src/singleton/Leaderboard.cpp -o CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.s
 
-CMakeFiles/pacmanLogic.dir/src/Subject.cpp.o: CMakeFiles/pacmanLogic.dir/flags.make
-CMakeFiles/pacmanLogic.dir/src/Subject.cpp.o: /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Subject.cpp
-CMakeFiles/pacmanLogic.dir/src/Subject.cpp.o: CMakeFiles/pacmanLogic.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/pacmanLogic.dir/src/Subject.cpp.o"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/pacmanLogic.dir/src/Subject.cpp.o -MF CMakeFiles/pacmanLogic.dir/src/Subject.cpp.o.d -o CMakeFiles/pacmanLogic.dir/src/Subject.cpp.o -c /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Subject.cpp
+CMakeFiles/pacmanLogic.dir/src/Score.cpp.o: CMakeFiles/pacmanLogic.dir/flags.make
+CMakeFiles/pacmanLogic.dir/src/Score.cpp.o: /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Score.cpp
+CMakeFiles/pacmanLogic.dir/src/Score.cpp.o: CMakeFiles/pacmanLogic.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/pacmanLogic.dir/src/Score.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/pacmanLogic.dir/src/Score.cpp.o -MF CMakeFiles/pacmanLogic.dir/src/Score.cpp.o.d -o CMakeFiles/pacmanLogic.dir/src/Score.cpp.o -c /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Score.cpp
 
-CMakeFiles/pacmanLogic.dir/src/Subject.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/pacmanLogic.dir/src/Subject.cpp.i"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Subject.cpp > CMakeFiles/pacmanLogic.dir/src/Subject.cpp.i
+CMakeFiles/pacmanLogic.dir/src/Score.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/pacmanLogic.dir/src/Score.cpp.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Score.cpp > CMakeFiles/pacmanLogic.dir/src/Score.cpp.i
 
-CMakeFiles/pacmanLogic.dir/src/Subject.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/pacmanLogic.dir/src/Subject.cpp.s"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Subject.cpp -o CMakeFiles/pacmanLogic.dir/src/Subject.cpp.s
+CMakeFiles/pacmanLogic.dir/src/Score.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/pacmanLogic.dir/src/Score.cpp.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/arne/CLionProjects/pacman4/pacmanLogic/src/Score.cpp -o CMakeFiles/pacmanLogic.dir/src/Score.cpp.s
+
+CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o: CMakeFiles/pacmanLogic.dir/flags.make
+CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o: /Users/arne/CLionProjects/pacman4/pacmanLogic/src/datastruct/LeaderBoardDataPoint.cpp
+CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o: CMakeFiles/pacmanLogic.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o -MF CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o.d -o CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o -c /Users/arne/CLionProjects/pacman4/pacmanLogic/src/datastruct/LeaderBoardDataPoint.cpp
+
+CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/arne/CLionProjects/pacman4/pacmanLogic/src/datastruct/LeaderBoardDataPoint.cpp > CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.i
+
+CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/arne/CLionProjects/pacman4/pacmanLogic/src/datastruct/LeaderBoardDataPoint.cpp -o CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.s
+
+CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o: CMakeFiles/pacmanLogic.dir/flags.make
+CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o: /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/GhostStateManipulator.cpp
+CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o: CMakeFiles/pacmanLogic.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o -MF CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o.d -o CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o -c /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/GhostStateManipulator.cpp
+
+CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/GhostStateManipulator.cpp > CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.i
+
+CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/GhostStateManipulator.cpp -o CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.s
 
 # Object files for target pacmanLogic
 pacmanLogic_OBJECTS = \
@@ -349,13 +377,15 @@ pacmanLogic_OBJECTS = \
 "CMakeFiles/pacmanLogic.dir/src/model/PathNode.cpp.o" \
 "CMakeFiles/pacmanLogic.dir/src/model/Consumable.cpp.o" \
 "CMakeFiles/pacmanLogic.dir/src/model/Dot.cpp.o" \
-"CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o" \
+"CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o" \
 "CMakeFiles/pacmanLogic.dir/src/model/PowerDot.cpp.o" \
 "CMakeFiles/pacmanLogic.dir/src/Level.cpp.o" \
 "CMakeFiles/pacmanLogic.dir/src/PathGenerator.cpp.o" \
 "CMakeFiles/pacmanLogic.dir/src/Map.cpp.o" \
-"CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.o" \
-"CMakeFiles/pacmanLogic.dir/src/Subject.cpp.o"
+"CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.o" \
+"CMakeFiles/pacmanLogic.dir/src/Score.cpp.o" \
+"CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o" \
+"CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o"
 
 # External object files for target pacmanLogic
 pacmanLogic_EXTERNAL_OBJECTS =
@@ -372,16 +402,18 @@ libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/model/Pacman.cpp.o
 libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/model/PathNode.cpp.o
 libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/model/Consumable.cpp.o
 libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/model/Dot.cpp.o
-libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o
+libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o
 libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/model/PowerDot.cpp.o
 libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/Level.cpp.o
 libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/PathGenerator.cpp.o
 libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/Map.cpp.o
-libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/Leaderboard.cpp.o
-libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/Subject.cpp.o
+libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.o
+libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/Score.cpp.o
+libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o
+libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o
 libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/build.make
 libpacmanLogic.dylib: CMakeFiles/pacmanLogic.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Linking CXX shared library libpacmanLogic.dylib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/arne/CLionProjects/pacman4/pacmanLogic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Linking CXX shared library libpacmanLogic.dylib"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/pacmanLogic.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

@@ -1,8 +1,8 @@
 #include "../include/pacmanLogic/Level.h"
 #include <utility>
 
-Level::Level(std::shared_ptr<Pacman> pacman, std::forward_list<std::shared_ptr<Ghost>> ghosts, Map map, std::shared_ptr<ViewFactory> viewFactory)
-: pacman(std::move(pacman)), ghosts(std::move(ghosts)), map(std::move(map)), score(0), gameOver(false), gameWon(false), viewFactory(std::move(viewFactory)) {}
+Level::Level(const std::string &levelName, std::shared_ptr<Pacman> pacman, std::forward_list<std::shared_ptr<Ghost>> ghosts, Map map, std::shared_ptr<Score> score, std::shared_ptr<ViewFactory> viewFactory)
+: levelName(levelName), pacman(std::move(pacman)), ghosts(std::move(ghosts)), map(std::move(map)), score(std::move(score)), gameOver(false), gameWon(false), viewFactory(std::move(viewFactory)) {}
 
 void Level::requestDirection(Direction direction) {
     pacman->requestDirection(direction);
@@ -20,7 +20,6 @@ void Level::tick(float deltaTimeSeconds) {
             if (!ghost->isDeadly()) {
                 if (ghost->isEdible()) {
                     ghost->requestState(GhostState::killed, 100000);
-                    addScore(100);
                 }
             } else {
                 gameOver = true;
@@ -30,20 +29,18 @@ void Level::tick(float deltaTimeSeconds) {
 
     std::shared_ptr<Consumable> consumable = map.getConsumable(pacman->getPos());
     if (consumable != nullptr) {
-        consumable->consume(*this);
+        consumable->applyEffect(*this);
+        consumable->consume();
         map.removeConsumable(consumable);
         if (!map.hasConsumables()) {
             gameWon = true;
         }
     }
-}
-
-void Level::addScore(float amount) {
-    score += amount;
+    score->addPoints(-deltaTimeSeconds * 5);
 }
 
 float Level::getScore() const {
-    return score;
+    return score->getPoints();
 }
 
 bool Level::isGameOver() const {
@@ -58,4 +55,8 @@ void Level::applyGlobalGhostEffect(GhostState state, float duration) {
     for (const auto &ghost: ghosts) {
         ghost->requestState(state, duration);
     }
+}
+
+const std::string &Level::getLevelName() const {
+    return levelName;
 }

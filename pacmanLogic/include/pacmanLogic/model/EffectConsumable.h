@@ -3,11 +3,11 @@
 
 #include "Consumable.h"
 
-class PowerUp: public Consumable {
-private:
+class EffectConsumable: public Consumable {
+protected:
     float duration;
 public:
-    PowerUp(const Pos &pos, float value, float duration);
+    EffectConsumable(const Pos &pos, float value, float duration);
 };
 
 

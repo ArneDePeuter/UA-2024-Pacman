@@ -4,14 +4,39 @@
 #include "Model.h"
 #include "../enum/Direction.h"
 #include "PathNode.h"
+#include "../event/Event.h"
+#include "../listener/MoveListener.h"
+#include "../listener/ChangedDirectionListener.h"
 
 class Entity: public Model {
 protected:
     std::shared_ptr<PathNode> lastNode;
     float speed;
     Direction direction;
+private:
+    Event<bool,float,float> moveEvent;
+    Event<bool,Direction> changedDirectionEvent;
 public:
     Entity(std::shared_ptr<PathNode> startNode, float speed);
+public:
+    /**
+     * Notify all the event listener of changedDirectionEvent
+     */
+    void notifyChangedDirection();
+    /**
+     * Notify all the event listener of moveEvent
+     */
+    void notifyMove();
+    /**
+     * Subscribe a move listener to the move event
+     * @param listener
+     */
+    void subscribeMoveEvent(std::shared_ptr<MoveListener> listener);
+    /**
+     * Subscribe a change direction listener to the change direction event
+     * @param listener
+     */
+    void subscribeChangedDirectionEvent(std::shared_ptr<ChangedDirectionListener> listener);
 public:
     /**
      * Return the current direction of the entity.
@@ -33,14 +58,20 @@ public:
      */
     void updatePosition(float deltaTimeSeconds);
     /**
+     * Update the direction depending on the current target node
+     */
+     virtual void updateDirection() = 0;
+protected:
+    /**
      * Move an entity towards it targetNode by a given distance.
      * @param distance
      */
     void move(float distance);
     /**
-     * Update the direction depending on the current target node
+     * Set a new direction
+     * @param newDirection
      */
-     virtual void updateDirection() = 0;
+     void setDirection(Direction newDirection);
 };
 
 

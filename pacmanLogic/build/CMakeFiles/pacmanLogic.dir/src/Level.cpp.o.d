@@ -739,20 +739,35 @@ CMakeFiles/pacmanLogic.dir/src/Level.cpp.o: \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/Entity.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/Model.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../datastruct/Pos.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../Subject.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/Observer.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/enum/SubjectEvent.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/forward_list \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../enum/Direction.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/PathNode.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../event/Event.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../event/EventHandlerBase.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../event/EventHandler.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/map \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__tree \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../listener/MoveListener.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../listener/ChangedDirectionListener.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../listener/../enum/Direction.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/Ghost.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/forward_list \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../enum/GhostState.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../listener/ChangedGhostStateListener.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../listener/../enum/GhostState.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../listener/PointsListener.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/./Map.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/Consumable.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/../listener/ConsumedListener.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/factory/ViewFactory.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/factory/../model/Pacman.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/factory/../model/Blinky.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/factory/../model/Dot.h \
   /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/factory/../model/PowerDot.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/PowerUp.h \
-  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/factory/../model/PathNode.h
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/GhostStateManipulator.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/model/EffectConsumable.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/factory/../model/PathNode.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/Score.h \
+  /Users/arne/CLionProjects/pacman4/pacmanLogic/src/../include/pacmanLogic/./listener/PointsListener.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/string \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__ios/fpos.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk/usr/include/c++/v1/__string/extern_template_lists.h
