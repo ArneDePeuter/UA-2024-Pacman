@@ -7,9 +7,14 @@
 #include "../singleton/SFMLContainer.h"
 #include <sstream>
 #include "Paused.h"
+#include "../../lib/json.hpp"
+#include <fstream>
+#include "../exc/FileOpenError.h"
 
-PlayingState::PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, int mapWidth, int mapHeight)
-: State(std::move(stateManager)) {
+using namespace nlohmann;
+
+PlayingState::PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, const std::string &player)
+: State(std::move(stateManager)), player(player) {
     Config &config = Config::getInstance();
     int screenWidth = config.getScreenWidth();
     int screenHeight = config.getScreenHeight();
@@ -18,10 +23,19 @@ PlayingState::PlayingState(std::shared_ptr<StateManager> stateManager, const std
     float x = ((float)screenWidth - playSize)/2;
     float y = ((float)screenHeight - playSize)/2;
 
+    std::ifstream file(levelFile);
+    if (!file.is_open()) {
+        throw FileOpenError(levelFile);
+    }
+    json jsonContent;
+    file >> jsonContent;
+
+    std::vector<std::vector<std::string>> map = jsonContent["map"];
+
     std::shared_ptr<Camera> cam = std::make_shared<Camera>(
             x,y,
             playSize,playSize,
-            mapWidth,mapHeight
+            map.at(0).size(),map.size()
     );
     levelViewManager = std::make_shared<LevelViewManager>(cam);
     level = std::make_shared<Level>(LevelFactory::fromJson(levelFile, levelViewManager));
@@ -68,7 +82,7 @@ void PlayingState::update(float deltaTimeSeconds) {
                 level->isGameWon(),
                 level->getScore()
         ));
-        Leaderboard::getInstance().addScore(level->getScore(), "player1", level->getLevelName());
+        Leaderboard::getInstance().addScore(level->getScore(), player, level->getLevelName());
     }
     levelViewManager->updateAnimations(deltaTimeSeconds);
 }

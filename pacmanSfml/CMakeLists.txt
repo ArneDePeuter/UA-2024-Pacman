@@ -53,6 +53,9 @@ set(SRC
         src/state/Paused.cpp
         src/state/LeaderBoardState.cpp
         src/state/LevelSelect.cpp
+        lib/json.hpp
+        src/exc/FileOpenError.h
+        src/state/UserNameInput.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

@@ -26,7 +26,7 @@
 16	4056	1704390012282220331	CMakeFiles/pacmanSfml.dir/src/draw/Animator.cpp.o	8f02e8cce663e294
 4470	5990	1704552920330209125	CMakeFiles/pacmanSfml.dir/src/draw/EntityView.cpp.o	57797aba2ec33556
 2636	2732	1704228190205730952	CMakeFiles/pacmanSfml.dir/src/draw/DotView.cpp.o	b938bcfbe4cd44d
-0	138	1704577370812847341	build.ninja	8f3dd581a3084bd8
+0	138	1704581050750442035	build.ninja	8f3dd581a3084bd8
 11	3387	1704552917705327093	CMakeFiles/pacmanSfml.dir/src/draw/Camera.cpp.o	631521dee20a0859
 9	1855	1704382652052224687	CMakeFiles/pacmanSfml.dir/src/state/MenuStateFactory.cpp.o	e40d703df1ae8b6d
 2605	3864	1704228191335706196	CMakeFiles/pacmanSfml.dir/src/draw/PowerDotView.cpp.o	f240bdcccd787013
@@ -35,10 +35,10 @@
 12	3606	1704568234750429105	CMakeFiles/pacmanSfml.dir/src/state/State.cpp.o	9f2933811bed158b
 3867	6799	1704568237952421643	CMakeFiles/pacmanSfml.dir/src/state/Paused.cpp.o	62ce70d06bb6d76a
 11	3532	1704568234676236349	CMakeFiles/pacmanSfml.dir/src/draw/PacmanView.cpp.o	45b3ab68e1a871cc
+18	3536	1704555877513135717	CMakeFiles/pacmanSfml.dir/src/singleton/Config.cpp.o	936fe5d990e77b85
 15	3084	1704299977908846094	CMakeFiles/pacmanSfml.dir/src/draw/DrawAble.cpp.o	c7900ee875aee01c
 17	1151	1704222590551790113	CMakeFiles/pacmanSfml.dir/src/singleton/Camera.cpp.o	cda01022b111ce1d
-18	3536	1704555877513135717	CMakeFiles/pacmanSfml.dir/src/singleton/Config.cpp.o	936fe5d990e77b85
+11	2259	1704559056028801626	CMakeFiles/pacmanSfml.dir/src/Game.cpp.o	2717b95ff2534d63
 3534	7085	1704568238229465021	CMakeFiles/pacmanSfml.dir/src/state/PlayingState.cpp.o	c46ae5b385deb4f
 13	1818	1704559204290975924	CMakeFiles/pacmanSfml.dir/src/draw/PathNodeView.cpp.o	9e75168592b5ed06
-11	2259	1704559056028801626	CMakeFiles/pacmanSfml.dir/src/Game.cpp.o	2717b95ff2534d63
 11	5279	1704568236416080821	CMakeFiles/pacmanSfml.dir/src/singleton/SFMLContainer.cpp.o	304a44baae4473dd

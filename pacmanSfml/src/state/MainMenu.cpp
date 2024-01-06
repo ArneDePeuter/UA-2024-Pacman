@@ -1,8 +1,7 @@
 #include "MainMenu.h"
-#include <iostream>
 #include "../singleton/SFMLContainer.h"
 #include <utility>
-#include "PlayingState.h"
+#include "LevelSelect.h"
 #include "../singleton/Config.h"
 #include "LeaderBoardState.h"
 
@@ -14,12 +13,7 @@ MainMenu::MainMenu(std::shared_ptr<StateManager> stateManager)
 
     functionVec = {
         [this](){
-            this->stateManager->push(std::make_shared<PlayingState>(
-                    this->stateManager,
-                    "./assets/levels/default.json",
-                    28,
-                    31
-            ));
+            this->stateManager->push(std::make_shared<LevelSelect>(this->stateManager));
         },
         [this](){
             this->stateManager->push(std::make_shared<LeaderBoardState>(this->stateManager));

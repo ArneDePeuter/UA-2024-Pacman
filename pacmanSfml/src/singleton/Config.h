@@ -7,6 +7,7 @@ class Config {
 private:
     int screenWidth;
     int screenHeight;
+    std::string assetsFolder;
 private:
     explicit Config() = default;
     virtual ~Config() = default;
@@ -18,8 +19,10 @@ public:
 public:
     [[nodiscard]] int getScreenWidth() const;
     [[nodiscard]] int getScreenHeight() const;
+    [[nodiscard]] const std::string &getAssetsFolder() const;
 public:
     void setScreenHeight(int screenHeight);
+    void setAssetsFolder(const std::string &assetsFolder);
 };
 
 

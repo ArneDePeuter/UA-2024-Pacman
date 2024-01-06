@@ -12,8 +12,9 @@ private:
     std::shared_ptr<LevelViewManager> levelViewManager;
     sf::Sprite sprite;
     sf::Text scoreText;
+    std::string player;
 public:
-    PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, int mapWidth, int mapHeight);
+    PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, const std::string &player);
 public:
     virtual void handleKey(sf::Keyboard::Key key) override;
     virtual void draw(sf::RenderTarget &target) override;

@@ -2,14 +2,21 @@
 #include "../singleton/SFMLContainer.h"
 #include "../singleton/Config.h"
 #include <utility>
-#include <sstream>
-#include <iomanip>
+#include <filesystem>
+#include "UserNameInput.h"
 
-LevelSelect::LevelSelect(std::shared_ptr<StateManager> stateManager, const std::string &levelFolder)
+LevelSelect::LevelSelect(std::shared_ptr<StateManager> stateManager)
 : State(std::move(stateManager)), currentFile(0) {
     Config &config = Config::getInstance();
     int screenWidth = config.getScreenWidth();
     int screenHeight = config.getScreenHeight();
+
+    for (const auto& entry : std::filesystem::directory_iterator(config.getAssetsFolder() + "/levels")) {
+        if (std::filesystem::is_regular_file(entry.path())) {
+            filenames.push_back(entry.path().stem());
+            paths.push_back(entry.path());
+        }
+    }
 
     std::shared_ptr<sf::Texture> texture = SFMLContainer::getInstance().getLeaderBoardTexture();
     sprite.setTexture(*texture);
@@ -17,6 +24,12 @@ LevelSelect::LevelSelect(std::shared_ptr<StateManager> stateManager, const std::
     float scaleX = static_cast<float>(screenWidth) / textureSize.x;
     float scaleY = static_cast<float>(screenHeight) / textureSize.y;
     sprite.setScale(scaleX, scaleY);
+
+    fileText = SFMLContainer::getInstance().createText(filenames[currentFile], 16);
+    fileText.setFillColor(sf::Color::White);
+    sf::FloatRect textBounds = fileText.getLocalBounds();
+    fileText.setOrigin(textBounds.left + textBounds.width / 2.0f, textBounds.top + textBounds.height / 2.0f);
+    fileText.setPosition(screenWidth / 2.0f, screenHeight/ 2.0f);
 }
 
 void LevelSelect::handleKey(sf::Keyboard::Key key) {
@@ -28,6 +41,7 @@ void LevelSelect::handleKey(sf::Keyboard::Key key) {
             if (currentFile < 0) {
                 currentFile = (int)filenames.size() - 1;
             }
+            fileText.setString(filenames[currentFile]);
             break;
         case sf::Keyboard::D:
         case sf::Keyboard::Right:
@@ -36,11 +50,16 @@ void LevelSelect::handleKey(sf::Keyboard::Key key) {
             if (currentFile > filenames.size() - 1) {
                 currentFile = 0;
             }
+            fileText.setString(filenames[currentFile]);
             break;
         case sf::Keyboard::BackSpace:
             stateManager->pop(); return;
         case sf::Keyboard::Enter:
-            stateManager->push(nullptr); return;
+        case sf::Keyboard::Space:
+            stateManager->push(std::make_shared<UserNameInput>(
+                    this->stateManager,
+                    paths[currentFile]
+            )); return;
         default:
             return;
     }

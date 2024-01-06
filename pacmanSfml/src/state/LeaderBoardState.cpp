@@ -27,7 +27,6 @@ LeaderBoardState::LeaderBoardState(std::shared_ptr<StateManager> stateManager)
     std::stringstream ss;
     for (int i = 0; i < 6; ++i) {ss << std::setw(30) << " " << std::endl;}
     text = SFMLContainer::getInstance().createText(ss.str(), 16);
-
     text.setFillColor(sf::Color::White);
     sf::FloatRect textBounds = text.getLocalBounds();
     text.setOrigin(textBounds.left + textBounds.width / 2.0f, textBounds.top + textBounds.height / 2.0f);

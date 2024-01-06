@@ -7,15 +7,16 @@
 int main () {
     Config &config = Config::getInstance();
     config.setScreenHeight(600);
+    config.setAssetsFolder("./assets");
 
     Leaderboard &leaderboard = Leaderboard::getInstance();
-    leaderboard.setFilename("./assets/leaderboard.txt");
+    leaderboard.setFilename(config.getAssetsFolder() + "/leaderboard.txt");
     leaderboard.load();
 
-    SFMLContainer::getInstance().load("./assets");
+    SFMLContainer::getInstance().load(config.getAssetsFolder());
 
     Mp3 &mp3 = Mp3::getInstance();
-    mp3.load("./assets");
+    mp3.load(config.getAssetsFolder());
     mp3.setVolume(1.0f);
     mp3.enable();
 

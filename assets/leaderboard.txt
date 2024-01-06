@@ -131,3 +131,8 @@ default player1 1288.54
 default player1 1236
 default player1 1238.13
 default player1 14781.7
+default player1 15000.7
+level2 player1 1336.65
+level2 ARNE 1480.61
+level2 PEPE212 1336.84
+level2 ARNE 1285.71

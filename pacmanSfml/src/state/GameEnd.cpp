@@ -43,7 +43,7 @@ void GameEnd::handleKey(sf::Keyboard::Key key) {
     switch (key) {
         case sf::Keyboard::Enter:
         case sf::Keyboard::Space:
-            stateManager->nPop(2);
+            stateManager->nPop(3);
         default:
             return;
     }
