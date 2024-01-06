@@ -22,7 +22,7 @@ public:
      * Get the instance
      * @return
      */
-    Leaderboard &getInstance();
+    static Leaderboard &getInstance();
     /**
      * Set the filename of the leaderboard
      * @param filename

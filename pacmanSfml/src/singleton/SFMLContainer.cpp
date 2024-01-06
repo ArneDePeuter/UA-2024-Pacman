@@ -56,47 +56,47 @@ void SFMLContainer::load(const std::string &assets) {
     };
 
     blinkyAnimations = std::make_shared<std::unordered_map<int, std::vector<sf::Texture>>>();
-    (*blinkyAnimations)[GhostView::hash(GhostState::feared, Direction::none)] = {
+    (*blinkyAnimations)[GhostView::animHash(Direction::none, GhostState::feared)] = {
             loadTexture(0, 11),
             loadTexture(0, 12)
     };
-    (*blinkyAnimations)[GhostView::hash(GhostState::frozen, Direction::none)] = {
+    (*blinkyAnimations)[GhostView::animHash(Direction::none, GhostState::frozen)] = {
             loadTexture(1, 11),
             loadTexture(1, 12)
     };
-    (*blinkyAnimations)[GhostView::hash(GhostState::chase, Direction::up)] = {
+    (*blinkyAnimations)[GhostView::animHash(Direction::up, GhostState::chase)] = {
             loadTexture(0, 6),
             loadTexture(0, 7)
     };
-    (*blinkyAnimations)[GhostView::hash(GhostState::chase, Direction::down)] = {
+    (*blinkyAnimations)[GhostView::animHash(Direction::down, GhostState::chase)] = {
             loadTexture(0, 2),
             loadTexture(0, 3)
     };
-    (*blinkyAnimations)[GhostView::hash(GhostState::chase, Direction::left)] = {
+    (*blinkyAnimations)[GhostView::animHash(Direction::left, GhostState::chase)] = {
             loadTexture(0, 4),
             loadTexture(0, 5)
     };
-    (*blinkyAnimations)[GhostView::hash(GhostState::chase, Direction::right)] = {
+    (*blinkyAnimations)[GhostView::animHash(Direction::right, GhostState::chase)] = {
             loadTexture(0, 0),
             loadTexture(0, 1)
     };
-    (*blinkyAnimations)[GhostView::hash(GhostState::chase, Direction::none)] = {
+    (*blinkyAnimations)[GhostView::animHash(Direction::none, GhostState::chase)] = {
             loadTexture(0, 6),
             loadTexture(0, 7)
     };
-    (*blinkyAnimations)[GhostView::hash(GhostState::killed, Direction::up)] = {
+    (*blinkyAnimations)[GhostView::animHash(Direction::up, GhostState::killed)] = {
             loadTexture(6, 8)
     };
-    (*blinkyAnimations)[GhostView::hash(GhostState::killed, Direction::down)] = {
+    (*blinkyAnimations)[GhostView::animHash(Direction::down, GhostState::killed)] = {
             loadTexture(6, 6)
     };
-    (*blinkyAnimations)[GhostView::hash(GhostState::killed, Direction::left)] = {
+    (*blinkyAnimations)[GhostView::animHash(Direction::left, GhostState::killed)] = {
             loadTexture(6, 7)
     };
-    (*blinkyAnimations)[GhostView::hash(GhostState::killed, Direction::right)] = {
+    (*blinkyAnimations)[GhostView::animHash(Direction::right, GhostState::killed)] = {
             loadTexture(6, 5)
     };
-    (*blinkyAnimations)[GhostView::hash(GhostState::killed, Direction::none)] = {
+    (*blinkyAnimations)[GhostView::animHash(Direction::none, GhostState::killed)] = {
             loadTexture(6, 6)
     };
 

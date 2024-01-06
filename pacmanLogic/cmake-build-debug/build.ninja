@@ -145,9 +145,9 @@ build CMakeFiles/pacmanLogic.dir/src/model/Dot.cpp.o: CXX_COMPILER__pacmanLogic_
   OBJECT_DIR = CMakeFiles/pacmanLogic.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanLogic.dir/src/model
 
-build CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o: CXX_COMPILER__pacmanLogic_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/PowerUp.cpp || cmake_object_order_depends_target_pacmanLogic
+build CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o: CXX_COMPILER__pacmanLogic_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/EffectConsumable.cpp || cmake_object_order_depends_target_pacmanLogic
   DEFINES = -DpacmanLogic_EXPORTS
-  DEP_FILE = CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o.d
+  DEP_FILE = CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fPIC -fcolor-diagnostics
   INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogic/include
   OBJECT_DIR = CMakeFiles/pacmanLogic.dir
@@ -209,13 +209,13 @@ build CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o: CXX_
   OBJECT_DIR = CMakeFiles/pacmanLogic.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanLogic.dir/src/datastruct
 
-build CMakeFiles/pacmanLogic.dir/include/pacmanLogic/model/GhostStateManipulator.cpp.o: CXX_COMPILER__pacmanLogic_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogic/include/pacmanLogic/model/GhostStateManipulator.cpp || cmake_object_order_depends_target_pacmanLogic
+build CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o: CXX_COMPILER__pacmanLogic_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanLogic/src/model/GhostStateManipulator.cpp || cmake_object_order_depends_target_pacmanLogic
   DEFINES = -DpacmanLogic_EXPORTS
-  DEP_FILE = CMakeFiles/pacmanLogic.dir/include/pacmanLogic/model/GhostStateManipulator.cpp.o.d
+  DEP_FILE = CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fPIC -fcolor-diagnostics
   INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanLogic/include
   OBJECT_DIR = CMakeFiles/pacmanLogic.dir
-  OBJECT_FILE_DIR = CMakeFiles/pacmanLogic.dir/include/pacmanLogic/model
+  OBJECT_FILE_DIR = CMakeFiles/pacmanLogic.dir/src/model
 
 
 # =============================================================================
@@ -225,7 +225,7 @@ build CMakeFiles/pacmanLogic.dir/include/pacmanLogic/model/GhostStateManipulator
 #############################################
 # Link the shared library libpacmanLogic.dylib
 
-build libpacmanLogic.dylib: CXX_SHARED_LIBRARY_LINKER__pacmanLogic_Debug CMakeFiles/pacmanLogic.dir/src/datastruct/Pos.cpp.o CMakeFiles/pacmanLogic.dir/src/enum/Direction.cpp.o CMakeFiles/pacmanLogic.dir/src/singleton/Random.cpp.o CMakeFiles/pacmanLogic.dir/src/factory/LevelFactory.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Blinky.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Entity.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Ghost.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Model.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Pacman.cpp.o CMakeFiles/pacmanLogic.dir/src/model/PathNode.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Consumable.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Dot.cpp.o CMakeFiles/pacmanLogic.dir/src/model/PowerUp.cpp.o CMakeFiles/pacmanLogic.dir/src/model/PowerDot.cpp.o CMakeFiles/pacmanLogic.dir/src/Level.cpp.o CMakeFiles/pacmanLogic.dir/src/PathGenerator.cpp.o CMakeFiles/pacmanLogic.dir/src/Map.cpp.o CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.o CMakeFiles/pacmanLogic.dir/src/Score.cpp.o CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o CMakeFiles/pacmanLogic.dir/include/pacmanLogic/model/GhostStateManipulator.cpp.o
+build libpacmanLogic.dylib: CXX_SHARED_LIBRARY_LINKER__pacmanLogic_Debug CMakeFiles/pacmanLogic.dir/src/datastruct/Pos.cpp.o CMakeFiles/pacmanLogic.dir/src/enum/Direction.cpp.o CMakeFiles/pacmanLogic.dir/src/singleton/Random.cpp.o CMakeFiles/pacmanLogic.dir/src/factory/LevelFactory.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Blinky.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Entity.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Ghost.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Model.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Pacman.cpp.o CMakeFiles/pacmanLogic.dir/src/model/PathNode.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Consumable.cpp.o CMakeFiles/pacmanLogic.dir/src/model/Dot.cpp.o CMakeFiles/pacmanLogic.dir/src/model/EffectConsumable.cpp.o CMakeFiles/pacmanLogic.dir/src/model/PowerDot.cpp.o CMakeFiles/pacmanLogic.dir/src/Level.cpp.o CMakeFiles/pacmanLogic.dir/src/PathGenerator.cpp.o CMakeFiles/pacmanLogic.dir/src/Map.cpp.o CMakeFiles/pacmanLogic.dir/src/singleton/Leaderboard.cpp.o CMakeFiles/pacmanLogic.dir/src/Score.cpp.o CMakeFiles/pacmanLogic.dir/src/datastruct/LeaderBoardDataPoint.cpp.o CMakeFiles/pacmanLogic.dir/src/model/GhostStateManipulator.cpp.o
   ARCH_FLAGS = -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6
   INSTALLNAME_DIR = @rpath/
   LANGUAGE_COMPILE_FLAGS = -g

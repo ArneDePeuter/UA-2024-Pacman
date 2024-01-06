@@ -49,7 +49,7 @@ void PlayingState::update(float deltaTimeSeconds) {
                 600
         ));
     }
-    levelViewManager->update(deltaTimeSeconds);
+    levelViewManager->updateAnimations(deltaTimeSeconds);
 }
 
 void PlayingState::draw(sf::RenderTarget &target) {

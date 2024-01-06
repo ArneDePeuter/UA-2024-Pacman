@@ -2,7 +2,7 @@
 #define PACMANSFML_PLAYINGSTATE_H
 
 #include <pacmanLogic/factory/LevelFactory.h>
-#include "../draw2/LevelViewManager.h"
+#include "../draw/LevelViewManager.h"
 #include "StateManager.h"
 #include "State.h"
 
