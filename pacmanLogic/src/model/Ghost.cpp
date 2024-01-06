@@ -77,6 +77,7 @@ void Ghost::requestState(GhostState newState, float newDurationSeconds) {
 
     setState(newState);
     durationSeconds = newDurationSeconds;
+    counterSeconds = 0;
 }
 
 bool Ghost::isEdible() const {
