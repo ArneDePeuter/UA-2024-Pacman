@@ -11,7 +11,8 @@ void SFMLContainer::load(const std::string &assets) {
         throw SFMLOpenError(assets + "/sprites.png");
     }
 
-    if (!pacFont.loadFromFile(assets + "/pacfont.ttf")) {
+    pacFont = std::make_unique<sf::Font>();
+    if (!pacFont->loadFromFile(assets + "/pacfont.ttf")) {
         throw SFMLOpenError(assets + "/pacfont.ttf");
     }
 
@@ -169,7 +170,7 @@ std::vector<sf::Texture> SFMLContainer::loadFolder(const std::string &folder) {
 }
 
 sf::Text SFMLContainer::createText(const std::string &text, int size) const {
-    return {text, pacFont, (unsigned int)size};
+    return {text, *pacFont, (unsigned int)size};
 }
 
 std::shared_ptr<sf::Texture> SFMLContainer::getVictoryTexture() const {

@@ -2,10 +2,10 @@
 #include <fstream>
 #include "../../include/pacmanLogic/exc/FileError.h"
 #include "../../lib/json.hpp"
+#include <filesystem>
 
 using namespace nlohmann;
 
-#include <iostream>
 Level LevelFactory::fromJson(const std::string &filename, std::shared_ptr<ViewFactory> viewFactory) {
     std::ifstream file(filename);
     if (!file.is_open()) {
@@ -40,8 +40,9 @@ Level LevelFactory::fromJson(const std::string &filename, std::shared_ptr<ViewFa
             ghosts.push_front(blinky);
         }
     }
+    std::filesystem::path pathObj(filename);
 
-    return {filename, pacman, ghosts, map, score, std::move(viewFactory)};
+    return {pathObj.stem().string(), pacman, ghosts, map, score, std::move(viewFactory)};
 }
 
 Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec, std::shared_ptr<ViewFactory> viewFactory, std::shared_ptr<Score> score) {

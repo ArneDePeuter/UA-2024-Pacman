@@ -12,23 +12,26 @@ LeaderBoardState::LeaderBoardState(std::shared_ptr<StateManager> stateManager)
     int screenWidth = config.getScreenWidth();
     int screenHeight = config.getScreenHeight();
 
-    Leaderboard &leaderboard = Leaderboard::getInstance();
-    levels = leaderboard.getLevels();
-    top5 = leaderboard.getTopN(levels[currentLevel], 5);
-    setTexts();
-
     std::shared_ptr<sf::Texture> texture = SFMLContainer::getInstance().getLossTexture();
     sprite.setTexture(*texture);
     sf::Vector2u textureSize = texture->getSize();
     float scaleX = static_cast<float>(screenWidth) / textureSize.x;
     float scaleY = static_cast<float>(screenHeight) / textureSize.y;
     sprite.setScale(scaleX, scaleY);
+
+    Leaderboard &leaderboard = Leaderboard::getInstance();
+    levels = leaderboard.getLevels();
+    if (levels.empty()) return;
+
+    top5 = leaderboard.getTopN(levels[currentLevel], 5);
+    setTexts();
 }
 
 void LeaderBoardState::handleKey(sf::Keyboard::Key key) {
     switch (key) {
         case sf::Keyboard::A:
         case sf::Keyboard::Left:
+            if (levels.empty() || levels.size() == 1) return;
             currentLevel--;
             if (currentLevel < 0) {
                 currentLevel = (int)levels.size() - 1;
@@ -36,6 +39,7 @@ void LeaderBoardState::handleKey(sf::Keyboard::Key key) {
             break;
         case sf::Keyboard::D:
         case sf::Keyboard::Right:
+            if (levels.empty() || levels.size() == 1) return;
             currentLevel++;
             if (currentLevel > levels.size() - 1) {
                 currentLevel = 0;
@@ -64,7 +68,6 @@ void LeaderBoardState::setTexts() {
         std::stringstream ss;
         ss << std::fixed << std::left << std::setw(nameWidth) << dataPoint.getPlayer() << std::right << std::setw(pointWidth) << std::setprecision(2) << dataPoint.getPoints();
         strings.push_back(ss.str());
-        std::cout << ss.str() << std::endl;
     }
 
     texts = {};
