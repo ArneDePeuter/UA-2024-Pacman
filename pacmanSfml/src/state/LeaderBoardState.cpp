@@ -2,6 +2,9 @@
 #include "../singleton/SFMLContainer.h"
 #include "../singleton/Config.h"
 #include <utility>
+#include <sstream>
+#include <iomanip>
+#include <iostream>
 
 LeaderBoardState::LeaderBoardState(std::shared_ptr<StateManager> stateManager)
 : State(std::move(stateManager)), currentLevel(0) {
@@ -38,6 +41,8 @@ void LeaderBoardState::handleKey(sf::Keyboard::Key key) {
                 currentLevel = 0;
             }
             break;
+        case sf::Keyboard::BackSpace:
+            stateManager->pop(); return;
         default:
             return;
     }
@@ -50,15 +55,22 @@ void LeaderBoardState::setTexts() {
     int screenWidth = config.getScreenWidth();
     int screenHeight = config.getScreenHeight();
 
+    int nameWidth = 10;
+    int pointWidth = 10;
+
     std::vector<std::string> strings = {levels[currentLevel]};
-    for (const auto &dataPoint: top5) {
-        strings.push_back(dataPoint.getPlayer() + ": " + std::to_string(dataPoint.getPoints()));
+    for (size_t i = 1; i < top5.size(); ++i) {
+        const auto& dataPoint = top5[i];
+        std::stringstream ss;
+        ss << std::fixed << std::left << std::setw(nameWidth) << dataPoint.getPlayer() << std::right << std::setw(pointWidth) << std::setprecision(2) << dataPoint.getPoints();
+        strings.push_back(ss.str());
+        std::cout << ss.str() << std::endl;
     }
 
     texts = {};
-    float totalHeight = strings.size() * 30.0f;
+    float totalHeight = 6 * 30.0f;
     float startY = (screenHeight - totalHeight) / 2.0f;
-    float spacing = totalHeight / (strings.size() - 1);
+    float spacing = totalHeight / 5;
 
     int i = 0;
     for (const std::string &string: strings) {

@@ -17,7 +17,7 @@ private:
     std::shared_ptr<sf::Texture> lossTexture;
     std::shared_ptr<sf::Texture> playTexture;
     ///////////////
-    sf::Font arial;
+    sf::Font pacFont;
 private:
     explicit SFMLContainer() = default;
     virtual ~SFMLContainer() = default;

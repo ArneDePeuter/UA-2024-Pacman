@@ -87,7 +87,7 @@ void PlayingState::draw(sf::RenderTarget &target) {
     int screenWidth = config.getScreenWidth();
     int screenHeight = config.getScreenHeight();
 
-    sf::Text scoreText = SFMLContainer::getInstance().createText(ss.str(),30);
+    sf::Text scoreText = SFMLContainer::getInstance().createText(ss.str(), 20);
     scoreText.setFillColor(sf::Color::White);
     scoreText.setPosition(screenWidth*0.1f,screenHeight*0.1f);
     target.draw(scoreText);

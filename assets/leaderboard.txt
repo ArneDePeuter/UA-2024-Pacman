@@ -22,3 +22,9 @@
 ./assets/levels/default.json player1 -14.0039
 ./assets/levels/default.json player1 332.767
 ./assets/levels/default.json player1 1732.04
+./assets/levels/default.json player1 4138.05
+bebe player1 4138.05
+./assets/levels/default.json player1 1928.69
+./assets/levels/default.json player1 10592.5
+./assets/levels/default.json player1 1286.4
+./assets/levels/default.json player1 14470.8

@@ -11,8 +11,8 @@ void SFMLContainer::load(const std::string &assets) {
         throw SFMLOpenError(assets + "/sprites.png");
     }
 
-    if (!arial.loadFromFile(assets + "/arial.ttf")) {
-        throw SFMLOpenError(assets + "/arial.ttf");
+    if (!pacFont.loadFromFile(assets + "/pacfont.ttf")) {
+        throw SFMLOpenError(assets + "/pacfont.ttf");
     }
 
     victoryTexture = std::make_shared<sf::Texture>();
@@ -169,7 +169,7 @@ std::vector<sf::Texture> SFMLContainer::loadFolder(const std::string &folder) {
 }
 
 sf::Text SFMLContainer::createText(const std::string &text, int size) const {
-    return {text, arial, (unsigned int)size};
+    return {text, pacFont, (unsigned int)size};
 }
 
 std::shared_ptr<sf::Texture> SFMLContainer::getVictoryTexture() const {
