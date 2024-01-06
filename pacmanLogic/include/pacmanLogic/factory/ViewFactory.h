@@ -9,11 +9,11 @@
 
 class ViewFactory {
 public:
-    virtual void createPacmanView(std::shared_ptr<Pacman> pacman)=0;
-    virtual void createBlinkyView(std::shared_ptr<Blinky> blinky)=0;
-    virtual void createDotView(std::shared_ptr<Dot> dot)=0;
-    virtual void createPowerDotView(std::shared_ptr<PowerDot> powerDot)=0;
-    virtual void createPathNodeView(std::shared_ptr<PathNode> pathNode)=0;
+    virtual void createPacmanView(Pacman &pacman)=0;
+    virtual void createBlinkyView(Blinky &blinky)=0;
+    virtual void createDotView(Dot &dot)=0;
+    virtual void createPowerDotView(PowerDot &powerDot)=0;
+    virtual void createPathNodeView(PathNode &pathNode)=0;
 };
 
 

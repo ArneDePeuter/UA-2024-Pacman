@@ -22,7 +22,7 @@ Level LevelFactory::fromJson(const std::string &filename, std::shared_ptr<ViewFa
     std::shared_ptr<PathNode> pacStartNode = map.getPathNode(Pos(pacPos[0], pacPos[1]));
     if (pacStartNode==nullptr) std::cout << "PACMAN START NODE NOT FOUND\n";
     std::shared_ptr<Pacman> pacman = std::make_shared<Pacman>(pacStartNode, pacSpeed);
-    viewFactory->createPacmanView(pacman);
+    viewFactory->createPacmanView(*pacman);
 
     const std::shared_ptr<PathNode> &respawn = map.getGhostRespawn();
     std::forward_list<std::shared_ptr<Ghost>> ghosts;
@@ -36,7 +36,7 @@ Level LevelFactory::fromJson(const std::string &filename, std::shared_ptr<ViewFa
         if (type == "blinky") {
             std::shared_ptr<Blinky> blinky = std::make_shared<Blinky>(ghostStartNode, ghostSpeed, respawn, GhostState::frozen, 10, pacman);
             blinky->subscribeKilledEvent(score);
-            viewFactory->createBlinkyView(blinky);
+            viewFactory->createBlinkyView(*blinky);
             ghosts.push_front(blinky);
         }
     }
@@ -56,12 +56,12 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
                 std::shared_ptr<Dot> dot = std::make_shared<Dot>(Pos((float)x, (float)y));
                 map.addConsumable(dot);
                 dot->subscribePointEvent(score);
-                viewFactory->createDotView(dot);
+                viewFactory->createDotView(*dot);
             } else if (s == "@") {
                 std::shared_ptr<PowerDot> powerDot = std::make_shared<PowerDot>(Pos((float)x, (float)y));
                 map.addConsumable(powerDot);
                 powerDot->subscribePointEvent(score);
-                viewFactory->createPowerDotView(powerDot);
+                viewFactory->createPowerDotView(*powerDot);
             }
 
             if (x == 0 || x == width - 1 || y == 0 || y == height - 1 || s == "#") continue;
@@ -74,7 +74,7 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
             if ((top ^ bottom) || (left ^ right) || (!top && !bottom && !left && !right)) {
                 std::shared_ptr<PathNode> newNode = std::make_shared<PathNode>(Pos((float)x,(float)y), s!="G");
                 map.addPathNode(newNode);
-                viewFactory->createPathNodeView(newNode);
+                viewFactory->createPathNodeView(*newNode);
                 if (s == "S") {
                     map.setGhostRespawn(newNode);
                 }
