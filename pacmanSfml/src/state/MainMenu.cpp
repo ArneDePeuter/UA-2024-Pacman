@@ -3,16 +3,19 @@
 #include "../singleton/SFMLContainer.h"
 #include <utility>
 #include "PlayingState.h"
+#include "../singleton/Config.h"
 
-MainMenu::MainMenu(std::shared_ptr<StateManager> stateManager, int screenWidth, int screenHeight)
+MainMenu::MainMenu(std::shared_ptr<StateManager> stateManager)
 : MenuState(std::move(stateManager)) {
+    Config &config = Config::getInstance();
+    int screenWidth = config.getScreenWidth();
+    int screenHeight = config.getScreenHeight();
+
     functionVec = {
-        [this, screenWidth, screenHeight](){
+        [this](){
             this->stateManager->push(std::make_shared<PlayingState>(
                     this->stateManager,
                     "./assets/levels/default.json",
-                    screenWidth,
-                    screenHeight,
                     27,
                     30
             ));

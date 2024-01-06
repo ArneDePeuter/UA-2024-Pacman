@@ -2,9 +2,15 @@
 #include <utility>
 #include <iostream>
 #include "GameEnd.h"
+#include "../singleton/Config.h"
+#include <pacmanLogic/singleton/Leaderboard.h>
 
-PlayingState::PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, int screenWidth, int screenHeight, int mapWidth, int mapHeight)
+PlayingState::PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, int mapWidth, int mapHeight)
 : State(std::move(stateManager)) {
+    Config &config = Config::getInstance();
+    int screenWidth = config.getScreenWidth();
+    int screenHeight = config.getScreenHeight();
+
     float playSize = (float)screenHeight * .9f;
     float x = ((float)screenWidth - playSize)/2;
     float y = ((float)screenHeight - playSize)/2;
@@ -44,10 +50,9 @@ void PlayingState::update(float deltaTimeSeconds) {
         stateManager->push(std::make_shared<GameEnd>(
                 stateManager,
                 level->isGameWon(),
-                level->getScore(),
-                600,
-                600
+                level->getScore()
         ));
+        Leaderboard::getInstance().addScore(level->getScore(), "player1", level->getLevelName());
     }
     levelViewManager->updateAnimations(deltaTimeSeconds);
 }

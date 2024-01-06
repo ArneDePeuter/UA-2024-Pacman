@@ -7,8 +7,6 @@
 #include "./state/StateManager.h"
 
 class Game {
-    int screenWidth;
-    int screenHeight;
     Stopwatch renderStopwatch;
     Stopwatch updateStopwatch;
 
@@ -19,7 +17,7 @@ class Game {
     sf::RenderWindow window;
     bool running;
 public:
-    Game(int screenHeight, int fps, int ups);
+    Game(int fps, int ups);
 public:
     void start();
 private:

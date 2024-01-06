@@ -2,12 +2,13 @@
 #include <thread>
 #include "./state/State.h"
 #include "./state/MainMenu.h"
+#include "./singleton/Config.h"
 
-Game::Game(int screenHeight, int fps, int ups)
-: screenWidth(int(((float)screenHeight/1080.f) * 1920.f)), screenHeight(screenHeight),  running(true) {
+Game::Game(int fps, int ups)
+: running(true) {
     stateManager = std::make_shared<StateManager>();
 
-    stateManager->push(std::make_unique<MainMenu>(stateManager, screenWidth, screenHeight));
+    stateManager->push(std::make_unique<MainMenu>(stateManager));
 
     if (fps > 0) {
         renderStopwatch = Stopwatch(std::chrono::seconds(1/fps));
@@ -19,6 +20,10 @@ Game::Game(int screenHeight, int fps, int ups)
 }
 
 void Game::start() {
+    Config &config = Config::getInstance();
+    int screenWidth = config.getScreenWidth();
+    int screenHeight = config.getScreenHeight();
+
     window.create(sf::VideoMode(screenWidth, screenHeight), "Pacman");
     window.setActive(true);
     running = true;

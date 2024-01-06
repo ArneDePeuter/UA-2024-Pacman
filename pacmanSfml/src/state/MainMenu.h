@@ -5,7 +5,7 @@
 
 class MainMenu: public MenuState {
 public:
-    MainMenu(std::shared_ptr<StateManager> stateManager, int screenWidth, int screenHeight);
+    MainMenu(std::shared_ptr<StateManager> stateManager);
 };
 
 

@@ -49,6 +49,7 @@ set(SRC
         src/draw/PathNodeView.cpp
         src/draw/ConsumableView.cpp
         src/draw/ModelView.cpp
+        src/singleton/Config.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

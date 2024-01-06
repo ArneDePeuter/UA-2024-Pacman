@@ -11,7 +11,7 @@ private:
     std::shared_ptr<Level> level;
     std::shared_ptr<LevelViewManager> levelViewManager;
 public:
-    PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, int screenWidth, int screenHeight, int mapWidth, int mapHeight);
+    PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, int mapWidth, int mapHeight);
 public:
     virtual void handleKey(sf::Keyboard::Key key) override;
     virtual void draw(sf::RenderTarget &target) override;

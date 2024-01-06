@@ -1,11 +1,23 @@
 #include "GameEnd.h"
 #include "../singleton/SFMLContainer.h"
 #include <utility>
+#include <sstream>
+#include "../singleton/Config.h"
 
-GameEnd::GameEnd(std::shared_ptr<StateManager> stateManager, bool victory, float score, int screenWidth, int screenHeight)
+GameEnd::GameEnd(std::shared_ptr<StateManager> stateManager, bool victory, float score)
 : State(std::move(stateManager)), sprite() {
-    std::string s = std::to_string(score);
-    scoreText = SFMLContainer::getInstance().createText(s,50);
+    Config &config = Config::getInstance();
+    int screenWidth = config.getScreenWidth();
+    int screenHeight = config.getScreenHeight();
+
+    std::stringstream ss;
+    ss << std::fixed;
+    ss.precision(2);
+    ss << score;
+
+    scoreText = SFMLContainer::getInstance().createText( ss.str(),30);
+    sf::FloatRect textRect = scoreText.getLocalBounds();
+    scoreText.setOrigin(textRect.width/2,textRect.height/2);
     scoreText.setPosition(screenWidth/2, screenHeight/2);
 
     std::shared_ptr<sf::Texture> texture = (victory) ? SFMLContainer::getInstance().getVictoryTexture():SFMLContainer::getInstance().getLossTexture();
@@ -19,7 +31,11 @@ GameEnd::GameEnd(std::shared_ptr<StateManager> stateManager, bool victory, float
 
 
 void GameEnd::handleKey(sf::Keyboard::Key key) {
-    stateManager->nPop(2);
+    switch (key) {
+        case sf::Keyboard::Enter:
+        case sf::Keyboard::Space:
+            stateManager->nPop(2);
+    }
 }
 
 void GameEnd::draw(sf::RenderTarget &target) {
