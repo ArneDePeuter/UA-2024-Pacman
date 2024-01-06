@@ -6,7 +6,7 @@ Camera::Camera(float x, float y, float screenWidth, float screenHeight, int mapW
 }
 
 std::pair<float, float> Camera::getViewPos(float worldX, float worldY) const {
-    return {x+worldX*viewCellDims.first, y+worldY*viewCellDims.second};
+    return {translateX(worldX), translateY(worldY)};
 }
 
 std::pair<float, float> Camera::getSpriteScale(float textureWidth, float textureHeight) const {
@@ -23,4 +23,16 @@ void Camera::setTexture(sf::Sprite &sprite, const sf::Texture &texture, int cell
 void Camera::setPosition(sf::Sprite &sprite, float worldX, float worldY) const {
     std::pair<float, float> vPos = getViewPos(worldX, worldY);
     sprite.setPosition(vPos.first, vPos.second);
+}
+
+const std::pair<float, float> &Camera::getViewCellDims() const {
+    return viewCellDims;
+}
+
+float Camera::translateX(float worldX) const {
+    return x+worldX*viewCellDims.first;
+}
+
+float Camera::translateY(float worldY) const {
+    return y+worldY*viewCellDims.second;
 }

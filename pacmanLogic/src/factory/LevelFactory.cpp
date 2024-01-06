@@ -48,6 +48,7 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
     int width = (int)mapVec.at(0).size();
     int height = (int)mapVec.size();
     Map map(width, height);
+    std::forward_list<std::shared_ptr<PathNode>> pathNodes;
 
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
@@ -74,7 +75,7 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
             if ((top ^ bottom) || (left ^ right) || (!top && !bottom && !left && !right)) {
                 std::shared_ptr<PathNode> newNode = std::make_shared<PathNode>(Pos((float)x,(float)y), s!="G");
                 map.addPathNode(newNode);
-                viewFactory->createPathNodeView(*newNode);
+                pathNodes.push_front(newNode);
                 if (s == "S") {
                     map.setGhostRespawn(newNode);
                 }
@@ -121,5 +122,10 @@ Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec,
             prevNode = currNode;
         }
     }
+
+    for (const auto &pathNode: pathNodes) {
+        viewFactory->createPathNodeView(*pathNode);
+    }
+
     return map;
 }

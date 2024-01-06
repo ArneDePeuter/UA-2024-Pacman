@@ -6,8 +6,8 @@
 
 class PathNodeView: public ModelView {
 public:
-    sf::Texture texture;
-    sf::Sprite sprite;
+    std::map<Direction, std::pair<float, float>> neighbours;
+    bool walkAbleByPacman;
 public:
     PathNodeView(const std::shared_ptr<Camera> &camera, float worldX, float worldY, const std::map<Direction, std::pair<float, float>> &neighbours, bool walkAbleByPacman);
 public:
