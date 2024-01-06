@@ -25,6 +25,11 @@ void SFMLContainer::load(const std::string &assets) {
         throw SFMLOpenError(assets + "/loss.png");
     }
 
+    playTexture = std::make_shared<sf::Texture>();
+    if (!playTexture->loadFromFile(assets + "/play.png")) {
+        throw SFMLOpenError(assets + "/play.png");
+    }
+
     int pacRow = 17;
     pacmanAnimations = std::make_shared<std::unordered_map<int, std::vector<sf::Texture>>>();
     (*pacmanAnimations)[(int)Direction::up] = {
@@ -172,4 +177,8 @@ std::shared_ptr<sf::Texture> SFMLContainer::getVictoryTexture() const {
 
 std::shared_ptr<sf::Texture> SFMLContainer::getLossTexture() const {
     return lossTexture;
+}
+
+std::shared_ptr<sf::Texture> SFMLContainer::getPlayTexture() const {
+    return playTexture;
 }

@@ -63,6 +63,7 @@ void Game::renderLoop() {
         window.clear();
         mt.lock();
         stateManager->top()->draw(window);
+        stateManager->top()->updateAnimations(renderStopwatch.getDeltaTimeSeconds());
         mt.unlock();
         window.display();
         renderStopwatch.tick();

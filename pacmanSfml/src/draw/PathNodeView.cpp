@@ -11,11 +11,18 @@ void PathNodeView::draw(sf::RenderTarget &target) {
 
     std::pair<float,float> vDims = camera->getViewCellDims();
 
-    sf::Color color = sf::Color::Cyan;
+    sf::Color color = sf::Color::Black;
     float left = camera->translateX(worldX);
     float right = left + vDims.first;
     float top = camera->translateY(worldY);
     float bottom = top + vDims.second;
+
+    if (!walkAbleByPacman) {
+        sf::RectangleShape rect(sf::Vector2f(vDims.first, vDims.second));
+        rect.setPosition(left, top);
+        rect.setFillColor(color);
+        target.draw(rect);
+    }
 
     if (!hasNeighbour(Direction::up)) {
         sf::Vertex baseLine[] = {

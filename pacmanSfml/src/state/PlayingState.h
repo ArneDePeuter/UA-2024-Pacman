@@ -10,12 +10,14 @@ class PlayingState: public State {
 private:
     std::shared_ptr<Level> level;
     std::shared_ptr<LevelViewManager> levelViewManager;
+    sf::Sprite sprite;
 public:
     PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, int mapWidth, int mapHeight);
 public:
     virtual void handleKey(sf::Keyboard::Key key) override;
     virtual void draw(sf::RenderTarget &target) override;
     virtual void update(float deltaTimeSeconds) override;
+    virtual void updateAnimations(float deltaTimeSeconds) override;
 };
 
 

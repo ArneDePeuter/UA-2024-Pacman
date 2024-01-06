@@ -16,8 +16,8 @@ MainMenu::MainMenu(std::shared_ptr<StateManager> stateManager)
             this->stateManager->push(std::make_shared<PlayingState>(
                     this->stateManager,
                     "./assets/levels/default.json",
-                    27,
-                    30
+                    28,
+                    31
             ));
         },
         [](){
