@@ -55,4 +55,4 @@ set(SRC
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)
-target_link_libraries(pacmanSfml sfml-system sfml-graphics sfml-window ${pacmanLogic})
+target_link_libraries(pacmanSfml sfml-system sfml-graphics sfml-window sfml-audio ${pacmanLogic})

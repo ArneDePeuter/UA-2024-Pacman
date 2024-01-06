@@ -1,6 +1,5 @@
 #include "ConsumableView.h"
 
-
 ConsumableView::ConsumableView(const std::shared_ptr<Camera> &camera, float worldX, float worldY, std::shared_ptr<sf::Texture> texture)
 : ModelView(camera, worldX, worldY) {
     this->camera->setTexture(sprite, *texture);

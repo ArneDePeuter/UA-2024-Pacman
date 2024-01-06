@@ -3,6 +3,7 @@
 #include <utility>
 #include <sstream>
 #include "../singleton/Config.h"
+#include "../singleton/Mp3.h"
 
 GameEnd::GameEnd(std::shared_ptr<StateManager> stateManager, bool victory, float score)
 : State(std::move(stateManager)), sprite() {
@@ -21,7 +22,14 @@ GameEnd::GameEnd(std::shared_ptr<StateManager> stateManager, bool victory, float
     scoreText.setOrigin(textRect.width/2,textRect.height/2);
     scoreText.setPosition(screenWidth/2, screenHeight/2);
 
-    std::shared_ptr<sf::Texture> texture = (victory) ? SFMLContainer::getInstance().getVictoryTexture():SFMLContainer::getInstance().getLossTexture();
+    std::shared_ptr<sf::Texture> texture;
+    if (victory) {
+        texture = SFMLContainer::getInstance().getVictoryTexture();
+        Mp3::getInstance().playVictory();
+    } else {
+        texture = SFMLContainer::getInstance().getLossTexture();
+        Mp3::getInstance().playLoss();
+    }
 
     sprite.setTexture(*texture);
     sf::Vector2u textureSize = (*texture).getSize();
