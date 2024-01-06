@@ -73,15 +73,17 @@ void LevelViewManager::createPathNodeView(PathNode &pathNode) {
 void LevelViewManager::createPowerDotView(PowerDot &powerDot) {
     float worldX = powerDot.getPos().getX();
     float worldY = powerDot.getPos().getY();
-    sf::Texture texture = *SFMLContainer::getInstance().getPowerDotTexture();
+    std::shared_ptr<sf::Texture> texture = SFMLContainer::getInstance().getPowerDotTexture();
     std::shared_ptr<ConsumableView> consumableView = std::make_shared<ConsumableView>(camera, worldX, worldY, texture);
+    powerDot.subscribeConsumedEvent(consumableView);
     consumableViews.push_front(consumableView);
 }
 
 void LevelViewManager::createDotView(Dot &dot) {
     float worldX = dot.getPos().getX();
     float worldY = dot.getPos().getY();
-    sf::Texture texture = *SFMLContainer::getInstance().getDotTexture();
+    std::shared_ptr<sf::Texture> texture = SFMLContainer::getInstance().getDotTexture();
     std::shared_ptr<ConsumableView> consumableView = std::make_shared<ConsumableView>(camera, worldX, worldY, texture);
+    dot.subscribeConsumedEvent(consumableView);
     consumableViews.push_front(consumableView);
 }

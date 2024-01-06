@@ -75,7 +75,7 @@ void Ghost::requestState(GhostState newState, float newDurationSeconds) {
 
     if (newState == GhostState::killed) notifyKilled();
 
-    state = newState;
+    setState(newState);
     durationSeconds = newDurationSeconds;
 }
 

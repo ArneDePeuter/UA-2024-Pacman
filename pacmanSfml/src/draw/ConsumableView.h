@@ -8,11 +8,9 @@
 class ConsumableView: public ModelView, public ConsumedListener {
 private:
     bool consumed;
-    sf::Texture texture;
     sf::Sprite sprite;
 public:
-    ConsumableView(const std::shared_ptr<Camera> &camera, float worldX, float worldY, const sf::Texture &texture);
-
+    ConsumableView(const std::shared_ptr<Camera> &camera, float worldX, float worldY, std::shared_ptr<sf::Texture> texture);
 public:
     bool onConsumed() override;
     void draw(sf::RenderTarget &target) override;
