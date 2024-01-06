@@ -10,7 +10,7 @@ UserNameInput::UserNameInput(std::shared_ptr<StateManager> stateManager, const s
     int screenWidth = config.getScreenWidth();
     int screenHeight = config.getScreenHeight();
 
-    std::shared_ptr<sf::Texture> texture = SFMLContainer::getInstance().getLeaderBoardTexture();
+    std::shared_ptr<sf::Texture> texture = SFMLContainer::getInstance().getUserNameTexture();
     sprite.setTexture(*texture);
     sf::Vector2u textureSize = texture->getSize();
     float scaleX = static_cast<float>(screenWidth) / textureSize.x;

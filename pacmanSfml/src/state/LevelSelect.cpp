@@ -18,7 +18,7 @@ LevelSelect::LevelSelect(std::shared_ptr<StateManager> stateManager)
         }
     }
 
-    std::shared_ptr<sf::Texture> texture = SFMLContainer::getInstance().getLeaderBoardTexture();
+    std::shared_ptr<sf::Texture> texture = SFMLContainer::getInstance().getLevelSelectTexture();
     sprite.setTexture(*texture);
     sf::Vector2u textureSize = texture->getSize();
     float scaleX = static_cast<float>(screenWidth) / textureSize.x;

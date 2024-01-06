@@ -20,6 +20,16 @@ void SFMLContainer::load(const std::string &assets) {
         throw SFMLOpenError(assets + "/victory.png");
     }
 
+    usernameTexture = std::make_shared<sf::Texture>();
+    if (!usernameTexture->loadFromFile(assets + "/username.png")) {
+        throw SFMLOpenError(assets + "/username.png");
+    }
+
+    levelSelectTexture = std::make_shared<sf::Texture>();
+    if (!levelSelectTexture->loadFromFile(assets + "/levelselect.png")) {
+        throw SFMLOpenError(assets + "/levelselect.png");
+    }
+
     leaderBoardTexture = std::make_shared<sf::Texture>();
     if (!leaderBoardTexture->loadFromFile(assets + "/leaderboard.png")) {
         throw SFMLOpenError(assets + "/leaderboard.png");
@@ -191,6 +201,14 @@ std::shared_ptr<sf::Texture> SFMLContainer::getLossTexture() const {
 
 std::shared_ptr<sf::Texture> SFMLContainer::getPlayTexture() const {
     return playTexture;
+}
+
+std::shared_ptr<sf::Texture> SFMLContainer::getUserNameTexture() const {
+    return usernameTexture;
+}
+
+std::shared_ptr<sf::Texture> SFMLContainer::getLevelSelectTexture() const {
+    return levelSelectTexture;
 }
 
 std::shared_ptr<std::vector<sf::Texture>> SFMLContainer::getPausedTextures() const {

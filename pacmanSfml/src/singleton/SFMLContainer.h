@@ -17,6 +17,8 @@ private:
     std::shared_ptr<sf::Texture> leaderBoardTexture;
     std::shared_ptr<sf::Texture> lossTexture;
     std::shared_ptr<sf::Texture> playTexture;
+    std::shared_ptr<sf::Texture> levelSelectTexture;
+    std::shared_ptr<sf::Texture> usernameTexture;
     ///////////////
     sf::Font pacFont;
 private:
@@ -40,6 +42,8 @@ public:
     [[nodiscard]] std::shared_ptr<sf::Texture> getLeaderBoardTexture() const;
     [[nodiscard]] std::shared_ptr<sf::Texture> getLossTexture() const;
     [[nodiscard]] std::shared_ptr<sf::Texture> getPlayTexture() const;
+    [[nodiscard]] std::shared_ptr<sf::Texture> getLevelSelectTexture() const;
+    [[nodiscard]] std::shared_ptr<sf::Texture> getUserNameTexture() const;
     [[nodiscard]] std::shared_ptr<std::vector<sf::Texture>> getPausedTextures() const;
 public:
     static std::vector<sf::Texture> loadFolder(const std::string &folder);
