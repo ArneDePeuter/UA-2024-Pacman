@@ -24,3 +24,11 @@ default player1 6086.38
 default player1 14459
 default player1 1239.01
 default player1 14421
+default player1 1237.9
+default player1 1238.81
+default player1 1239.22
+default player1 1239.43
+default player1 1237.21
+default player1 1090.35
+default player1 1234.49
+default player1 1239.15

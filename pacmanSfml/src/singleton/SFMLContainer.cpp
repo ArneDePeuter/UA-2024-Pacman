@@ -11,14 +11,18 @@ void SFMLContainer::load(const std::string &assets) {
         throw SFMLOpenError(assets + "/sprites.png");
     }
 
-    pacFont = std::make_unique<sf::Font>();
-    if (!pacFont->loadFromFile(assets + "/pacfont.ttf")) {
+    if (!pacFont.loadFromFile(assets + "/pacfont.ttf")) {
         throw SFMLOpenError(assets + "/pacfont.ttf");
     }
 
     victoryTexture = std::make_shared<sf::Texture>();
     if (!victoryTexture->loadFromFile(assets + "/victory.png")) {
         throw SFMLOpenError(assets + "/victory.png");
+    }
+
+    leaderBoardTexture = std::make_shared<sf::Texture>();
+    if (!leaderBoardTexture->loadFromFile(assets + "/leaderboard.png")) {
+        throw SFMLOpenError(assets + "/leaderboard.png");
     }
 
     lossTexture = std::make_shared<sf::Texture>();
@@ -170,11 +174,15 @@ std::vector<sf::Texture> SFMLContainer::loadFolder(const std::string &folder) {
 }
 
 sf::Text SFMLContainer::createText(const std::string &text, int size) const {
-    return {text, *pacFont, (unsigned int)size};
+    return {text, pacFont, (unsigned int)size};
 }
 
 std::shared_ptr<sf::Texture> SFMLContainer::getVictoryTexture() const {
     return victoryTexture;
+}
+
+std::shared_ptr<sf::Texture> SFMLContainer::getLeaderBoardTexture() const {
+    return leaderBoardTexture;
 }
 
 std::shared_ptr<sf::Texture> SFMLContainer::getLossTexture() const {

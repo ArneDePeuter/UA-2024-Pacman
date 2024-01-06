@@ -12,7 +12,7 @@ LeaderBoardState::LeaderBoardState(std::shared_ptr<StateManager> stateManager)
     int screenWidth = config.getScreenWidth();
     int screenHeight = config.getScreenHeight();
 
-    std::shared_ptr<sf::Texture> texture = SFMLContainer::getInstance().getLossTexture();
+    std::shared_ptr<sf::Texture> texture = SFMLContainer::getInstance().getLeaderBoardTexture();
     sprite.setTexture(*texture);
     sf::Vector2u textureSize = texture->getSize();
     float scaleX = static_cast<float>(screenWidth) / textureSize.x;
