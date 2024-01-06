@@ -4,7 +4,6 @@
 #include <utility>
 #include <sstream>
 #include <iomanip>
-#include <iostream>
 
 LeaderBoardState::LeaderBoardState(std::shared_ptr<StateManager> stateManager)
 : State(std::move(stateManager)), currentLevel(0) {
@@ -24,7 +23,17 @@ LeaderBoardState::LeaderBoardState(std::shared_ptr<StateManager> stateManager)
     if (levels.empty()) return;
 
     top5 = leaderboard.getTopN(levels[currentLevel], 5);
-    setTexts();
+
+    std::stringstream ss;
+    for (int i = 0; i < 6; ++i) {ss << std::setw(30) << " " << std::endl;}
+    text = SFMLContainer::getInstance().createText(ss.str(), 16);
+
+    text.setFillColor(sf::Color::White);
+    sf::FloatRect textBounds = text.getLocalBounds();
+    text.setOrigin(textBounds.left + textBounds.width / 2.0f, textBounds.top + textBounds.height / 2.0f);
+    text.setPosition(screenWidth / 2.0f, screenHeight/ 2.0f);
+
+    setText();
 }
 
 void LeaderBoardState::handleKey(sf::Keyboard::Key key) {
@@ -51,46 +60,26 @@ void LeaderBoardState::handleKey(sf::Keyboard::Key key) {
             return;
     }
     top5 = Leaderboard::getInstance().getTopN(levels[currentLevel], 5);
-    setTexts();
+    setText();
 }
 
-void LeaderBoardState::setTexts() {
-    Config &config = Config::getInstance();
-    int screenWidth = config.getScreenWidth();
-    int screenHeight = config.getScreenHeight();
+void LeaderBoardState::setText() {
+    int nameWidth = 15;
+    int pointWidth = 15;
 
-    int nameWidth = 10;
-    int pointWidth = 10;
-
+    std::stringstream ss;
+    ss << levels[currentLevel] << std::endl << std::endl;
     std::vector<std::string> strings = {levels[currentLevel]};
-    for (size_t i = 1; i < top5.size(); ++i) {
-        const auto& dataPoint = top5[i];
-        std::stringstream ss;
-        ss << std::fixed << std::left << std::setw(nameWidth) << dataPoint.getPlayer() << std::right << std::setw(pointWidth) << std::setprecision(2) << dataPoint.getPoints();
-        strings.push_back(ss.str());
+    for (const auto &dataPoint: top5) {
+        ss << std::fixed << std::left << std::setw(nameWidth) << dataPoint.getPlayer()
+           << std::right << std::setw(pointWidth) << std::setprecision(2) << dataPoint.getPoints()
+           << std::endl;
     }
 
-    texts = {};
-    float totalHeight = 6 * 30.0f;
-    float startY = (screenHeight - totalHeight) / 2.0f;
-    float spacing = totalHeight / 5;
-
-    int i = 0;
-    for (const std::string &string: strings) {
-        sf::Text text = SFMLContainer::getInstance().createText(string, 30);
-        text.setFillColor(sf::Color::White);
-        sf::FloatRect textBounds = text.getLocalBounds();
-        text.setOrigin(textBounds.left + textBounds.width / 2.0f, textBounds.top + textBounds.height / 2.0f);
-        text.setPosition(screenWidth / 2.0f, startY + i * spacing);
-        texts.push_back(text);
-        i++;
-    }
+    text.setString(ss.str());
 }
 
 void LeaderBoardState::draw(sf::RenderTarget &target) {
     target.draw(sprite);
-
-    for (const auto &text: texts) {
-        target.draw(text);
-    }
+    target.draw(text);
 }

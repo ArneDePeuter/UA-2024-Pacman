@@ -8,7 +8,7 @@ class LeaderBoardState: public State {
 private:
     sf::Sprite sprite;
     std::vector<LeaderBoardDataPoint> top5;
-    std::vector<sf::Text> texts;
+    sf::Text text;
     std::vector<std::string> levels;
     int currentLevel;
 public:
@@ -17,7 +17,7 @@ public:
     void handleKey(sf::Keyboard::Key key);
     void draw(sf::RenderTarget &target);
 private:
-    void setTexts();
+    void setText();
 };
 
 
