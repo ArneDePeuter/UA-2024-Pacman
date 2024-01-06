@@ -1,0 +1,11 @@
+./assets/levels/default.json player1 1086.62
+./assets/levels/default.json player1 1230.68
+./assets/levels/default.json player1 1088.11
+./assets/levels/default.json player1 1086.8
+./assets/levels/default.json player1 1234.37
+./assets/levels/default.json player1 1088.77
+./assets/levels/default.json player1 1913.26
+./assets/levels/default.json player1 14720.3
+./assets/levels/default.json player1 1078.79
+./assets/levels/default.json player1 10555.8
+./assets/levels/default.json player1 1082.89

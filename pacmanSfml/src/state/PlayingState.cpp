@@ -4,6 +4,8 @@
 #include "GameEnd.h"
 #include "../singleton/Config.h"
 #include <pacmanLogic/singleton/Leaderboard.h>
+#include "../singleton/SFMLContainer.h"
+#include <sstream>
 
 PlayingState::PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, int mapWidth, int mapHeight)
 : State(std::move(stateManager)) {
@@ -59,4 +61,18 @@ void PlayingState::update(float deltaTimeSeconds) {
 
 void PlayingState::draw(sf::RenderTarget &target) {
     levelViewManager->draw(target);
+
+    std::stringstream ss;
+    ss << std::fixed;
+    ss.precision(2);
+    ss << level->getScore();
+
+    Config &config = Config::getInstance();
+    int screenWidth = config.getScreenWidth();
+    int screenHeight = config.getScreenHeight();
+
+    sf::Text scoreText = SFMLContainer::getInstance().createText(ss.str(),30);
+    scoreText.setFillColor(sf::Color::White);
+    scoreText.setPosition(screenWidth*0.1f,screenHeight*0.1f);
+    target.draw(scoreText);
 }
