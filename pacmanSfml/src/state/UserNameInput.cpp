@@ -19,8 +19,7 @@ UserNameInput::UserNameInput(std::shared_ptr<StateManager> stateManager, const s
 
     usernameText = SFMLContainer::getInstance().createText("              ", 16);
     usernameText.setFillColor(sf::Color::White);
-    sf::FloatRect textBounds = usernameText.getLocalBounds();
-    usernameText.setOrigin(textBounds.left + textBounds.width / 2.0f, textBounds.top + textBounds.height / 2.0f);
+    usernameText.setOrigin(usernameText.getGlobalBounds().getSize() / 2.f + usernameText.getLocalBounds().getPosition());
     usernameText.setPosition(screenWidth / 2.0f, screenHeight/ 2.0f);
 }
 
@@ -35,7 +34,7 @@ void UserNameInput::handleKey(sf::Keyboard::Key key) {
                     username
             )); return;
         default:
-            if (isAlphanumeric(key)) {
+            if (isAlphanumeric(key) && username.size()<15) {
                 char character = getCharacter(key);
                 username += character;
                 usernameText.setString(username);
