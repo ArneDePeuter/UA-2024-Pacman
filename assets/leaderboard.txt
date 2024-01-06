@@ -21,3 +21,4 @@
 ./assets/levels/default.json player1 -13.9942
 ./assets/levels/default.json player1 -14.0039
 ./assets/levels/default.json player1 332.767
+./assets/levels/default.json player1 1732.04

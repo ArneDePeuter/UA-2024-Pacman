@@ -39,12 +39,24 @@ void Leaderboard::addScore(float points, const std::string &player, const std::s
 std::vector<LeaderBoardDataPoint> Leaderboard::getTopN(const std::string &level, int n) {
     std::vector<LeaderBoardDataPoint> top;
 
-    int counter = 0;
-    for (const auto &dp: leaderBoard[level]) {
-        if (counter >= n) return top;
-        top.push_back(dp);
-        counter++;
+    if (leaderBoard.find(level) == leaderBoard.end()) {
+        return top;
+    }
+
+    const std::set<LeaderBoardDataPoint>& dataPointsSet = leaderBoard[level];
+
+    auto it = dataPointsSet.rbegin();
+    for (int i = 0; i < n && it != dataPointsSet.rend(); ++i, ++it) {
+        top.push_back(*it);
     }
 
     return top;
+}
+
+std::vector<std::string> Leaderboard::getLevels() {
+    std::vector<std::string> levels;
+    for (const auto& pair: leaderBoard) {
+        levels.push_back(pair.first);
+    }
+    return levels;
 }

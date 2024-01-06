@@ -47,6 +47,11 @@ public:
      * @return
      */
     std::vector<LeaderBoardDataPoint> getTopN(const std::string &level, int n);
+    /**
+     * Get all the levels which have a leaderboard
+     * @return
+     */
+    std::vector<std::string> getLevels();
 };
 
 

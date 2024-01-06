@@ -4,6 +4,7 @@
 #include <utility>
 #include "PlayingState.h"
 #include "../singleton/Config.h"
+#include "LeaderBoardState.h"
 
 MainMenu::MainMenu(std::shared_ptr<StateManager> stateManager)
 : MenuState(std::move(stateManager)) {
@@ -20,12 +21,9 @@ MainMenu::MainMenu(std::shared_ptr<StateManager> stateManager)
                     31
             ));
         },
-        [](){
-            std::cout << "leaderboard\n";
-        },
-        [](){
-            std::cout << "options\n";
-        },
+        [this](){
+            this->stateManager->push(std::make_shared<LeaderBoardState>(this->stateManager));
+        }
     };
 
     textureVec = SFMLContainer::getInstance().getMainTextures();

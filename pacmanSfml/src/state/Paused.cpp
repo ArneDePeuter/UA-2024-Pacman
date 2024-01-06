@@ -1,5 +1,4 @@
 #include "Paused.h"
-#include <iostream>
 #include "../singleton/SFMLContainer.h"
 #include <utility>
 #include "../singleton/Config.h"
@@ -13,9 +12,6 @@ Paused::Paused(std::shared_ptr<StateManager> stateManager)
     functionVec = {
             [this](){
                 this->stateManager->pop();
-            },
-            []{
-                std::cout << "options\n" << std::endl;
             },
             [this](){
                 this->stateManager->nPop(2);
