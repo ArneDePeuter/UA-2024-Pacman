@@ -54,7 +54,7 @@ void Mp3::playLoss() {
 }
 
 void Mp3::setVolume(float volume) {
-    music.setVolume(volume);
+    music.setVolume(volume/2);
     lossSound.setVolume(volume);
     victorySound.setVolume(volume);
 }

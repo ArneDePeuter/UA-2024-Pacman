@@ -16,7 +16,7 @@ int main () {
 
     Mp3 &mp3 = Mp3::getInstance();
     mp3.load("./assets");
-    mp3.setVolume(0.5f);
+    mp3.setVolume(1.0f);
     mp3.enable();
 
     Game game(60, 60);
