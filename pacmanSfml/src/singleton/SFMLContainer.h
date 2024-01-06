@@ -12,6 +12,7 @@ private:
     std::shared_ptr<std::unordered_map<int, std::vector<sf::Texture>>> blinkyAnimations;
     ///////////////
     std::shared_ptr<std::vector<sf::Texture>> mainTextures;
+    std::shared_ptr<std::vector<sf::Texture>> pausedTextures;
     std::shared_ptr<sf::Texture> victoryTexture;
     std::shared_ptr<sf::Texture> lossTexture;
     std::shared_ptr<sf::Texture> playTexture;
@@ -37,6 +38,7 @@ public:
     [[nodiscard]] std::shared_ptr<sf::Texture> getVictoryTexture() const;
     [[nodiscard]] std::shared_ptr<sf::Texture> getLossTexture() const;
     [[nodiscard]] std::shared_ptr<sf::Texture> getPlayTexture() const;
+    [[nodiscard]] std::shared_ptr<std::vector<sf::Texture>> getPausedTextures() const;
 public:
     static std::vector<sf::Texture> loadFolder(const std::string &folder);
 private:

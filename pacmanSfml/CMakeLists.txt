@@ -50,6 +50,7 @@ set(SRC
         src/draw/ConsumableView.cpp
         src/draw/ModelView.cpp
         src/singleton/Config.cpp
+        src/state/Paused.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

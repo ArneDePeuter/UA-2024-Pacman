@@ -6,6 +6,7 @@
 #include <pacmanLogic/singleton/Leaderboard.h>
 #include "../singleton/SFMLContainer.h"
 #include <sstream>
+#include "Paused.h"
 
 PlayingState::PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, int mapWidth, int mapHeight)
 : State(std::move(stateManager)) {
@@ -48,6 +49,8 @@ void PlayingState::handleKey(sf::Keyboard::Key key) {
         case sf::Keyboard::Right:
         case sf::Keyboard::D:
             level->requestDirection(Direction::right); break;
+        case sf::Keyboard::BackSpace:
+            stateManager->push(std::make_unique<Paused>(stateManager)); break;
         default:
             return;
     }

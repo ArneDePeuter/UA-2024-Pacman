@@ -109,6 +109,7 @@ void SFMLContainer::load(const std::string &assets) {
     powerDotTexture = std::make_shared<sf::Texture>(loadTexture(8, 6));
 
     mainTextures = std::make_shared<std::vector<sf::Texture>>(loadFolder(assets + "/mainMenu"));
+    pausedTextures = std::make_shared<std::vector<sf::Texture>>(loadFolder(assets + "/paused"));
 }
 
 SFMLContainer &SFMLContainer::getInstance() {
@@ -181,4 +182,8 @@ std::shared_ptr<sf::Texture> SFMLContainer::getLossTexture() const {
 
 std::shared_ptr<sf::Texture> SFMLContainer::getPlayTexture() const {
     return playTexture;
+}
+
+std::shared_ptr<std::vector<sf::Texture>> SFMLContainer::getPausedTextures() const {
+    return pausedTextures;
 }
