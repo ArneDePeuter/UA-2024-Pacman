@@ -28,3 +28,5 @@ bebe player1 4138.05
 ./assets/levels/default.json player1 10592.5
 ./assets/levels/default.json player1 1286.4
 ./assets/levels/default.json player1 14470.8
+./assets/levels/default.json player1 14781.1
+./assets/levels/default.json hello 2074.53
