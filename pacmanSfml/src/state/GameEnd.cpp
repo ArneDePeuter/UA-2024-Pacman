@@ -16,7 +16,7 @@ GameEnd::GameEnd(std::shared_ptr<StateManager> stateManager, bool victory, float
     ss.precision(2);
     ss << score;
 
-    scoreText = SFMLContainer::getInstance().createText( ss.str(),30);
+    scoreText = SFMLContainer::getInstance().createText(ss.str(),16);
     sf::FloatRect textRect = scoreText.getLocalBounds();
     scoreText.setFillColor(sf::Color::Black);
     scoreText.setOrigin(textRect.width/2,textRect.height/2);

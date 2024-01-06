@@ -32,6 +32,10 @@ PlayingState::PlayingState(std::shared_ptr<StateManager> stateManager, const std
     float scaleX = static_cast<float>(screenWidth) / textureSize.x;
     float scaleY = static_cast<float>(screenHeight) / textureSize.y;
     sprite.setScale(scaleX, scaleY);
+
+    scoreText = SFMLContainer::getInstance().createText("", 16);
+    scoreText.setFillColor(sf::Color::White);
+    scoreText.setPosition(screenWidth*0.1f,screenHeight*0.1f);
 }
 
 void PlayingState::handleKey(sf::Keyboard::Key key) {
@@ -83,12 +87,6 @@ void PlayingState::draw(sf::RenderTarget &target) {
     ss.precision(2);
     ss << level->getScore();
 
-    Config &config = Config::getInstance();
-    int screenWidth = config.getScreenWidth();
-    int screenHeight = config.getScreenHeight();
-
-    sf::Text scoreText = SFMLContainer::getInstance().createText(ss.str(), 16);
-    scoreText.setFillColor(sf::Color::White);
-    scoreText.setPosition(screenWidth*0.1f,screenHeight*0.1f);
+    scoreText.setString(ss.str());
     target.draw(scoreText);
 }
