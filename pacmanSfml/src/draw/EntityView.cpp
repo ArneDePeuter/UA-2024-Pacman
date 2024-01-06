@@ -1,7 +1,8 @@
 #include "EntityView.h"
+#include <utility>
 
-EntityView::EntityView(const std::shared_ptr<Camera> &camera, float worldX, float worldY, Direction direction)
-: ModelView(camera, worldX, worldY), direction_(direction) {}
+EntityView::EntityView(std::shared_ptr<Camera> camera, float worldX, float worldY, Direction direction)
+: ModelView(std::move(camera), worldX, worldY), direction_(direction) {}
 
 bool EntityView::onMove(float x, float y) {
     worldX = x;

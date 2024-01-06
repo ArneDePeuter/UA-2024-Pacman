@@ -1,25 +1,26 @@
 #ifndef PACMANSFML_GHOSTVIEW_H
 #define PACMANSFML_GHOSTVIEW_H
 
-#include "View.h"
-#include <pacmanLogic/model/Ghost.h>
+#include "EntityView.h"
+#include <pacmanLogic/listener/ChangedGhostStateListener.h>
 #include "Animator.h"
 
-class GhostView: public View {
+class GhostView: public EntityView, public ChangedGhostStateListener {
 private:
-    bool updatePosition;
-    bool updateAnimation;
-    sf::Sprite sprite;
+    GhostState ghostState;
     Animator animator;
-    std::shared_ptr<Ghost> ghost;
+    sf::Sprite sprite;
 public:
-    GhostView(std::shared_ptr<Camera> camera, Animator animator, std::shared_ptr<Ghost> ghost);
+    GhostView(std::shared_ptr<Camera> camera, float worldX, float worldY, Direction direction, GhostState ghostState, Animator animator);
 public:
-    static int hash(GhostState state, Direction dir);
+    bool onChangedGhostState(GhostState state) override;
 public:
-    void update(float deltaTimeSeconds);
-    void handleEvent(SubjectEvent event) override;
+    void updateAnimation(float deltaTimeSeconds);
+public:
     void draw(sf::RenderTarget &target) override;
+public:
+    static int animHash(Direction direction, GhostState state);
 };
+
 
 #endif //PACMANSFML_GHOSTVIEW_H

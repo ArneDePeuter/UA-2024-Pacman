@@ -2,14 +2,12 @@
 #include "../singleton/SFMLContainer.h"
 #include <utility>
 
-LevelViewManager::LevelViewManager(std::shared_ptr<Camera> camera): camera(std::move(camera)), backGroundNeedUpdate(true) {}
+LevelViewManager::LevelViewManager(std::shared_ptr<Camera> camera): camera(std::move(camera)) {}
 
 void LevelViewManager::draw(sf::RenderTarget &target) {
-    if (backGroundNeedUpdate) {
-        updateBackground(target);
-        backGroundNeedUpdate = false;
+    for (const auto &pathNode: pathNodeViews) {
+        pathNode->draw(target);
     }
-    target.draw(background);
 
     for (const auto &consumableView: consumableViews) {
         if (consumableView->isConsumed()) {
@@ -26,55 +24,64 @@ void LevelViewManager::draw(sf::RenderTarget &target) {
     pacmanView->draw(target);
 }
 
-void LevelViewManager::update(float deltaTimeSeconds) {
-    pacmanView->update(deltaTimeSeconds);
+void LevelViewManager::updateAnimations(float deltaTimeSeconds) {
+    pacmanView->updateAnimation(deltaTimeSeconds);
     for (const auto &ghostView: ghostViews) {
-        ghostView->update(deltaTimeSeconds);
+        ghostView->updateAnimation(deltaTimeSeconds);
     }
-}
-
-void LevelViewManager::updateBackground(const sf::RenderTarget &windowTarget) {
-    sf::RenderTexture backgroundTarget;
-    sf::Vector2 size = windowTarget.getSize();
-    backgroundTarget.create(size.x, size.y);
-    backgroundTarget.clear(sf::Color::Black);
-
-    for (const auto &pathNodeView: pathNodeViews) {
-        pathNodeView->draw(backgroundTarget);
-    }
-
-    backgroundTexture = backgroundTarget.getTexture();
-    background.setTexture(backgroundTexture);
-    background.setScale(1, -1);
-    background.setPosition(0, (int)size.y);
 }
 
 void LevelViewManager::createPacmanView(std::shared_ptr<Pacman> pacman) {
-    pacmanView = std::make_shared<PacmanView>(camera, Animator(SFMLContainer::getInstance().getPacmanAnimations()), pacman);
-    pacman->addObserver(pacmanView);
+    float worldX = pacman->getPos().getX();
+    float worldY = pacman->getPos().getY();
+    Direction dir = pacman->getDirection();
+    Animator animator = Animator(SFMLContainer::getInstance().getPacmanAnimations());
+    pacmanView = std::make_shared<PacmanView>(camera, worldX, worldY, dir, animator);
+    pacman->subscribeMoveEvent(pacmanView);
+    pacman->subscribeChangedDirectionEvent(pacmanView);
 }
 
 void LevelViewManager::createBlinkyView(std::shared_ptr<Blinky> blinky) {
-    std::shared_ptr<GhostView> ghostView = std::make_shared<GhostView>(camera, Animator(SFMLContainer::getInstance().getBlinkyAnimations()), blinky);
-    blinky->addObserver(ghostView);
+    float worldX = blinky->getPos().getX();
+    float worldY = blinky->getPos().getY();
+    Direction dir = blinky->getDirection();
+    GhostState state = blinky->getState();
+    Animator animator = Animator(SFMLContainer::getInstance().getBlinkyAnimations());
+    std::shared_ptr<GhostView> ghostView = std::make_shared<GhostView>(camera, worldX, worldY, dir, state, animator);
+    blinky->subscribeMoveEvent(ghostView);
+    blinky->subscribeChangedDirectionEvent(ghostView);
+    blinky->subscribeChangedGhostStateEvent(ghostView);
     ghostViews.push_front(ghostView);
 }
 
 void LevelViewManager::createPathNodeView(std::shared_ptr<PathNode> pathNode) {
-    backGroundNeedUpdate = true;
-    std::shared_ptr<PathNodeView> pathNodeView = std::make_shared<PathNodeView>(camera, pathNode);
-    pathNode->addObserver(pathNodeView);
+    float worldX = pathNode->getPos().getX();
+    float worldY = pathNode->getPos().getY();
+    std::map<Direction, std::pair<float,float>> neighbours;
+    for (Direction d: allDirections()) {
+        std::shared_ptr<PathNode> neighbour = pathNode->getNeighbour(d);
+        if (neighbour == nullptr) {
+            neighbours[d] = std::make_pair(0.f, 0.f);
+        } else {
+            neighbours[d] = std::make_pair(neighbour->getPos().getX(), neighbour->getPos().getY());
+        }
+    }
+    std::shared_ptr<PathNodeView> pathNodeView = std::make_shared<PathNodeView>(camera, worldX, worldY, neighbours, pathNode->isWalkableByPacman());
     pathNodeViews.push_front(pathNodeView);
 }
 
 void LevelViewManager::createPowerDotView(std::shared_ptr<PowerDot> powerDot) {
-    std::shared_ptr<ConsumableView> consumableView = std::make_shared<ConsumableView>(camera, SFMLContainer::getInstance().getPowerDotTexture(), powerDot);
-    powerDot->addObserver(consumableView);
+    float worldX = powerDot->getPos().getX();
+    float worldY = powerDot->getPos().getY();
+    sf::Texture texture = *SFMLContainer::getInstance().getPowerDotTexture();
+    std::shared_ptr<ConsumableView> consumableView = std::make_shared<ConsumableView>(camera, worldX, worldY, texture);
     consumableViews.push_front(consumableView);
 }
 
 void LevelViewManager::createDotView(std::shared_ptr<Dot> dot) {
-    std::shared_ptr<ConsumableView> consumableView = std::make_shared<ConsumableView>(camera, SFMLContainer::getInstance().getDotTexture(), dot);
-    dot->addObserver(consumableView);
+    float worldX = dot->getPos().getX();
+    float worldY = dot->getPos().getY();
+    sf::Texture texture = *SFMLContainer::getInstance().getDotTexture();
+    std::shared_ptr<ConsumableView> consumableView = std::make_shared<ConsumableView>(camera, worldX, worldY, texture);
     consumableViews.push_front(consumableView);
 }

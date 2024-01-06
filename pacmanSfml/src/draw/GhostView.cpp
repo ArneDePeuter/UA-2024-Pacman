@@ -1,52 +1,34 @@
 #include "GhostView.h"
-#include "Camera.h"
 #include <utility>
 
-GhostView::GhostView(std::shared_ptr<Camera> camera, Animator animator, std::shared_ptr<Ghost> ghost)
-        : View(std::move(camera)), animator(std::move(animator)), sprite(), ghost(std::move(ghost)), updatePosition(true), updateAnimation(true) {}
+GhostView::GhostView(std::shared_ptr<Camera> camera, float worldX, float worldY, Direction direction, GhostState ghostState, Animator animator)
+: EntityView(std::move(camera), worldX, worldY, direction), ghostState(ghostState), animator(std::move(animator)) {}
 
-void GhostView::update(float deltaTimeSeconds) {
+bool GhostView::onChangedGhostState(GhostState state) {
+    ghostState = state;
+    return true;
+}
+
+void GhostView::updateAnimation(float deltaTimeSeconds) {
+    animator.setAnimation(animHash(direction_, ghostState));
     animator.update(deltaTimeSeconds);
 }
 
-void GhostView::handleEvent(SubjectEvent event) {
-    switch (event) {
-        case SubjectEvent::moved:
-            updatePosition = true;
-        case SubjectEvent::changedDirection:
-        case SubjectEvent::changedState:
-            updateAnimation = true;
-        default:
-            return;
-    }
-}
-
 void GhostView::draw(sf::RenderTarget &target) {
-    if (updatePosition) {
-        Pos pos = ghost->getPos();
-        std::pair<float,float> vPos = camera->getViewPos(pos.getX(), pos.getY());
-        sprite.setPosition(vPos.first, vPos.second);
-        updatePosition = false;
-    }
-    if (updateAnimation) {
-        animator.setAnimation(hash(ghost->getState(), ghost->getDirection()));
-        updateAnimation = false;
-    }
-    if (animator.isExpiredTexture()) {
-        camera->setTexture(sprite, animator.getFrame());
-    }
+    camera->setTexture(sprite, animator.getFrame());
+    camera->setPosition(sprite, worldX, worldY);
     target.draw(sprite);
 }
 
-int GhostView::hash(GhostState state, Direction dir) {
+int GhostView::animHash(Direction direction, GhostState state) {
     switch (state) {
         case GhostState::frozen:
         case GhostState::feared:
             return (int)state;
         case GhostState::scatter:
-            return hash(GhostState::chase, dir);
+            return animHash(direction, GhostState::chase);
         default:
             //shift by 3 because there are 5 directions and you need 3 bits for that
-            return (int)state<<3 | (int)dir;
+            return (int)state<<3 | (int)direction;
     }
 }

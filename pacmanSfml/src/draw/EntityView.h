@@ -9,7 +9,7 @@ class EntityView: public ModelView, public MoveListener, public ChangedDirection
 protected:
     Direction direction_;
 public:
-    EntityView(const std::shared_ptr<Camera> &camera, float worldX, float worldY, Direction direction);
+    EntityView(std::shared_ptr<Camera> camera, float worldX, float worldY, Direction direction);
 public:
     bool onMove(float x, float y) override;
     bool onChangedDirection(Direction direction) override;

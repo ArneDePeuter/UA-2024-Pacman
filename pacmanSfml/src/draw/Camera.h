@@ -15,15 +15,11 @@ private:
 public:
     Camera(float x, float y, float screenWidth, float screenHeight, int mapWidth, int mapHeight);
 public:
-    void setTexture(sf::Sprite &sprite, const sf::Texture &texture) const;
+    void setTexture(sf::Sprite &sprite, const sf::Texture &texture, int cellsHorizontal = 1, int cellsVertical = 1) const;
+    void setPosition(sf::Sprite &sprite, float worldX, float worldY) const;
 public:
     [[nodiscard]] std::pair<float,float> getViewPos(float worldX, float worldY) const;
     [[nodiscard]] std::pair<float,float> getSpriteScale(float textureWidth, float textureHeight) const;
-    [[nodiscard]] const std::pair<float, float> &getViewCellDims() const;
-    [[nodiscard]] float getScreenWidth() const;
-    [[nodiscard]] float getScreenHeight() const;
-    [[nodiscard]] float getX() const;
-    [[nodiscard]] float getY() const;
 };
 
 

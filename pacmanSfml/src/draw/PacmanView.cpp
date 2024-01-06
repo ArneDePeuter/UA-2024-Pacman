@@ -1,39 +1,21 @@
 #include "PacmanView.h"
-#include "Camera.h"
+#include "../singleton/SFMLContainer.h"
 #include <utility>
-#include <iostream>
 
-PacmanView::PacmanView(std::shared_ptr<Camera> camera, Animator animator, std::shared_ptr<Pacman> pacman)
-: View(std::move(camera)), animator(std::move(animator)), sprite(), pacman(std::move(pacman)), updatePosition(true), updateAnimation(true) {}
+PacmanView::PacmanView(std::shared_ptr<Camera> camera, float worldX, float worldY, Direction direction, Animator animator)
+: EntityView(std::move(camera), worldX, worldY, direction), animator(std::move(animator)) {}
 
-void PacmanView::update(float deltaTimeSeconds) {
+void PacmanView::updateAnimation(float deltaTimeSeconds) {
+    animator.setAnimation(animHash(direction_));
     animator.update(deltaTimeSeconds);
 }
 
-void PacmanView::handleEvent(SubjectEvent event) {
-    switch (event) {
-        case SubjectEvent::moved:
-            updatePosition = true;
-        case SubjectEvent::changedDirection:
-            updateAnimation = true;
-        default:
-            return;
-    }
+void PacmanView::draw(sf::RenderTarget &target) {
+    camera->setTexture(sprite, animator.getFrame());
+    camera->setPosition(sprite, worldX, worldY);
+    target.draw(sprite);
 }
 
-void PacmanView::draw(sf::RenderTarget &target) {
-    if (updatePosition) {
-        Pos pos = pacman->getPos();
-        std::pair<float,float> vPos = camera->getViewPos(pos.getX(), pos.getY());
-        sprite.setPosition(vPos.first, vPos.second);
-        updatePosition = false;
-    }
-    if (updateAnimation) {
-        animator.setAnimation((int)pacman->getDirection());
-        updateAnimation = false;
-    }
-    if (animator.isExpiredTexture()) {
-        camera->setTexture(sprite, animator.getFrame());
-    }
-    target.draw(sprite);
+int PacmanView::animHash(Direction direction) {
+    return (int)direction;
 }

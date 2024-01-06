@@ -1,24 +1,22 @@
 #ifndef PACMANSFML_PACMANVIEW_H
 #define PACMANSFML_PACMANVIEW_H
 
-#include "View.h"
-#include <pacmanLogic/model/Pacman.h>
-#include <memory>
+#include "EntityView.h"
 #include "Animator.h"
 
-class PacmanView: public View {
+class PacmanView: public EntityView {
 private:
-    bool updatePosition;
-    bool updateAnimation;
-    sf::Sprite sprite;
     Animator animator;
-    std::shared_ptr<Pacman> pacman;
+    sf::Sprite sprite;
 public:
-    PacmanView(std::shared_ptr<Camera> camera, Animator animator, std::shared_ptr<Pacman> pacman);
+    PacmanView(std::shared_ptr<Camera> camera, float worldX, float worldY, Direction direction, Animator animator);
 public:
-    void update(float deltaTimeSeconds);
-    void handleEvent(SubjectEvent event) override;
+    void updateAnimation(float deltaTimeSeconds);
+public:
     void draw(sf::RenderTarget &target) override;
+public:
+    static int animHash(Direction direction);
 };
+
 
 #endif //PACMANSFML_PACMANVIEW_H

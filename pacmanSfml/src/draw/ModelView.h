@@ -3,15 +3,14 @@
 
 #include <SFML/Graphics.hpp>
 #include "Camera.h"
+#include "DrawAble.h"
 
-class ModelView {
+class ModelView: public DrawAble {
 protected:
     std::shared_ptr<Camera> camera;
     float worldX, worldY;
 public:
-    ModelView(const std::shared_ptr<Camera> &camera, float worldX, float worldY);
-public:
-    virtual void draw(sf::RenderTarget &target)=0;
+    ModelView(std::shared_ptr<Camera> camera, float worldX, float worldY);
 };
 
 

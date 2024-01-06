@@ -1,16 +1,16 @@
 #ifndef PACMANSFML_PATHNODEVIEW_H
 #define PACMANSFML_PATHNODEVIEW_H
 
-#include "View.h"
+#include "ModelView.h"
 #include <pacmanLogic/model/PathNode.h>
 
-class PathNodeView: public View {
-private:
-    std::shared_ptr<PathNode> pathNode;
+class PathNodeView: public ModelView {
 public:
-    PathNodeView(std::shared_ptr<Camera> camera, std::shared_ptr<PathNode> pathNode);
+    sf::Texture texture;
+    sf::Sprite sprite;
 public:
-    void handleEvent(SubjectEvent event) override;
+    PathNodeView(const std::shared_ptr<Camera> &camera, float worldX, float worldY, const std::map<Direction, std::pair<float, float>> &neighbours, bool walkAbleByPacman);
+public:
     void draw(sf::RenderTarget &target) override;
 };
 

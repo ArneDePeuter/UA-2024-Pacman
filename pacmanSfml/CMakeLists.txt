@@ -29,7 +29,6 @@ set(SRC
         src/draw/DrawAble.cpp
         src/Game.cpp
         src/singleton/SFMLContainer.cpp
-        src/draw/View.cpp
         src/draw/PathNodeView.cpp
         src/draw/GhostView.cpp
         src/draw/ConsumableView.cpp
@@ -41,12 +40,15 @@ set(SRC
         src/state/StateManager.cpp
         src/state/PlayingState.cpp
         src/state/GameEnd.cpp
-        src/draw2/ModelView.cpp
-        src/draw2/PacmanView.cpp
-        src/draw2/EntityView.cpp
-        src/draw2/Camera.cpp
-        src/draw2/Animator.cpp
-        src/draw2/GhostView.cpp
+        src/draw/ModelView.cpp
+        src/draw/PacmanView.cpp
+        src/draw/EntityView.cpp
+        src/draw/Camera.cpp
+        src/draw/Animator.cpp
+        src/draw/GhostView.cpp
+        src/draw/PathNodeView.cpp
+        src/draw/ConsumableView.cpp
+        src/draw/ModelView.cpp
 )
 
 add_executable(pacmanSfml ${SRC} main.cpp)

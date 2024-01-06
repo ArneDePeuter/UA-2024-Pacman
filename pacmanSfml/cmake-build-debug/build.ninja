@@ -105,13 +105,6 @@ build CMakeFiles/pacmanSfml.dir/src/singleton/SFMLContainer.cpp.o: CXX_COMPILER_
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/singleton
 
-build CMakeFiles/pacmanSfml.dir/src/draw/View.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/draw/View.cpp || cmake_object_order_depends_target_pacmanSfml
-  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/draw/View.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/installed/include/pacmanLogic -isystem /usr/local/include
-  OBJECT_DIR = CMakeFiles/pacmanSfml.dir
-  OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/draw
-
 build CMakeFiles/pacmanSfml.dir/src/draw/PathNodeView.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/draw/PathNodeView.cpp || cmake_object_order_depends_target_pacmanSfml
   DEP_FILE = CMakeFiles/pacmanSfml.dir/src/draw/PathNodeView.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
@@ -182,47 +175,19 @@ build CMakeFiles/pacmanSfml.dir/src/state/GameEnd.cpp.o: CXX_COMPILER__pacmanSfm
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
   OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/state
 
-build CMakeFiles/pacmanSfml.dir/src/draw2/ModelView.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/draw2/ModelView.cpp || cmake_object_order_depends_target_pacmanSfml
-  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/draw2/ModelView.cpp.o.d
+build CMakeFiles/pacmanSfml.dir/src/draw/ModelView.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/draw/ModelView.cpp || cmake_object_order_depends_target_pacmanSfml
+  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/draw/ModelView.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
   INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/installed/include/pacmanLogic -isystem /usr/local/include
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
-  OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/draw2
+  OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/draw
 
-build CMakeFiles/pacmanSfml.dir/src/draw2/PacmanView.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/draw2/PacmanView.cpp || cmake_object_order_depends_target_pacmanSfml
-  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/draw2/PacmanView.cpp.o.d
+build CMakeFiles/pacmanSfml.dir/src/draw/EntityView.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/draw/EntityView.cpp || cmake_object_order_depends_target_pacmanSfml
+  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/draw/EntityView.cpp.o.d
   FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
   INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/installed/include/pacmanLogic -isystem /usr/local/include
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
-  OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/draw2
-
-build CMakeFiles/pacmanSfml.dir/src/draw2/EntityView.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/draw2/EntityView.cpp || cmake_object_order_depends_target_pacmanSfml
-  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/draw2/EntityView.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/installed/include/pacmanLogic -isystem /usr/local/include
-  OBJECT_DIR = CMakeFiles/pacmanSfml.dir
-  OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/draw2
-
-build CMakeFiles/pacmanSfml.dir/src/draw2/Camera.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/draw2/Camera.cpp || cmake_object_order_depends_target_pacmanSfml
-  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/draw2/Camera.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/installed/include/pacmanLogic -isystem /usr/local/include
-  OBJECT_DIR = CMakeFiles/pacmanSfml.dir
-  OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/draw2
-
-build CMakeFiles/pacmanSfml.dir/src/draw2/Animator.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/draw2/Animator.cpp || cmake_object_order_depends_target_pacmanSfml
-  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/draw2/Animator.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/installed/include/pacmanLogic -isystem /usr/local/include
-  OBJECT_DIR = CMakeFiles/pacmanSfml.dir
-  OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/draw2
-
-build CMakeFiles/pacmanSfml.dir/src/draw2/GhostView.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/src/draw2/GhostView.cpp || cmake_object_order_depends_target_pacmanSfml
-  DEP_FILE = CMakeFiles/pacmanSfml.dir/src/draw2/GhostView.cpp.o.d
-  FLAGS = -g -std=gnu++17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -fcolor-diagnostics
-  INCLUDES = -I/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-debug/installed/include/pacmanLogic -isystem /usr/local/include
-  OBJECT_DIR = CMakeFiles/pacmanSfml.dir
-  OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/draw2
+  OBJECT_FILE_DIR = CMakeFiles/pacmanSfml.dir/src/draw
 
 build CMakeFiles/pacmanSfml.dir/main.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_Debug /Users/arne/CLionProjects/pacman4/pacmanSfml/main.cpp || cmake_object_order_depends_target_pacmanSfml
   DEP_FILE = CMakeFiles/pacmanSfml.dir/main.cpp.o.d
@@ -239,7 +204,7 @@ build CMakeFiles/pacmanSfml.dir/main.cpp.o: CXX_COMPILER__pacmanSfml_unscanned_D
 #############################################
 # Link the executable pacmanSfml
 
-build pacmanSfml: CXX_EXECUTABLE_LINKER__pacmanSfml_Debug CMakeFiles/pacmanSfml.dir/src/Game.cpp.o CMakeFiles/pacmanSfml.dir/src/Stopwatch.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/PacmanView.cpp.o CMakeFiles/pacmanSfml.dir/src/singleton/Mp3.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/Camera.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/LevelViewManager.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/DrawAble.cpp.o CMakeFiles/pacmanSfml.dir/src/singleton/SFMLContainer.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/View.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/PathNodeView.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/GhostView.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/ConsumableView.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/Animator.cpp.o CMakeFiles/pacmanSfml.dir/src/state/State.cpp.o CMakeFiles/pacmanSfml.dir/src/state/MenuState.cpp.o CMakeFiles/pacmanSfml.dir/src/state/MainMenu.cpp.o CMakeFiles/pacmanSfml.dir/src/state/StateManager.cpp.o CMakeFiles/pacmanSfml.dir/src/state/PlayingState.cpp.o CMakeFiles/pacmanSfml.dir/src/state/GameEnd.cpp.o CMakeFiles/pacmanSfml.dir/src/draw2/ModelView.cpp.o CMakeFiles/pacmanSfml.dir/src/draw2/PacmanView.cpp.o CMakeFiles/pacmanSfml.dir/src/draw2/EntityView.cpp.o CMakeFiles/pacmanSfml.dir/src/draw2/Camera.cpp.o CMakeFiles/pacmanSfml.dir/src/draw2/Animator.cpp.o CMakeFiles/pacmanSfml.dir/src/draw2/GhostView.cpp.o CMakeFiles/pacmanSfml.dir/main.cpp.o | /usr/local/lib/libsfml-graphics.2.6.1.dylib /usr/local/lib/libsfml-window.2.6.1.dylib /usr/local/lib/libpacmanLogic.dylib /usr/local/lib/libsfml-system.2.6.1.dylib
+build pacmanSfml: CXX_EXECUTABLE_LINKER__pacmanSfml_Debug CMakeFiles/pacmanSfml.dir/src/Game.cpp.o CMakeFiles/pacmanSfml.dir/src/Stopwatch.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/PacmanView.cpp.o CMakeFiles/pacmanSfml.dir/src/singleton/Mp3.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/Camera.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/LevelViewManager.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/DrawAble.cpp.o CMakeFiles/pacmanSfml.dir/src/singleton/SFMLContainer.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/PathNodeView.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/GhostView.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/ConsumableView.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/Animator.cpp.o CMakeFiles/pacmanSfml.dir/src/state/State.cpp.o CMakeFiles/pacmanSfml.dir/src/state/MenuState.cpp.o CMakeFiles/pacmanSfml.dir/src/state/MainMenu.cpp.o CMakeFiles/pacmanSfml.dir/src/state/StateManager.cpp.o CMakeFiles/pacmanSfml.dir/src/state/PlayingState.cpp.o CMakeFiles/pacmanSfml.dir/src/state/GameEnd.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/ModelView.cpp.o CMakeFiles/pacmanSfml.dir/src/draw/EntityView.cpp.o CMakeFiles/pacmanSfml.dir/main.cpp.o | /usr/local/lib/libsfml-graphics.2.6.1.dylib /usr/local/lib/libsfml-window.2.6.1.dylib /usr/local/lib/libpacmanLogic.dylib /usr/local/lib/libsfml-system.2.6.1.dylib
   FLAGS = -g -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6
   LINK_LIBRARIES = -Wl,-rpath,/usr/local/lib  /usr/local/lib/libsfml-graphics.2.6.1.dylib  /usr/local/lib/libsfml-window.2.6.1.dylib  /usr/local/lib/libpacmanLogic.dylib  /usr/local/lib/libsfml-system.2.6.1.dylib
   OBJECT_DIR = CMakeFiles/pacmanSfml.dir
