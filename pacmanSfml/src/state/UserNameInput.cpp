@@ -34,8 +34,13 @@ void UserNameInput::handleKey(sf::Keyboard::Key key) {
                     username
             )); return;
         default:
-            if (isAlphanumeric(key) && username.size()<15) {
-                char character = getCharacter(key);
+            if (isAlphanumeric(key) || key == sf::Keyboard::Space && username.size()<15) {
+                char character;
+                if (key == sf::Keyboard::Space) {
+                    character = ' ';
+                } else {
+                    character = getCharacter(key);
+                }
                 username += character;
                 usernameText.setString(username);
             } else if (key == sf::Keyboard::BackSpace && !username.empty()) {

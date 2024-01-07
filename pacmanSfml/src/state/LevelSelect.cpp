@@ -52,10 +52,9 @@ void LevelSelect::handleKey(sf::Keyboard::Key key) {
             }
             fileText.setString(filenames[currentFile]);
             break;
-        case sf::Keyboard::BackSpace:
+        case sf::Keyboard::Escape:
             stateManager->pop(); return;
         case sf::Keyboard::Enter:
-        case sf::Keyboard::Space:
             stateManager->push(std::make_shared<UserNameInput>(
                     this->stateManager,
                     paths[currentFile]

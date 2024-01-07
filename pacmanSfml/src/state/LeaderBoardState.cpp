@@ -53,7 +53,7 @@ void LeaderBoardState::handleKey(sf::Keyboard::Key key) {
                 currentLevel = 0;
             }
             break;
-        case sf::Keyboard::BackSpace:
+        case sf::Keyboard::Escape:
             stateManager->pop(); return;
         default:
             return;

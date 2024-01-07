@@ -67,7 +67,7 @@ void PlayingState::handleKey(sf::Keyboard::Key key) {
         case sf::Keyboard::Right:
         case sf::Keyboard::D:
             level->requestDirection(Direction::right); break;
-        case sf::Keyboard::BackSpace:
+        case sf::Keyboard::Escape:
             stateManager->push(std::make_unique<Paused>(stateManager)); break;
         default:
             return;
