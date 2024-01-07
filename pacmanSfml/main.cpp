@@ -16,7 +16,7 @@ int main () {
     SFMLContainer::getInstance().load(config.getAssetsFolder());
 
     Mp3 &mp3 = Mp3::getInstance();
-    mp3.load(config.getAssetsFolder());
+    mp3.load(config.getAssetsFolder() + "/sounds");
     mp3.setVolume(1.0f);
     mp3.enable();
 

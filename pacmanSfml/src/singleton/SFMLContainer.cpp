@@ -16,33 +16,33 @@ void SFMLContainer::load(const std::string &assets) {
     }
 
     victoryTexture = std::make_shared<sf::Texture>();
-    if (!victoryTexture->loadFromFile(assets + "/victory.png")) {
-        throw SFMLOpenError(assets + "/victory.png");
+    if (!victoryTexture->loadFromFile(assets + "/ui/victory.png")) {
+        throw SFMLOpenError(assets + "/ui/victory.png");
     }
 
     usernameTexture = std::make_shared<sf::Texture>();
-    if (!usernameTexture->loadFromFile(assets + "/username.png")) {
-        throw SFMLOpenError(assets + "/username.png");
+    if (!usernameTexture->loadFromFile(assets + "/ui/username.png")) {
+        throw SFMLOpenError(assets + "/ui/username.png");
     }
 
     levelSelectTexture = std::make_shared<sf::Texture>();
-    if (!levelSelectTexture->loadFromFile(assets + "/levelselect.png")) {
-        throw SFMLOpenError(assets + "/levelselect.png");
+    if (!levelSelectTexture->loadFromFile(assets + "/ui/levelselect.png")) {
+        throw SFMLOpenError(assets + "/ui/levelselect.png");
     }
 
     leaderBoardTexture = std::make_shared<sf::Texture>();
-    if (!leaderBoardTexture->loadFromFile(assets + "/leaderboard.png")) {
-        throw SFMLOpenError(assets + "/leaderboard.png");
+    if (!leaderBoardTexture->loadFromFile(assets + "/ui/leaderboard.png")) {
+        throw SFMLOpenError(assets + "/ui/leaderboard.png");
     }
 
     lossTexture = std::make_shared<sf::Texture>();
-    if (!lossTexture->loadFromFile(assets + "/loss.png")) {
-        throw SFMLOpenError(assets + "/loss.png");
+    if (!lossTexture->loadFromFile(assets + "/ui/loss.png")) {
+        throw SFMLOpenError(assets + "/ui/loss.png");
     }
 
     playTexture = std::make_shared<sf::Texture>();
-    if (!playTexture->loadFromFile(assets + "/play.png")) {
-        throw SFMLOpenError(assets + "/play.png");
+    if (!playTexture->loadFromFile(assets + "/ui/play.png")) {
+        throw SFMLOpenError(assets + "/ui/play.png");
     }
 
     int pacRow = 17;
@@ -123,8 +123,8 @@ void SFMLContainer::load(const std::string &assets) {
     dotTexture = std::make_shared<sf::Texture>(loadTexture(8, 5));
     powerDotTexture = std::make_shared<sf::Texture>(loadTexture(8, 6));
 
-    mainTextures = std::make_shared<std::vector<sf::Texture>>(loadFolder(assets + "/mainMenu"));
-    pausedTextures = std::make_shared<std::vector<sf::Texture>>(loadFolder(assets + "/paused"));
+    mainTextures = std::make_shared<std::vector<sf::Texture>>(loadFolder(assets + "/ui/mainMenu"));
+    pausedTextures = std::make_shared<std::vector<sf::Texture>>(loadFolder(assets + "/ui/paused"));
 }
 
 SFMLContainer &SFMLContainer::getInstance() {
