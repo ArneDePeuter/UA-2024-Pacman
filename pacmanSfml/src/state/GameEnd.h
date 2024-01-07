@@ -8,7 +8,7 @@ private:
     sf::Text scoreText;
     sf::Sprite sprite;
 public:
-    GameEnd(std::shared_ptr<StateManager> stateManager, bool victory, float score);
+    GameEnd(std::shared_ptr<StateManager> stateManager, float score);
 public:
     void handleKey(sf::Keyboard::Key key) override;
     void draw(sf::RenderTarget &target) override;

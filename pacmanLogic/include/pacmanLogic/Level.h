@@ -23,7 +23,6 @@ private:
     std::shared_ptr<Score> score;
     int lives;
     bool gameOver;
-    bool gameWon;
 public:
     Level(const std::string &levelName, std::shared_ptr<Pacman> pacman, std::forward_list<std::shared_ptr<Ghost>> ghosts, Map map, std::shared_ptr<Score> score, int lives, std::shared_ptr<ViewFactory> viewFactory);
 public:
@@ -56,10 +55,10 @@ public:
      */
     [[nodiscard]] bool isGameOver() const;
     /**
-     * True if the game is won
+     * Get the amount of lives left
      * @return
      */
-    [[nodiscard]] bool isGameWon() const;
+    [[nodiscard]] int getLives() const;
     /**
      * Get the levelName
      * @return

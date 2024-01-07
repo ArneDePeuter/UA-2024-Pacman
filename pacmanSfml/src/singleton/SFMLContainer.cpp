@@ -15,11 +15,6 @@ void SFMLContainer::load(const std::string &assets) {
         throw SFMLOpenError(assets + "/pacfont.ttf");
     }
 
-    victoryTexture = std::make_shared<sf::Texture>();
-    if (!victoryTexture->loadFromFile(assets + "/ui/victory.png")) {
-        throw SFMLOpenError(assets + "/ui/victory.png");
-    }
-
     usernameTexture = std::make_shared<sf::Texture>();
     if (!usernameTexture->loadFromFile(assets + "/ui/username.png")) {
         throw SFMLOpenError(assets + "/ui/username.png");
@@ -35,9 +30,9 @@ void SFMLContainer::load(const std::string &assets) {
         throw SFMLOpenError(assets + "/ui/leaderboard.png");
     }
 
-    lossTexture = std::make_shared<sf::Texture>();
-    if (!lossTexture->loadFromFile(assets + "/ui/loss.png")) {
-        throw SFMLOpenError(assets + "/ui/loss.png");
+    gameEndTexture = std::make_shared<sf::Texture>();
+    if (!gameEndTexture->loadFromFile(assets + "/ui/end.png")) {
+        throw SFMLOpenError(assets + "/ui/end.png");
     }
 
     playTexture = std::make_shared<sf::Texture>();
@@ -187,16 +182,12 @@ sf::Text SFMLContainer::createText(const std::string &text, int size) const {
     return {text, pacFont, (unsigned int)size};
 }
 
-std::shared_ptr<sf::Texture> SFMLContainer::getVictoryTexture() const {
-    return victoryTexture;
-}
-
 std::shared_ptr<sf::Texture> SFMLContainer::getLeaderBoardTexture() const {
     return leaderBoardTexture;
 }
 
-std::shared_ptr<sf::Texture> SFMLContainer::getLossTexture() const {
-    return lossTexture;
+std::shared_ptr<sf::Texture> SFMLContainer::getGameEndTexture() const {
+    return gameEndTexture;
 }
 
 std::shared_ptr<sf::Texture> SFMLContainer::getPlayTexture() const {

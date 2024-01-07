@@ -5,7 +5,7 @@
 #include "../singleton/Config.h"
 #include "../singleton/Mp3.h"
 
-GameEnd::GameEnd(std::shared_ptr<StateManager> stateManager, bool victory, float score)
+GameEnd::GameEnd(std::shared_ptr<StateManager> stateManager, float score)
 : State(std::move(stateManager)), sprite() {
     Config &config = Config::getInstance();
     int screenWidth = config.getScreenWidth();
@@ -23,13 +23,8 @@ GameEnd::GameEnd(std::shared_ptr<StateManager> stateManager, bool victory, float
     scoreText.setPosition(screenWidth/2, screenHeight/2);
 
     std::shared_ptr<sf::Texture> texture;
-    if (victory) {
-        texture = SFMLContainer::getInstance().getVictoryTexture();
-        Mp3::getInstance().playVictory();
-    } else {
-        texture = SFMLContainer::getInstance().getLossTexture();
-        Mp3::getInstance().playLoss();
-    }
+    texture = SFMLContainer::getInstance().getGameEndTexture();
+    Mp3::getInstance().playLoss();
 
     sprite.setTexture(*texture);
     sf::Vector2u textureSize = (*texture).getSize();

@@ -76,10 +76,9 @@ void PlayingState::handleKey(sf::Keyboard::Key key) {
 
 void PlayingState::update(float deltaTimeSeconds) {
     level->tick(deltaTimeSeconds);
-    if (level->isGameOver() || level->isGameWon()) {
+    if (level->isGameOver()) {
         stateManager->push(std::make_shared<GameEnd>(
                 stateManager,
-                level->isGameWon(),
                 level->getScore()
         ));
         Leaderboard::getInstance().addScore(level->getScore(), player, level->getLevelName());

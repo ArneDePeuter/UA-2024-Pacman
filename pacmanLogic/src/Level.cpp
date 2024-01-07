@@ -2,7 +2,7 @@
 #include <utility>
 
 Level::Level(const std::string &levelName, std::shared_ptr<Pacman> pacman, std::forward_list<std::shared_ptr<Ghost>> ghosts, Map map, std::shared_ptr<Score> score, int lives, std::shared_ptr<ViewFactory> viewFactory)
-: levelName(levelName), pacman(std::move(pacman)), ghosts(std::move(ghosts)), map(std::move(map)), score(std::move(score)), gameOver(false), gameWon(false), lives(lives), viewFactory(std::move(viewFactory)) {}
+: levelName(levelName), pacman(std::move(pacman)), ghosts(std::move(ghosts)), map(std::move(map)), score(std::move(score)), gameOver(false), lives(lives), viewFactory(std::move(viewFactory)) {}
 
 void Level::requestDirection(Direction direction) {
     pacman->requestDirection(direction);
@@ -74,8 +74,8 @@ bool Level::isGameOver() const {
     return gameOver;
 }
 
-bool Level::isGameWon() const {
-    return gameWon;
+int Level::getLives() const {
+    return lives;
 }
 
 void Level::applyGlobalGhostEffect(GhostState state, float duration) {

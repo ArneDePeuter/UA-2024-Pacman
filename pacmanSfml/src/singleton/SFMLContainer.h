@@ -13,9 +13,8 @@ private:
     ///////////////
     std::shared_ptr<std::vector<sf::Texture>> mainTextures;
     std::shared_ptr<std::vector<sf::Texture>> pausedTextures;
-    std::shared_ptr<sf::Texture> victoryTexture;
+    std::shared_ptr<sf::Texture> gameEndTexture;
     std::shared_ptr<sf::Texture> leaderBoardTexture;
-    std::shared_ptr<sf::Texture> lossTexture;
     std::shared_ptr<sf::Texture> playTexture;
     std::shared_ptr<sf::Texture> levelSelectTexture;
     std::shared_ptr<sf::Texture> usernameTexture;
@@ -38,9 +37,8 @@ public:
     [[nodiscard]] std::shared_ptr<sf::Texture> getPowerDotTexture() const;
     [[nodiscard]] std::shared_ptr<std::vector<sf::Texture>> getMainTextures() const;
     [[nodiscard]] sf::Text createText(const std::string &text, int size) const;
-    [[nodiscard]] std::shared_ptr<sf::Texture> getVictoryTexture() const;
     [[nodiscard]] std::shared_ptr<sf::Texture> getLeaderBoardTexture() const;
-    [[nodiscard]] std::shared_ptr<sf::Texture> getLossTexture() const;
+    [[nodiscard]] std::shared_ptr<sf::Texture> getGameEndTexture() const;
     [[nodiscard]] std::shared_ptr<sf::Texture> getPlayTexture() const;
     [[nodiscard]] std::shared_ptr<sf::Texture> getLevelSelectTexture() const;
     [[nodiscard]] std::shared_ptr<sf::Texture> getUserNameTexture() const;
