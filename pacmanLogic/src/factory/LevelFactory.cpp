@@ -42,7 +42,7 @@ Level LevelFactory::fromJson(const std::string &filename, std::shared_ptr<ViewFa
     }
     std::filesystem::path pathObj(filename);
 
-    return {pathObj.stem().string(), pacman, ghosts, map, score, std::move(viewFactory)};
+    return {pathObj.stem().string(), pacman, ghosts, map, score, jsonContent["lives"], std::move(viewFactory)};
 }
 
 Map LevelFactory::createMap(const std::vector<std::vector<std::string>> &mapVec, std::shared_ptr<ViewFactory> viewFactory, std::shared_ptr<Score> score) {
