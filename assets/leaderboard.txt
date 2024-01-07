@@ -10,3 +10,4 @@ default FDJAKLF 5141.15
 level2 FDAF 4606.96
 level2  1416.67
 level2  1418.71
+level2  2293.84

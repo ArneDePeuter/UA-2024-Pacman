@@ -50,6 +50,10 @@ PlayingState::PlayingState(std::shared_ptr<StateManager> stateManager, const std
     scoreText = SFMLContainer::getInstance().createText("", 16);
     scoreText.setFillColor(sf::Color::White);
     scoreText.setPosition(screenWidth*0.1f,screenHeight*0.1f);
+
+    livesText = SFMLContainer::getInstance().createText(std::to_string(level->getLives()), 16);
+    livesText.setFillColor(sf::Color::White);
+    livesText.setPosition(screenWidth*0.1f,screenHeight*0.3f);
 }
 
 void PlayingState::handleKey(sf::Keyboard::Key key) {
@@ -101,5 +105,10 @@ void PlayingState::draw(sf::RenderTarget &target) {
     ss << level->getScore();
 
     scoreText.setString(ss.str());
+    std::string livesString = std::to_string(level->getLives());
+    if (livesText.getString() != livesString) {
+        livesText.setString(livesString);
+    }
     target.draw(scoreText);
+    target.draw(livesText);
 }

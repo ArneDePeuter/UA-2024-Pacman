@@ -12,6 +12,7 @@ private:
     std::shared_ptr<LevelViewManager> levelViewManager;
     sf::Sprite sprite;
     sf::Text scoreText;
+    sf::Text livesText;
     std::string player;
 public:
     PlayingState(std::shared_ptr<StateManager> stateManager, const std::string &levelFile, const std::string &player);
