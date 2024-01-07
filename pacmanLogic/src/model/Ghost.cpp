@@ -3,9 +3,7 @@
 #include <utility>
 
 Ghost::Ghost(std::shared_ptr<PathNode> startNode, float speed, std::shared_ptr<PathNode> respawn, GhostState state, float durationSeconds)
-: Entity(std::move(startNode), speed), respawn(std::move(respawn)), state(state), durationSeconds(durationSeconds), counterSeconds(0) {
-    spawnNode = lastNode;
-}
+: Entity(std::move(startNode), speed), respawn(std::move(respawn)), state(state), durationSeconds(durationSeconds), counterSeconds(0), fearFactor(1) {}
 
 void Ghost::updateDirection() {
     if (path.empty()) {
@@ -60,6 +58,8 @@ void Ghost::updateState(float deltaTimeSeconds) {
                 setState(GhostState::scatter);
                 durationSeconds = 5;
                 break;
+            case GhostState::feared:
+                speed /= 0.8;
             default:
                 setState(GhostState::chase);
                 durationSeconds = 5;
@@ -76,6 +76,10 @@ void Ghost::requestState(GhostState newState, float newDurationSeconds) {
     if (newState == GhostState::killed) notifyKilled();
 
     setState(newState);
+    if (state == GhostState::feared) {
+        speed *= 0.8;
+        newDurationSeconds *= fearFactor;
+    }
     durationSeconds = newDurationSeconds;
     counterSeconds = 0;
     updatePath();
@@ -114,4 +118,18 @@ void Ghost::setState(GhostState newState) {
         state = newState;
         notifyChangedGhostState();
     }
+}
+
+void Ghost::increaseDifficulty() {
+    speed *= 1.1;
+    fearFactor *= 0.9;
+}
+
+void Ghost::restart() {
+    Entity::restart();
+    if (state == GhostState::feared) {
+        speed /= 0.8;
+    }
+    state = GhostState::chase;
+    notifyChangedGhostState();
 }

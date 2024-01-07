@@ -18,12 +18,14 @@ private:
     std::shared_ptr<Pacman> pacman;
     std::forward_list<std::shared_ptr<Ghost>> ghosts;
     std::shared_ptr<ViewFactory> viewFactory;
+    std::forward_list<std::shared_ptr<Consumable>> consumed;
     Map map;
     std::shared_ptr<Score> score;
+    int lives;
     bool gameOver;
     bool gameWon;
 public:
-    Level(const std::string &levelName, std::shared_ptr<Pacman> pacman, std::forward_list<std::shared_ptr<Ghost>> ghosts, Map map, std::shared_ptr<Score> score, std::shared_ptr<ViewFactory> viewFactory);
+    Level(const std::string &levelName, std::shared_ptr<Pacman> pacman, std::forward_list<std::shared_ptr<Ghost>> ghosts, Map map, std::shared_ptr<Score> score, int lives, std::shared_ptr<ViewFactory> viewFactory);
 public:
     /**
      * Request a direction for the pacmanLogic

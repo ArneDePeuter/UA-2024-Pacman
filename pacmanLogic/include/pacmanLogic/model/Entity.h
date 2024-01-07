@@ -11,6 +11,7 @@
 class Entity: public Model {
 protected:
     std::shared_ptr<PathNode> lastNode;
+    std::shared_ptr<PathNode> spawnNode;
     float speed;
     Direction direction;
 private:
@@ -61,6 +62,10 @@ public:
      * Update the direction depending on the current target node
      */
      virtual void updateDirection() = 0;
+     /**
+      * Restart the entity, teleport it to its spawn
+      */
+     virtual void restart();
 protected:
     /**
      * Move an entity towards it targetNode by a given distance.

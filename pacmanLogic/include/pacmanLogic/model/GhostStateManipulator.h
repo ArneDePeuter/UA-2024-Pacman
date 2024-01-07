@@ -8,7 +8,7 @@ class GhostStateManipulator: public EffectConsumable {
 private:
     GhostState state;
 public:
-    GhostStateManipulator(const Pos &pos, float value, float duration, GhostState state);
+    GhostStateManipulator(DerivedType derivedType, const Pos &pos, float value, float duration, GhostState state);
 public:
     void applyEffect(Level &level) override;
 };

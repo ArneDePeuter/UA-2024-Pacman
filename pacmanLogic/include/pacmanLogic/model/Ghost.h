@@ -12,8 +12,8 @@ private:
     GhostState state;
     float durationSeconds;
     float counterSeconds;
+    float fearFactor;
 
-    std::shared_ptr<PathNode> spawnNode;
     std::shared_ptr<PathNode> respawn;
     std::forward_list<std::shared_ptr<PathNode>> path;
 private:
@@ -59,6 +59,14 @@ public:
      * @param durationSeconds
      */
     void requestState(GhostState newState, float newDurationSeconds);
+    /**
+     * Increase the difficulty for this ghost
+     */
+    void increaseDifficulty();
+    /**
+     * Restart the ghost, reset its state
+     */
+    void restart() override;
 public:
     /**
      * true if pacman can eat the ghost

@@ -8,6 +8,21 @@
       "type": "blinky",
       "pos": [1,1],
       "speed": 7.5
+    },
+    {
+      "type": "blinky",
+      "pos": [26,1],
+      "speed": 7.5
+    },
+    {
+      "type": "blinky",
+      "pos": [1,29],
+      "speed": 7.5
+    },
+    {
+      "type": "blinky",
+      "pos": [26,29],
+      "speed": 7.5
     }
   ],
   "map" : [

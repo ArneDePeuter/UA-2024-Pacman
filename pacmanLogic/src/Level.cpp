@@ -1,8 +1,8 @@
 #include "../include/pacmanLogic/Level.h"
 #include <utility>
 
-Level::Level(const std::string &levelName, std::shared_ptr<Pacman> pacman, std::forward_list<std::shared_ptr<Ghost>> ghosts, Map map, std::shared_ptr<Score> score, std::shared_ptr<ViewFactory> viewFactory)
-: levelName(levelName), pacman(std::move(pacman)), ghosts(std::move(ghosts)), map(std::move(map)), score(std::move(score)), gameOver(false), gameWon(false), viewFactory(std::move(viewFactory)) {}
+Level::Level(const std::string &levelName, std::shared_ptr<Pacman> pacman, std::forward_list<std::shared_ptr<Ghost>> ghosts, Map map, std::shared_ptr<Score> score, int lives, std::shared_ptr<ViewFactory> viewFactory)
+: levelName(levelName), pacman(std::move(pacman)), ghosts(std::move(ghosts)), map(std::move(map)), score(std::move(score)), gameOver(false), gameWon(false), lives(lives), viewFactory(std::move(viewFactory)) {}
 
 void Level::requestDirection(Direction direction) {
     pacman->requestDirection(direction);
@@ -22,7 +22,17 @@ void Level::tick(float deltaTimeSeconds) {
                     ghost->requestState(GhostState::killed, 100000);
                 }
             } else {
-                gameOver = true;
+                lives--;
+                if (lives <= 0) {
+                    gameOver = true;
+                    return;
+                } else {
+                    pacman->restart();
+                    for (const auto &ghost2: ghosts) {
+                        ghost2->restart();
+                    }
+                    return;
+                }
             }
         }
     }
@@ -31,9 +41,23 @@ void Level::tick(float deltaTimeSeconds) {
     if (consumable != nullptr) {
         consumable->applyEffect(*this);
         consumable->consume();
+        consumed.push_front(consumable);
         map.removeConsumable(consumable);
         if (!map.hasConsumables()) {
-            gameWon = true;
+            for (const auto &consumedConsumable: consumed) {
+                map.addConsumable(consumedConsumable);
+                if (consumable->getDerivedType()==Consumable::DerivedType::dot) {
+                    viewFactory->createDotView(*std::dynamic_pointer_cast<Dot>(consumedConsumable));
+                } else if (consumable->getDerivedType()==Consumable::DerivedType::powerdot) {
+                    viewFactory->createPowerDotView(*std::dynamic_pointer_cast<PowerDot>(consumedConsumable));
+                }
+            }
+            pacman->restart();
+            for (const auto &ghost: ghosts) {
+                ghost->restart();
+                ghost->increaseDifficulty();
+            }
+            score->addPoints(200);
         }
     }
     score->addPoints(-deltaTimeSeconds * 5);

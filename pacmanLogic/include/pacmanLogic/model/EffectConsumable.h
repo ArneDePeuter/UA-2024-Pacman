@@ -7,7 +7,7 @@ class EffectConsumable: public Consumable {
 protected:
     float duration;
 public:
-    EffectConsumable(const Pos &pos, float value, float duration);
+    EffectConsumable(DerivedType derivedType, const Pos &pos, float value, float duration);
 };
 
 

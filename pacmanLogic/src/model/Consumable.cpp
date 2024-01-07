@@ -1,7 +1,7 @@
 #include "../../include/pacmanLogic/model/Consumable.h"
 #include <utility>
 
-Consumable::Consumable(const Pos &pos, float value) : Model(pos), value(value) {}
+Consumable::Consumable(DerivedType derivedType, const Pos &pos, float value) : Model(pos), value(value), derivedType(derivedType) {}
 
 void Consumable::notifyPoint() {
     pointEvent.notify(value);
@@ -25,3 +25,7 @@ void Consumable::consume() {
 }
 
 void Consumable::applyEffect(Level &level) {}
+
+Consumable::DerivedType Consumable::getDerivedType() const {
+    return derivedType;
+}

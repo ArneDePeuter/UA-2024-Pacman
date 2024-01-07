@@ -10,13 +10,19 @@
 class Level;
 
 class Consumable: public Model {
+public:
+    enum DerivedType {
+        dot,
+        powerdot
+    };
 protected:
+    DerivedType derivedType;
     float value;
 private:
     Event<bool, float> pointEvent;
     Event<bool> consumedEvent;
 public:
-    explicit Consumable(const Pos &pos, float value);
+    explicit Consumable(DerivedType derivedType, const Pos &pos, float value);
 public:
     /**
      * Notify all listeners of the point event
@@ -41,6 +47,12 @@ public:
      * Consume the consumable
      */
     void consume();
+public:
+    /**
+     * Get the derived type of the consumable
+     * @return
+     */
+    [[nodiscard]] DerivedType getDerivedType() const;
 public:
     virtual void applyEffect(Level &level);
 };
