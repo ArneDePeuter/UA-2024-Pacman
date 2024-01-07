@@ -121,7 +121,7 @@ void Ghost::setState(GhostState newState) {
 }
 
 void Ghost::increaseDifficulty() {
-    speed *= 1.1;
+    speed *= 1.3;
     fearFactor *= 0.9;
 }
 

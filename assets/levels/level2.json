@@ -3,6 +3,7 @@
     "pos": [13,11],
     "speed": 15
   },
+  "lives": 3,
   "ghosts" : [
     {
       "type": "blinky",

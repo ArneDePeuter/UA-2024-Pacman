@@ -41,22 +41,25 @@ void Level::tick(float deltaTimeSeconds) {
     if (consumable != nullptr) {
         consumable->applyEffect(*this);
         consumable->consume();
-        consumed.push_front(consumable);
         map.removeConsumable(consumable);
+        consumed.push_front(consumable);
         if (!map.hasConsumables()) {
             for (const auto &consumedConsumable: consumed) {
-                map.addConsumable(consumedConsumable);
-                if (consumable->getDerivedType()==Consumable::DerivedType::dot) {
+                if (consumedConsumable->getDerivedType()==Consumable::DerivedType::dot) {
                     viewFactory->createDotView(*std::dynamic_pointer_cast<Dot>(consumedConsumable));
-                } else if (consumable->getDerivedType()==Consumable::DerivedType::powerdot) {
+                } else if (consumedConsumable->getDerivedType()==Consumable::DerivedType::powerdot) {
                     viewFactory->createPowerDotView(*std::dynamic_pointer_cast<PowerDot>(consumedConsumable));
                 }
+                map.addConsumable(consumedConsumable);
             }
+            consumed.clear();
+
             pacman->restart();
             for (const auto &ghost: ghosts) {
                 ghost->restart();
                 ghost->increaseDifficulty();
             }
+
             score->addPoints(200);
         }
     }

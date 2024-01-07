@@ -2,7 +2,7 @@
 #include <utility>
 
 Entity::Entity(std::shared_ptr<PathNode> startNode, float speed)
-: Model(Pos(startNode->getPos().getX(), startNode->getPos().getY())), speed(speed), lastNode(std::move(startNode)), spawnNode(std::move(startNode)), direction(Direction::none) {}
+: Model(Pos(startNode->getPos().getX(), startNode->getPos().getY())), speed(speed), lastNode(std::move(startNode)), spawnNode(this->lastNode), direction(Direction::none) {}
 
 void Entity::updatePosition(float deltaTimeSeconds) {
     float distance = speed * deltaTimeSeconds;
