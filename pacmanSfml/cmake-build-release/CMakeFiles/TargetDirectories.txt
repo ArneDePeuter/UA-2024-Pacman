@@ -1,3 +1,0 @@
-/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-release/CMakeFiles/pacmanSfml.dir
-/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-release/CMakeFiles/edit_cache.dir
-/Users/arne/CLionProjects/pacman4/pacmanSfml/cmake-build-release/CMakeFiles/rebuild_cache.dir
