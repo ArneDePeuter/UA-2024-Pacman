@@ -1,1 +1,0 @@
-/Library/Developer/CommandLineTools/usr/bin/c++  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.0.sdk -mmacosx-version-min=13.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/pacmanExecutable.dir/main.cpp.o -o pacmanExecutable  -Wl,-rpath,/Users/arne/CLionProjects/pacman4/pacmanLogic/build libpacmanLogic.dylib 
